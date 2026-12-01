@@ -21,8 +21,10 @@
 - ✓ import_cohdb.py（21 測試；線上實跑 15 archetype／14 variant／32 BG）、import_gamedata.py（16 測試；28 BG 全對上 cohdb）
 - ✓ 推薦引擎 site/js/advisor.js（node 測試 8 綠，紅→綠）
 - ✓ 前端六分頁，Edge 無頭截圖實看 advisor/match/bg 正常（2026-12-01）
-- ✓ .github/workflows/update-and-deploy.yml（未實跑，需 push 後驗）
-- □ 待使用者：gh auth login、決定 repo 名稱與公開性 → 建 repo、push、開 Pages（Source: GitHub Actions）
+- ✓ 部署：repo LuXiaoMie1/coh3-advisor（公開）、Pages https://luxiaomie1.github.io/coh3-advisor/
+  - 首次 workflow run 46662987331 成功：三個匯入器全過，matchstats 7 天 81,720 場；線上截圖確認
+  - push 走 Git Credential Manager（gh token 無 workflow scope）
+- □ 小事：actions 版本升級（Node 20 deprecation 警告，目前仍可跑）
 - □ curated.json 內容：archetype 註記與實況主 build 目前為空（不可無來源捏造）
 - 已知限制：BG 統計只有全模式；英／德／DAK 的 archetype 只有 2–3 個（variant 頁被 robots 禁，只有索引頁數字）
 - □ 手工 build 層（從統計起草＋信心等級）
