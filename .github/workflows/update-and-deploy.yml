@@ -40,6 +40,10 @@ jobs:
         id: gamedata
         continue-on-error: true
         run: python scripts/import_gamedata.py --output site/data/gamedata.json --latest
+      - name: Build zh-Hant name table
+        id: i18n
+        continue-on-error: true
+        run: python scripts/build_i18n.py --output site/data/i18n.json
       - name: Commit data
         run: |
           git config user.name "github-actions[bot]"
@@ -48,9 +52,9 @@ jobs:
           git diff --cached --quiet || git commit -m "data: daily update $(date -u +%F)"
           git push
       - name: Report importer failures
-        if: steps.cohdb.outcome == 'failure' || steps.matchstats.outcome == 'failure' || steps.gamedata.outcome == 'failure'
+        if: steps.cohdb.outcome == 'failure' || steps.matchstats.outcome == 'failure' || steps.gamedata.outcome == 'failure' || steps.i18n.outcome == 'failure'
         run: |
-          echo "::warning::importer failed: cohdb=${{ steps.cohdb.outcome }} matchstats=${{ steps.matchstats.outcome }} gamedata=${{ steps.gamedata.outcome }}"
+          echo "::warning::importer failed: cohdb=${{ steps.cohdb.outcome }} matchstats=${{ steps.matchstats.outcome }} gamedata=${{ steps.gamedata.outcome }} i18n=${{ steps.i18n.outcome }}"
 
   deploy:
     needs: [update]

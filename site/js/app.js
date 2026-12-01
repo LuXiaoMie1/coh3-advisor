@@ -7,7 +7,7 @@ const BANDS = { all: "全部 ELO", lt1000: "1000 以下", "1000-1200": "1000–1
 const CONF = { high: "信心高", medium: "信心中", low: "弱證據", none: "樣本不足" };
 const TABS = ["advisor", "match", "builds", "bg", "creators", "method"];
 
-const D = { cohdb: null, gamedata: null, matchstats: null, curated: null };
+const D = { cohdb: null, gamedata: null, matchstats: null, curated: null, i18n: null };
 const S = { tab: "advisor", faction: "usf", mode: "1v1", band: "all", enemy: "wehrmacht", map: "" };
 
 const $ = (s) => document.querySelector(s);
@@ -43,13 +43,18 @@ function fillSelect(id, entries, value) {
   el.value = value;
 }
 
+// 英文名稱 → 繁中（i18n.json）；查無時保留原文
+const T = (en) => D.i18n?.names?.[en] ?? en;
+// 顯示繁中，滑鼠移上去看英文原文（方便對照 cohdb）
+const tz = (en) => `<span title="${esc(en)}">${esc(T(en))}</span>`;
+const OPENER_LABEL = (l) => l === "Most Common" ? "最常見" : String(l).replace(/^Variant\s*(\d+)/, "變體 $1");
 function bgZh(name) {
   const g = D.gamedata?.battlegroups?.find((b) => b.cohdb_name === name);
-  return g?.name_zh ? `${g.name_zh}（${name}）` : name;
+  return g?.name_zh || T(name);
 }
 function mapName(key) {
   const m = D.gamedata?.maps?.[key];
-  return m?.name_zh || m?.name_en || key;
+  return m?.name_zh || D.i18n?.names?.[key] || m?.name_en || key;
 }
 
 function setupFilters() {
@@ -65,7 +70,7 @@ function setupFilters() {
 }
 
 function stepsHtml(steps) {
-  return `<ol class="steps">${(steps || []).map((s) => `<li>${esc(s.name)}</li>`).join("")}</ol>`;
+  return `<ol class="steps">${(steps || []).map((s) => `<li>${tz(s.name)}</li>`).join("")}</ol>`;
 }
 
 function archetypeCard(r, i) {
@@ -77,19 +82,19 @@ function archetypeCard(r, i) {
     return `<td class="num">${x ? `${pct(x.winrate)}<br><span class="meta">${num(x.games)}</span>` : "—"}</td>`;
   }).join("");
   return `<article class="card">
-    <div class="row"><h3><span class="rank">#${i + 1}</span>${esc(a.name)}</h3>
+    <div class="row"><h3><span class="rank">#${i + 1}</span>${tz(a.name)}</h3>
       ${signed(r.score)} ${confChip(r.confidence)}
       <span class="meta">收縮後勝率 ${pct(r.shrunk)}（陣營平均 ${pct(r.prior)}）</span></div>
     ${cur?.note_zh ? `<p>${esc(cur.note_zh)}</p>` : ""}
     ${opener ? `<div class="meta">最常見開局（${num(opener.games)} 場）</div>${stepsHtml(opener.steps)}` : ""}
     <ul class="reasons">${r.reasons.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
-    ${cur?.bgs?.length ? `<p class="meta">建議搭配戰鬥群組：${cur.bgs.map((b) => esc(bgZh(b))).join("、")}</p>` : ""}
+    ${cur?.bgs?.length ? `<p class="meta">建議搭配戰鬥群：${cur.bgs.map((b) => esc(bgZh(b))).join("、")}</p>` : ""}
     ${S.mode === "1v1" && cur?.vs?.[S.enemy] ? `<p class="meta">對${FACTIONS[S.enemy]}：${esc(cur.vs[S.enemy])}</p>` : ""}
     <details><summary>變體、後續發展、科技路線、ELO 分層</summary>
-      ${(a.openers || []).slice(1).map((o) => `<div class="meta" style="margin-top:8px">${esc(o.label)}（${num(o.games)} 場）</div>${stepsHtml(o.steps)}`).join("")}
+      ${(a.openers || []).slice(1).map((o) => `<div class="meta" style="margin-top:8px">${esc(OPENER_LABEL(o.label))}（${num(o.games)} 場）</div>${stepsHtml(o.steps)}`).join("")}
       ${(a.followups || []).length ? `<div class="meta" style="margin-top:10px">常見後續（開局之後）</div>` + a.followups.map((f) => `${stepsHtml(f.steps)}<div class="meta">${num(f.games)} 場</div>`).join("") : ""}
       ${(a.tech_paths || []).length ? `<table style="margin-top:10px"><tr><th>科技路線</th><th class="num">場數</th><th class="num">占比</th></tr>
-        ${a.tech_paths.map((t) => `<tr><td>${t.path.map(esc).join(" → ")}</td><td class="num">${num(t.games)}</td><td class="num">${pct(t.share)}</td></tr>`).join("")}</table>` : ""}
+        ${a.tech_paths.map((t) => `<tr><td>${t.path.map(tz).join(" → ")}</td><td class="num">${num(t.games)}</td><td class="num">${pct(t.share)}</td></tr>`).join("")}</table>` : ""}
       <table style="margin-top:10px"><tr><th>模式</th><th class="num">整體</th>${Object.entries(BANDS).filter(([b]) => b !== "all").map(([, v]) => `<th class="num">${v}</th>`).join("")}</tr>
         ${Object.keys(MODES).map((m) => `<tr><td>${MODES[m]}</td><td class="num">${pct(a.modes?.[m]?.winrate)}<br><span class="meta">${num(a.modes?.[m]?.games)}</span></td>${bandRow(m)}</tr>`).join("")}</table>
       <p class="meta"><a href="${esc(a.url)}" rel="noopener">在 cohdb 查看原始統計</a></p>
@@ -104,9 +109,10 @@ function viewAdvisor() {
   const bgs = rankBattlegroups(D.cohdb, S.faction).filter((b) => b.name !== "No Battlegroup").slice(0, 3);
   return `<div class="card"><div class="row"><h3>推薦結論</h3>
       <span class="meta">${FACTIONS[S.faction]}・${MODES[S.mode]}・${BANDS[S.band]}</span></div>
-      <p>首選開局：<b>${esc(ranked[0].name)}</b> ${confChip(ranked[0].confidence)}；
-      戰鬥群組首選：<b>${bgs[0] ? esc(bgZh(bgs[0].name)) : "—"}</b>
-      <span class="meta">（戰鬥群組統計為全模式合計，cohdb 未提供可合規取得的分層資料）</span></p></div>
+      <p>首選開局：<b>${tz(ranked[0].name)}</b> ${confChip(ranked[0].confidence)}；
+      戰鬥群首選：<b>${bgs[0] ? esc(bgZh(bgs[0].name)) : "—"}</b>
+      <span class="meta">（戰鬥群統計為全模式合計，cohdb 未提供可合規取得的分層資料）</span></p>
+      ${ranked[0].prior < 0.45 ? `<p class="meta">註：此陣營的開局類型平均勝率只有 ${pct(ranked[0].prior)}，這是 cohdb 原始數字。cohdb 會把打出明確後續的對局另外歸成「變體」（見「開局總覽」），留在基本類型的多是沒打出後續的對局，勝率因此普遍偏低。請看同陣營之間的相對分數，不要看絕對勝率。</p>` : ""}</div>
     ${ranked.slice(0, 5).map(archetypeCard).join("")}
     ${ranked.length > 5 ? `<details><summary>其餘 ${ranked.length - 5} 個開局</summary>${ranked.slice(5).map((r, i) => archetypeCard(r, i + 5)).join("")}</details>` : ""}`;
 }
@@ -154,13 +160,13 @@ function viewBuilds() {
   const variants = (D.cohdb.index_variants || []).filter((v) => v.faction === S.faction);
   return `<div class="card"><h3>${FACTIONS[S.faction]} 全部開局類型</h3><table>
     <tr><th>開局</th>${Object.values(MODES).map((m) => `<th class="num">${m}</th>`).join("")}</tr>
-    ${list.map((a) => `<tr><td><a href="${esc(a.url)}" rel="noopener">${esc(a.name)}</a></td>${Object.keys(MODES).map((m) => {
+    ${list.map((a) => `<tr><td><a href="${esc(a.url)}" rel="noopener">${tz(a.name)}</a></td>${Object.keys(MODES).map((m) => {
       const r = a.modes?.[m];
       return `<td class="num">${r ? `${pct(r.winrate)}<br><span class="meta">${num(r.games)}</span>` : "—"}</td>`;
     }).join("")}</tr>`).join("")}</table></div>
     ${variants.length ? `<div class="card"><h3>變體（cohdb 索引頁，全模式）</h3><table>
       <tr><th>變體</th><th class="num">勝率</th><th class="num">場數</th></tr>
-      ${variants.map((v) => `<tr><td>${esc(v.name)}</td><td class="num">${pct(v.wins / v.games)}</td><td class="num">${num(v.games)}</td></tr>`).join("")}
+      ${variants.map((v) => `<tr><td>${tz(v.name)}</td><td class="num">${pct(v.wins / v.games)}</td><td class="num">${num(v.games)}</td></tr>`).join("")}
       </table></div>` : ""}`;
 }
 
@@ -168,15 +174,15 @@ function bgTree(name) {
   const g = D.gamedata?.battlegroups?.find((b) => b.cohdb_name === name);
   if (!g?.branches?.length) return "";
   return `<details><summary>科技樹</summary><div class="tree">${g.branches.map((br) => `<div><b>${esc(br.name_zh || br.name_en)}</b>
-    ${br.upgrades.map((u) => `${esc(u.name_zh || u.name_en || u.id)}${u.cp != null ? `<span class="meta">（${u.cp} CP）</span>` : ""}`).join("<br>")}</div>`).join("")}</div></details>`;
+    ${br.upgrades.map((u) => `${esc(u.name_zh || D.i18n?.names?.[u.id] || u.name_en || u.id)}${u.cp != null ? `<span class="meta">（${u.cp} 指揮點）</span>` : ""}`).join("<br>")}</div>`).join("")}</div></details>`;
 }
 
 function viewBg() {
-  if (!D.cohdb) return `<p class="empty">尚無戰鬥群組統計資料。</p>`;
+  if (!D.cohdb) return `<p class="empty">尚無戰鬥群統計資料。</p>`;
   const list = rankBattlegroups(D.cohdb, S.faction);
   const maxG = Math.max(1, ...list.map((b) => b.games));
-  return `<p class="meta">cohdb 戰鬥群組頁預設檢視（patch ${esc(D.cohdb.meta?.patch)}、全模式、全 ELO）。分數為向陣營平均收縮後的勝率差（百分點）。樣本不足 ${MIN_SAMPLE} 場排最後且不計分。</p>
-    ${list.map((b, i) => `<div class="card"><div class="row"><h3><span class="rank">#${i + 1}</span>${esc(bgZh(b.name))}</h3>
+  return `<p class="meta">cohdb 戰鬥群頁預設檢視（版本 ${esc(D.cohdb.meta?.patch)}、全模式、全 ELO）。分數為向陣營平均收縮後的勝率差（百分點）。樣本不足 ${MIN_SAMPLE} 場排最後且不計分。</p>
+    ${list.map((b, i) => `<div class="card"><div class="row"><h3><span class="rank">#${i + 1}</span><span title="${esc(b.name)}">${esc(bgZh(b.name))}</span></h3>
       ${signed(b.score)} ${confChip(b.confidence)}</div>
       <div class="row meta"><span>戰績 ${num(b.wins)}–${num(b.losses)}</span><span>勝率 ${pct(b.winrate)}</span>
       <span>選用 ${num(b.selections ?? b.games)} 次</span>${b.adjusted != null ? `<span>cohdb 調整值 ${b.adjusted}</span>` : ""}</div>
@@ -186,20 +192,21 @@ function viewBg() {
 
 function viewCreators() {
   const list = D.curated?.creators || [];
-  if (!list.length) return `<div class="card"><h3>實況主 Build</h3><p>目前還沒有收錄。每筆收錄都必須附上原始影片或文章連結，
+  if (!list.length) return `<div class="card"><h3>實況主開局</h3><p>目前還沒有收錄。每筆收錄都必須附上原始影片或文章連結，
     格式見 repo 的 <code>site/data/curated.json</code>（<code>creators</code> 陣列）。</p></div>`;
-  return list.map((c) => `<div class="card"><div class="row"><h3>${esc(c.title)}</h3><span class="meta">${esc(c.creator)}・${FACTIONS[c.faction] || ""}・${esc(c.mode || "")}・patch ${esc(c.patch || "?")}</span></div>
+  return list.map((c) => `<div class="card"><div class="row"><h3>${esc(c.title)}</h3><span class="meta">${esc(c.creator)}・${FACTIONS[c.faction] || ""}・${esc(c.mode || "")}・版本 ${esc(c.patch || "?")}</span></div>
     ${c.summary_zh ? `<p>${esc(c.summary_zh)}</p>` : ""}${stepsHtml((c.steps || []).map((n) => ({ name: n })))}
     <p class="meta"><a href="${esc(c.source_url)}" rel="noopener">原始來源</a>${c.cohdb_slug ? `・對應 cohdb 類型 ${esc(c.cohdb_slug)}` : ""}</p></div>`).join("");
 }
 
 function viewMethod() {
-  const m = (x) => x?.meta ? `${esc(x.meta.source)}，擷取時間 ${esc(x.meta.retrieved_at)}${x.meta.patch ? `，patch ${esc(x.meta.patch)}` : ""}` : "未載入";
+  const m = (x) => x?.meta ? `${esc(x.meta.source)}，擷取時間 ${esc(x.meta.retrieved_at)}${x.meta.patch ? `，版本 ${esc(x.meta.patch)}` : ""}` : "未載入";
   return `<div class="card"><h3>資料來源</h3><ul>
-    <li>開局與戰鬥群組統計：${m(D.cohdb)}。只抓 robots.txt 允許的無參數頁面，每頁間隔 3 秒以上。</li>
+    <li>開局與戰鬥群統計：${m(D.cohdb)}。只抓 robots.txt 允許的無參數頁面，每頁間隔 3 秒以上。</li>
     <li>陣營、對陣、地圖勝率：${m(D.matchstats)}。只計自動配對；依每位玩家賽前 ELO 分層。</li>
-    <li>戰鬥群組名稱、科技樹、繁中名稱：${m(D.gamedata)}（MIT 授權）。</li>
-    <li>手工註記與實況主 Build：本站維護的 curated.json，每筆附來源。</li></ul></div>
+    <li>戰鬥群名稱、科技樹、繁中名稱：${m(D.gamedata)}（MIT 授權）。</li>
+    <li>開局、單位、建築的繁中名稱：遊戲官方繁中文字（coh3-data）自動對照；組合名稱（如「兵營→坦克庫」）為本站依官方譯名組成。</li>
+    <li>手工註記與實況主開局：本站維護的 curated.json，每筆附來源。</li></ul></div>
   <div class="card"><h3>推薦方法</h3><ol>
     <li>取最細且樣本 ≥ ${MIN_SAMPLE} 場的切片：模式＋ELO 區間 → 該模式 → 全模式。</li>
     <li>用貝氏收縮（50 場虛擬樣本）把勝率拉向同陣營加權平均，避免小樣本暴衝。</li>
@@ -220,10 +227,10 @@ function render() {
 
 async function main() {
   readHash();
-  [D.cohdb, D.gamedata, D.matchstats, D.curated] = await Promise.all(["cohdb", "gamedata", "matchstats", "curated"].map(loadJson));
+  [D.cohdb, D.gamedata, D.matchstats, D.curated, D.i18n] = await Promise.all(["cohdb", "gamedata", "matchstats", "curated", "i18n"].map(loadJson));
   const missing = Object.entries(D).filter(([, v]) => !v).map(([k]) => k);
   if (missing.length) { $("#warn").hidden = false; $("#warn").textContent = `部分資料未載入：${missing.join("、")}。相關分頁會顯示為空。`; }
-  $("#patch-line").textContent = D.cohdb?.meta ? `Patch ${D.cohdb.meta.patch}・資料更新 ${String(D.cohdb.meta.retrieved_at).slice(0, 10)}` : "非官方 Company of Heroes 3 分析工具";
+  $("#patch-line").textContent = D.cohdb?.meta ? `遊戲版本 ${D.cohdb.meta.patch}・資料更新 ${String(D.cohdb.meta.retrieved_at).slice(0, 10)}` : "非官方 Company of Heroes 3 分析工具";
   for (const b of document.querySelectorAll("#tabs button")) b.onclick = () => { S.tab = b.dataset.tab; render(); };
   setupFilters();
   render();

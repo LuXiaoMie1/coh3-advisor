@@ -24,6 +24,8 @@
 - ✓ 部署：repo LuXiaoMie1/coh3-advisor（公開）、Pages https://luxiaomie1.github.io/coh3-advisor/
   - 首次 workflow run 46662987331 成功：三個匯入器全過，matchstats 7 天 81,720 場；線上截圖確認
   - push 走 Git Credential Manager（gh token 無 workflow scope）
+- ✓ 全繁中化（2026-12-01）：scripts/build_i18n.py（官方 zh-hant locstring 自動對照＋site/data/i18n-overrides.json），185 條、0 遺漏；前端顯示繁中、滑鼠移上去看原文；Action 每日重建
+  - 已查證：cohdb 基本類型勝率偏低（如 DAK 火力支援 38.3%）是原始數字（變體另計），非解析錯誤；畫面加註說明
 - □ 小事：actions 版本升級（Node 20 deprecation 警告，目前仍可跑）
 - □ curated.json 內容：archetype 註記與實況主 build 目前為空（不可無來源捏造）
 - 已知限制：BG 統計只有全模式；英／德／DAK 的 archetype 只有 2–3 個（variant 頁被 robots 禁，只有索引頁數字）

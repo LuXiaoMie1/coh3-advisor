@@ -1,0 +1,46 @@
+{
+ "meta": {
+  "note": "本站手寫對照。優先於官方 locstring。組件譯名取自遊戲官方繁中（兵營、坦克庫、排指揮所…），組合方式為本站自訂。",
+  "note_extra": "extra：不在 cohdb 名稱內、但介面需要的鍵（戰鬥群升級 id、地圖 key），直接併入 i18n.json names。"
+ },
+ "names": {
+  "WSC": "武器支援中心",
+  "Rifle Upgrades": "步槍兵升級",
+  "Platoon Command": "排指揮所",
+  "Company Command": "連指揮所",
+  "Section Upgrades": "步兵班升級",
+  "Fire Support": "火力支援",
+  "Mechanized": "機械化",
+  "Panzer Followup": "後續轉裝甲",
+  "Mechanized Followup": "後續轉機械化",
+  "Support Followup": "後續轉支援",
+  "Luftwaffe Followup": "後續轉德國空軍",
+  "Panzergrenadier Followup": "後續轉裝甲擲彈兵",
+  "8rads": "八輪式裝甲車",
+  "Bishop": "「主教」自走炮",
+  "Bishops": "「主教」自走炮",
+  "Humber": "亨伯裝甲車",
+  "Stuart": "M3斯圖亞特輕型坦克",
+  "Stuarts": "M3斯圖亞特輕型坦克",
+  "Grant": "M3「格蘭特」中型坦克",
+  "Grants": "M3「格蘭特」中型坦克",
+  "17-Pounder": "17磅反坦克炮",
+  ".30 cal Machine Gun": ".30口徑機槍",
+  "No Battlegroup": "未選戰鬥群"
+ },
+ "extra": {
+  "italian_combined_arms_semovente_ak": "解鎖塞莫凡提75/18突擊炮",
+  "italian_combined_arms_m13_40_ak": "解鎖M13/40輕型坦克",
+  "armored_right_2a_scott_us": "解鎖M8斯科特75毫米榴彈炮",
+  "armored_right_3_sherman_easy_8_production_unlock_us": "解鎖M4A3E8「易八型」謝爾曼",
+  "french_red_zone_us": "紅區",
+  "special_operations_sherman_whizbang_production_unlock_us": "解鎖M4謝爾曼「自動導彈」",
+  "british_air_and_sea_left_2a_centaur_cs_uk": "解鎖半人馬中型坦克",
+  "british_armored_churchill_production_unlock_uk": "解鎖邱吉爾重型坦克",
+  "british_armored_right_2_crusader_aa_uk": "解鎖十字軍防空中型坦克",
+  "polish_cavalry_sherman_firefly_uk": "解鎖謝爾曼螢火蟲",
+  "mechanized_left_panther_production_unlock_ger": "解鎖豹式重型坦克",
+  "hill_400_8p": "400高地",
+  "rural_castle_winter_4p": "冬季城堡（測試圖）"
+ }
+}
