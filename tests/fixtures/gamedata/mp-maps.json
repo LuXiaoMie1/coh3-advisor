@@ -1,0 +1,32 @@
+{
+ "__meta": {
+  "schemaVersion": 1,
+  "generatedFrom": "ScenariosMP.sga",
+  "mapCount": 75,
+  "categories": {
+   "hoff": 6,
+   "mp": 69
+  },
+  "lobbyVisibleCount": 71,
+  "communityCount": 19,
+  "withSectorsCount": 75
+ },
+ "faymonville": {
+  "id": "faymonville",
+  "name": {
+   "locstring": "11260988",
+   "en": "(2) Faymonville"
+  },
+  "maxPlayers": 2,
+  "teamLayout": "1v1"
+ },
+ "angoville_farms_2p": {
+  "id": "angoville_farms_2p",
+  "name": {
+   "locstring": "11266341",
+   "en": "(2) Angoville Farms"
+  },
+  "maxPlayers": 2,
+  "teamLayout": "1v1"
+ }
+}

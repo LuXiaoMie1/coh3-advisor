@@ -1,0 +1,5 @@
+{
+  "meta": {"source": "本站手工維護", "retrieved_at": "2026-12-01", "note": "archetypes 以 cohdb slug 為鍵；bias 限 -2~+2，必附 note_zh。creators 每筆必附 source_url。"},
+  "archetypes": {},
+  "creators": []
+}

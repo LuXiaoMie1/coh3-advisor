@@ -1,0 +1,800 @@
+{
+ "battlegroups": {
+  "airborne": {
+   "airborne_left_1b_recon_loiter_us": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "11161384"
+       }
+      }
+     },
+     "requirements": [
+      {
+       "required": {
+        "template_reference": {
+         "name": "required",
+         "value": "requirements\\required_player_resources"
+        },
+        "reason": "usage",
+        "ui_name": {
+         "locstring": {
+          "name": "ui_name",
+          "value": "0"
+         }
+        },
+        "resource": {
+         "action": 0.0,
+         "command": 1.0,
+         "popcap": 0.0,
+         "fuel": 0.0,
+         "munition": 0.0,
+         "manpower": 0.0,
+         "requisition": 0.0,
+         "ultimate": 0.0,
+         "ability_resource_1": 0.0,
+         "ability_resource_2": 0.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "airborne_left_1a_smoke_us": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "11170588"
+       }
+      }
+     },
+     "requirements": []
+    }
+   },
+   "airborne_left_2a_supply_drop_us": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "11161376"
+       }
+      }
+     },
+     "requirements": [
+      {
+       "required": {
+        "template_reference": {
+         "name": "required",
+         "value": "requirements\\required_player_resources"
+        },
+        "reason": "usage",
+        "ui_name": {
+         "locstring": {
+          "name": "ui_name",
+          "value": "0"
+         }
+        },
+        "resource": {
+         "action": 0.0,
+         "command": 1.0,
+         "popcap": 0.0,
+         "fuel": 0.0,
+         "munition": 0.0,
+         "manpower": 0.0,
+         "requisition": 0.0,
+         "ultimate": 0.0,
+         "ability_resource_1": 0.0,
+         "ability_resource_2": 0.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "airborne_left_2b_air_dropped_reinforcement_us": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "11161392"
+       }
+      }
+     },
+     "requirements": [
+      {
+       "required": {
+        "template_reference": {
+         "name": "required",
+         "value": "requirements\\required_player_resources"
+        },
+        "reason": "usage",
+        "ui_name": {
+         "locstring": {
+          "name": "ui_name",
+          "value": "0"
+         }
+        },
+        "resource": {
+         "action": 0.0,
+         "command": 2.0,
+         "popcap": 0.0,
+         "fuel": 0.0,
+         "munition": 0.0,
+         "manpower": 0.0,
+         "requisition": 0.0,
+         "ultimate": 0.0,
+         "ability_resource_1": 0.0,
+         "ability_resource_2": 0.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "airborne_left_3a_rocket_strike_us": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "11161382"
+       }
+      }
+     },
+     "requirements": [
+      {
+       "required": {
+        "template_reference": {
+         "name": "required",
+         "value": "requirements\\required_player_resources"
+        },
+        "reason": "usage",
+        "ui_name": {
+         "locstring": {
+          "name": "ui_name",
+          "value": "0"
+         }
+        },
+        "resource": {
+         "action": 0.0,
+         "command": 3.0,
+         "popcap": 0.0,
+         "fuel": 0.0,
+         "munition": 0.0,
+         "manpower": 0.0,
+         "requisition": 0.0,
+         "ultimate": 0.0,
+         "ability_resource_1": 0.0,
+         "ability_resource_2": 0.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "airborne_left_3b_carpet_bombing_run_us": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "11170580"
+       }
+      }
+     },
+     "requirements": [
+      {
+       "required": {
+        "template_reference": {
+         "name": "required",
+         "value": "requirements\\required_player_resources"
+        },
+        "reason": "usage",
+        "ui_name": {
+         "locstring": {
+          "name": "ui_name",
+          "value": "0"
+         }
+        },
+        "resource": {
+         "action": 0.0,
+         "command": 5.0,
+         "popcap": 0.0,
+         "fuel": 0.0,
+         "munition": 0.0,
+         "manpower": 0.0,
+         "requisition": 0.0,
+         "ultimate": 0.0,
+         "ability_resource_1": 0.0,
+         "ability_resource_2": 0.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "airborne_right_1a_pathfinders_us": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "11218058"
+       }
+      }
+     },
+     "requirements": [
+      {
+       "required": {
+        "template_reference": {
+         "name": "required",
+         "value": "requirements\\required_player_resources"
+        },
+        "reason": "usage",
+        "ui_name": {
+         "locstring": {
+          "name": "ui_name",
+          "value": "0"
+         }
+        },
+        "resource": {
+         "action": 0.0,
+         "command": 0.0,
+         "popcap": 0.0,
+         "fuel": 0.0,
+         "munition": 0.0,
+         "manpower": 0.0,
+         "requisition": 0.0,
+         "ultimate": 0.0,
+         "ability_resource_1": 0.0,
+         "ability_resource_2": 0.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "airborne_right_1b_paradrop_hmg_us": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "11196254"
+       }
+      }
+     },
+     "requirements": [
+      {
+       "required": {
+        "template_reference": {
+         "name": "required",
+         "value": "requirements\\required_player_resources"
+        },
+        "reason": "usage",
+        "ui_name": {
+         "locstring": {
+          "name": "ui_name",
+          "value": "0"
+         }
+        },
+        "resource": {
+         "action": 0.0,
+         "command": 0.0,
+         "popcap": 0.0,
+         "fuel": 0.0,
+         "munition": 0.0,
+         "manpower": 0.0,
+         "requisition": 0.0,
+         "ultimate": 0.0,
+         "ability_resource_1": 0.0,
+         "ability_resource_2": 0.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "airborne_right_2_paratrooper_us": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "11161388"
+       }
+      }
+     },
+     "requirements": [
+      {
+       "required": {
+        "template_reference": {
+         "name": "required",
+         "value": "requirements\\required_player_resources"
+        },
+        "reason": "usage",
+        "ui_name": {
+         "locstring": {
+          "name": "ui_name",
+          "value": "0"
+         }
+        },
+        "resource": {
+         "action": 0.0,
+         "command": 1.0,
+         "popcap": 0.0,
+         "fuel": 0.0,
+         "munition": 0.0,
+         "manpower": 0.0,
+         "requisition": 0.0,
+         "ultimate": 0.0,
+         "ability_resource_1": 0.0,
+         "ability_resource_2": 0.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "airborne_right_3_paradrop_at_gun_us": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "11219267"
+       }
+      }
+     },
+     "requirements": [
+      {
+       "required": {
+        "template_reference": {
+         "name": "required",
+         "value": "requirements\\required_player_resources"
+        },
+        "reason": "usage",
+        "ui_name": {
+         "locstring": {
+          "name": "ui_name",
+          "value": "0"
+         }
+        },
+        "resource": {
+         "action": 0.0,
+         "command": 2.0,
+         "popcap": 0.0,
+         "fuel": 0.0,
+         "munition": 0.0,
+         "manpower": 0.0,
+         "requisition": 0.0,
+         "ultimate": 0.0,
+         "ability_resource_1": 0.0,
+         "ability_resource_2": 0.0
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "special_weapons": {
+   "special_weapons_gallant_stand_us": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "11266034"
+       }
+      }
+     },
+     "requirements": [
+      {
+       "required": {
+        "template_reference": {
+         "name": "required",
+         "value": "requirements\\required_player_resources"
+        },
+        "reason": "usage",
+        "ui_name": {
+         "locstring": {
+          "name": "ui_name",
+          "value": "0"
+         }
+        },
+        "resource": {
+         "action": 0.0,
+         "command": 1.0,
+         "popcap": 0.0,
+         "fuel": 0.0,
+         "munition": 0.0,
+         "manpower": 0.0,
+         "requisition": 0.0,
+         "ultimate": 0.0,
+         "ability_resource_1": 0.0,
+         "ability_resource_2": 0.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "special_weapons_50cal_mg_us": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "11242531"
+       }
+      }
+     },
+     "requirements": [
+      {
+       "required": {
+        "template_reference": {
+         "name": "required",
+         "value": "requirements\\required_player_resources"
+        },
+        "reason": "usage",
+        "ui_name": {
+         "locstring": {
+          "name": "ui_name",
+          "value": "0"
+         }
+        },
+        "resource": {
+         "action": 0.0,
+         "command": 1.0,
+         "popcap": 0.0,
+         "fuel": 0.0,
+         "munition": 0.0,
+         "manpower": 0.0,
+         "requisition": 0.0,
+         "ultimate": 0.0,
+         "ability_resource_1": 0.0,
+         "ability_resource_2": 0.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "special_weapons_bolstered_fire_teams_us": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "11266032"
+       }
+      }
+     },
+     "requirements": [
+      {
+       "required": {
+        "template_reference": {
+         "name": "required",
+         "value": "requirements\\required_player_resources"
+        },
+        "reason": "usage",
+        "ui_name": {
+         "locstring": {
+          "name": "ui_name",
+          "value": "0"
+         }
+        },
+        "resource": {
+         "action": 0.0,
+         "command": 3.0,
+         "popcap": 0.0,
+         "fuel": 0.0,
+         "munition": 0.0,
+         "manpower": 0.0,
+         "requisition": 0.0,
+         "ultimate": 0.0,
+         "ability_resource_1": 0.0,
+         "ability_resource_2": 0.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "special_weapons_240mm_heavy_barrage_us": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "11266038"
+       }
+      }
+     },
+     "requirements": [
+      {
+       "required": {
+        "template_reference": {
+         "name": "required",
+         "value": "requirements\\required_player_resources"
+        },
+        "reason": "usage",
+        "ui_name": {
+         "locstring": {
+          "name": "ui_name",
+          "value": "0"
+         }
+        },
+        "resource": {
+         "action": 0.0,
+         "command": 4.0,
+         "popcap": 0.0,
+         "fuel": 0.0,
+         "munition": 0.0,
+         "manpower": 0.0,
+         "requisition": 0.0,
+         "ultimate": 0.0,
+         "ability_resource_1": 0.0,
+         "ability_resource_2": 0.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "special_weapons_rapid_reposition_us": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "11266030"
+       }
+      }
+     },
+     "requirements": [
+      {
+       "required": {
+        "template_reference": {
+         "name": "required",
+         "value": "requirements\\required_player_resources"
+        },
+        "reason": "usage",
+        "ui_name": {
+         "locstring": {
+          "name": "ui_name",
+          "value": "0"
+         }
+        },
+        "resource": {
+         "action": 0.0,
+         "command": 2.0,
+         "popcap": 0.0,
+         "fuel": 0.0,
+         "munition": 0.0,
+         "manpower": 0.0,
+         "requisition": 0.0,
+         "ultimate": 0.0,
+         "ability_resource_1": 0.0,
+         "ability_resource_2": 0.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "special_weapons_assault_halftrack_m3_us": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "11266048"
+       }
+      }
+     },
+     "requirements": [
+      {
+       "required": {
+        "template_reference": {
+         "name": "required",
+         "value": "requirements\\required_player_resources"
+        },
+        "reason": "usage",
+        "ui_name": {
+         "locstring": {
+          "name": "ui_name",
+          "value": "0"
+         }
+        },
+        "resource": {
+         "action": 0.0,
+         "command": 1.0,
+         "popcap": 0.0,
+         "fuel": 0.0,
+         "munition": 0.0,
+         "manpower": 0.0,
+         "requisition": 0.0,
+         "ultimate": 0.0,
+         "ability_resource_1": 0.0,
+         "ability_resource_2": 0.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "special_weapons_exchangeable_parts_us": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "11266044"
+       }
+      }
+     },
+     "requirements": [
+      {
+       "required": {
+        "template_reference": {
+         "name": "required",
+         "value": "requirements\\required_player_resources"
+        },
+        "reason": "usage",
+        "ui_name": {
+         "locstring": {
+          "name": "ui_name",
+          "value": "0"
+         }
+        },
+        "resource": {
+         "action": 0.0,
+         "command": 1.0,
+         "popcap": 0.0,
+         "fuel": 0.0,
+         "munition": 0.0,
+         "manpower": 0.0,
+         "requisition": 0.0,
+         "ultimate": 0.0,
+         "ability_resource_1": 0.0,
+         "ability_resource_2": 0.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "special_weapons_strongpoint_us": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "11266142"
+       }
+      }
+     },
+     "requirements": [
+      {
+       "required": {
+        "template_reference": {
+         "name": "required",
+         "value": "requirements\\required_player_resources"
+        },
+        "reason": "usage",
+        "ui_name": {
+         "locstring": {
+          "name": "ui_name",
+          "value": "0"
+         }
+        },
+        "resource": {
+         "action": 0.0,
+         "command": 1.0,
+         "popcap": 0.0,
+         "fuel": 0.0,
+         "munition": 0.0,
+         "manpower": 0.0,
+         "requisition": 0.0,
+         "ultimate": 0.0,
+         "ability_resource_1": 0.0,
+         "ability_resource_2": 0.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "special_weapons_pershing_us": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "11266057"
+       }
+      }
+     },
+     "requirements": [
+      {
+       "required": {
+        "template_reference": {
+         "name": "required",
+         "value": "requirements\\required_player_resources"
+        },
+        "reason": "usage",
+        "ui_name": {
+         "locstring": {
+          "name": "ui_name",
+          "value": "0"
+         }
+        },
+        "resource": {
+         "action": 0.0,
+         "command": 9.0,
+         "popcap": 0.0,
+         "fuel": 0.0,
+         "munition": 0.0,
+         "manpower": 0.0,
+         "requisition": 0.0,
+         "ultimate": 0.0,
+         "ability_resource_1": 0.0,
+         "ability_resource_2": 0.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "special_weapons_at_gun_3in_m5_us": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "11266036"
+       }
+      }
+     },
+     "requirements": [
+      {
+       "required": {
+        "template_reference": {
+         "name": "required",
+         "value": "requirements\\required_player_resources"
+        },
+        "reason": "usage",
+        "ui_name": {
+         "locstring": {
+          "name": "ui_name",
+          "value": "0"
+         }
+        },
+        "resource": {
+         "action": 0.0,
+         "command": 4.0,
+         "popcap": 0.0,
+         "fuel": 0.0,
+         "munition": 0.0,
+         "manpower": 0.0,
+         "requisition": 0.0,
+         "ultimate": 0.0,
+         "ability_resource_1": 0.0,
+         "ability_resource_2": 0.0
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

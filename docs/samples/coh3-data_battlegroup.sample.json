@@ -1,0 +1,30 @@
+{
+ "races": {
+  "afrika_korps": {
+   "armored_support": {
+    "pbgid": 2075338.0,
+    "techtree_bag": {
+     "layout_data_template": "",
+     "branches": [
+      {
+       "branch": {
+        "name": {
+         "locstring": {
+          "name": "name",
+          "value": "11245088"
+         }
+        },
+        "upgrades": [
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/afrika_korps/battlegroups/armored_support/left/armored_support_vehicle_awareness_global_ak"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/afrika_korps/battlegroups/armored_support/left/armored_support_auto_salvage_ak"
+          }
+         }
+        ]
+       }
+      },

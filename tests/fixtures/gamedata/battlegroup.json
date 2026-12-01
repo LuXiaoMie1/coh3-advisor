@@ -1,0 +1,502 @@
+{
+ "races": {
+  "german": {
+   "mechanized": {
+    "pbgid": 199105.0,
+    "techtree_bag": {
+     "layout_data_template": "",
+     "branches": [
+      {
+       "branch": {
+        "name": {
+         "locstring": {
+          "name": "name",
+          "value": "11245097"
+         }
+        },
+        "upgrades": [
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/german/battlegroups/mechanized/mechanized_left_1a_raid_package"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/german/battlegroups/mechanized/mechanized_left_2a_stug_assault_group"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/german/battlegroups/mechanized/mechanized_left_2b_8_rad"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/german/battlegroups/mechanized/mechanized_left_panther_production_unlock_ger"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "branch": {
+        "name": {
+         "locstring": {
+          "name": "name",
+          "value": "11245101"
+         }
+        },
+        "upgrades": [
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/german/battlegroups/mechanized/mechanized_right_1a_mobile_repair_ger"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/german/battlegroups/mechanized/mechanized_right_1b_spotting_scopes"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/german/battlegroups/mechanized/mechanized_right_2a_mechanized_assault"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/german/battlegroups/mechanized/mechanized_right_2b_encirclement_barrage"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/german/battlegroups/mechanized/mechanized_right_3a_stosstruppen_package"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/german/battlegroups/mechanized/mechanized_right_3b_wespe"
+          }
+         }
+        ]
+       }
+      }
+     ],
+     "activation_upgrade": {
+      "instance_reference": "upgrade/german/battlegroups/mechanized/mechanized"
+     },
+     "name": {
+      "locstring": {
+       "name": "name",
+       "value": "11182421"
+      }
+     },
+     "tech_tree_type": "battlegroup",
+     "is_default": "False",
+     "ui_position": {
+      "ui_position_column": 0.0,
+      "ui_position_row": 0.0
+     },
+     "image_wide": "battlegroups/german/mechanized_ger_wide"
+    }
+   }
+  },
+  "american": {
+   "airborne": {
+    "pbgid": 199102.0,
+    "techtree_bag": {
+     "layout_data_template": "",
+     "branches": [
+      {
+       "branch": {
+        "name": {
+         "locstring": {
+          "name": "name",
+          "value": "11245089"
+         }
+        },
+        "upgrades": [
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/american/battlegroups/airborne/airborne_left_1b_recon_loiter_us"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/american/battlegroups/airborne/airborne_left_1a_smoke_us"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/american/battlegroups/airborne/airborne_left_2a_supply_drop_us"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/american/battlegroups/airborne/airborne_left_2b_air_dropped_reinforcement_us"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/american/battlegroups/airborne/airborne_left_3a_rocket_strike_us"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/american/battlegroups/airborne/airborne_left_3b_carpet_bombing_run_us"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "branch": {
+        "name": {
+         "locstring": {
+          "name": "name",
+          "value": "11245090"
+         }
+        },
+        "upgrades": [
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/american/battlegroups/airborne/airborne_right_1a_pathfinders_us"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/american/battlegroups/airborne/airborne_right_1b_paradrop_hmg_us"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/american/battlegroups/airborne/airborne_right_2_paratrooper_us"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/american/battlegroups/airborne/airborne_right_3_paradrop_at_gun_us"
+          }
+         }
+        ]
+       }
+      }
+     ],
+     "activation_upgrade": {
+      "instance_reference": "upgrade/american/battlegroups/airborne/airborne"
+     },
+     "name": {
+      "locstring": {
+       "name": "name",
+       "value": "11179625"
+      }
+     },
+     "tech_tree_type": "battlegroup",
+     "is_default": "False",
+     "ui_position": {
+      "ui_position_column": 0.0,
+      "ui_position_row": 0.0
+     },
+     "image_wide": "battlegroups/american/paratroopers_us_wide"
+    }
+   },
+   "special_weapons": {
+    "pbgid": 2164585.0,
+    "techtree_bag": {
+     "layout_data_template": "",
+     "branches": [
+      {
+       "branch": {
+        "name": {
+         "locstring": {
+          "name": "name",
+          "value": "11266051"
+         }
+        },
+        "upgrades": [
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/american/battlegroups/special_weapons/special_weapons_gallant_stand_us"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/american/battlegroups/special_weapons/special_weapons_50cal_mg_us"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/american/battlegroups/special_weapons/special_weapons_bolstered_fire_teams_us"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/american/battlegroups/special_weapons/special_weapons_240mm_heavy_barrage_us"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/american/battlegroups/special_weapons/special_weapons_rapid_reposition_us"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "branch": {
+        "name": {
+         "locstring": {
+          "name": "name",
+          "value": "11266050"
+         }
+        },
+        "upgrades": [
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/american/battlegroups/special_weapons/special_weapons_assault_halftrack_m3_us"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/american/battlegroups/special_weapons/special_weapons_exchangeable_parts_us"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/american/battlegroups/special_weapons/special_weapons_strongpoint_us"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/american/battlegroups/special_weapons/special_weapons_pershing_us"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/american/battlegroups/special_weapons/special_weapons_at_gun_3in_m5_us"
+          }
+         }
+        ]
+       }
+      }
+     ],
+     "activation_upgrade": {
+      "instance_reference": "upgrade/american/battlegroups/special_weapons/special_weapons_us"
+     },
+     "name": {
+      "locstring": {
+       "name": "name",
+       "value": "11266027"
+      }
+     },
+     "tech_tree_type": "battlegroup",
+     "is_default": "False",
+     "ui_position": {
+      "ui_position_column": 0.0,
+      "ui_position_row": 0.0
+     },
+     "image_wide": "battlegroups/american/special_weapons_us_wide"
+    }
+   }
+  },
+  "british": {
+   "british_armored": {
+    "pbgid": 202334.0,
+    "techtree_bag": {
+     "branches": [
+      {
+       "branch": {
+        "name": {
+         "locstring": {
+          "name": "name",
+          "value": "11235159"
+         }
+        },
+        "upgrades": [
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/british/battlegroups/british_armored/british_armored_churchill_production_unlock_uk"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/british/battlegroups/british_armored/british_armored_left_3b_churchill_black_prince_uk"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/british/battlegroups/british_armored/british_armored_left_1a_rigorous_vehicle_training_uk"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/british/battlegroups/british_armored/british_armored_right_1b_forward_repair_assembly_uk"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/british/battlegroups/british_armored/british_armored_right_1_on_hand_sappers"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "branch": {
+        "name": {
+         "locstring": {
+          "name": "name",
+          "value": "11235158"
+         }
+        },
+        "upgrades": [
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/british/battlegroups/british_armored/british_armored_right_1a_light_withdraw_and_refit_uk"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/british/battlegroups/british_armored/british_armored_right_2_crusader_aa_uk"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/british/battlegroups/british_armored/british_armored_right_3a_recon_artillery_uk"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/british/battlegroups/british_armored/british_armored_right_3b_designate_targets_uk"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/british/battlegroups/british_armored/british_armored_left_1b_radio_net_uk"
+          }
+         }
+        ]
+       }
+      }
+     ],
+     "layout_data_template": "",
+     "activation_upgrade": {
+      "instance_reference": "upgrade/british/battlegroups/british_armored/british_armored"
+     },
+     "name": {
+      "locstring": {
+       "name": "name",
+       "value": "11245058"
+      }
+     },
+     "tech_tree_type": "battlegroup",
+     "is_default": "False",
+     "ui_position": {
+      "ui_position_column": 0.0,
+      "ui_position_row": 0.0
+     },
+     "image_wide": "battlegroups/british/armored_uk_wide"
+    }
+   }
+  },
+  "afrika_korps": {
+   "subterfuge": {
+    "pbgid": 2151628.0,
+    "techtree_bag": {
+     "layout_data_template": "",
+     "branches": [
+      {
+       "branch": {
+        "name": {
+         "locstring": {
+          "name": "name",
+          "value": "11260049"
+         }
+        },
+        "upgrades": [
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/afrika_korps/battlegroups/subterfuge/left/infiltration_left_1_vampire_ht_goliath"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/afrika_korps/battlegroups/subterfuge/left/infiltration_left_2a_anti_tank_specialists_ak"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/afrika_korps/battlegroups/subterfuge/left/infiltration_left_2b_ambush_tactics_ak"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/afrika_korps/battlegroups/subterfuge/left/infiltration_left_3_storm_operation_ak"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "branch": {
+        "name": {
+         "locstring": {
+          "name": "name",
+          "value": "11263140"
+         }
+        },
+        "upgrades": [
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/afrika_korps/battlegroups/subterfuge/right/subterfuge_right_1a_intel_radio_beacon"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/afrika_korps/battlegroups/subterfuge/right/subterfuge_right_2a_plunder_ak"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/afrika_korps/battlegroups/subterfuge/right/subterfuge_right_2b_black_market_ak"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/afrika_korps/battlegroups/subterfuge/right/subterfuge_right_1b_siphon_radio_beacon"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/afrika_korps/battlegroups/subterfuge/right/subterfuge_right_3b_firestorm_ak"
+          }
+         },
+         {
+          "upgrade": {
+           "instance_reference": "upgrade/afrika_korps/battlegroups/subterfuge/right/subterfuge_right_3a_disruption_ak"
+          }
+         }
+        ]
+       }
+      }
+     ],
+     "activation_upgrade": {
+      "instance_reference": "upgrade/afrika_korps/battlegroups/subterfuge/subterfuge_ak"
+     },
+     "name": {
+      "locstring": {
+       "name": "name",
+       "value": "11260040"
+      }
+     },
+     "tech_tree_type": "battlegroup",
+     "is_default": "False",
+     "ui_position": {
+      "ui_position_column": 0.0,
+      "ui_position_row": 0.0
+     },
+     "image_wide": "battlegroups/afrika_corps/dak_battlefield_ak_wide"
+    }
+   }
+  }
+ }
+}

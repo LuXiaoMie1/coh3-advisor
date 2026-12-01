@@ -1,0 +1,81 @@
+# 資料格式契約（前端與匯入器共用）
+
+所有產出放 `site/data/`，UTF-8 JSON，前端以 `fetch()` 讀取。任何匯入器失敗時**不可覆寫**既有檔案（fail-closed），並以非零 exit code 結束。
+
+## 共用鍵
+
+- 陣營鍵 `faction`：`usf` | `british` | `wehrmacht` | `dak`
+  - cohdb slug 對照：`americans`→usf、`british_africa`→british、`germans`→wehrmacht、`afrika_korps`→dak
+  - coh3-data race 對照：`american`→usf、`british`/`british_africa`→british、`german`→wehrmacht、`afrika_korps`→dak
+  - Relic race_id（coh3stats dump）：由匯入器自 coh3-stats 原始碼或資料確認，**不可猜**
+- 模式鍵 `mode`：`all` | `1v1` | `2v2` | `3v3` | `4v4`
+- ELO 區間鍵 `band`：`lt1000` | `1000-1200` | `1200-1400` | `1400-1600` | `1600-1800` | `1800+`
+- 勝負統計物件 `Rec`：`{"wins": int, "losses": int, "games": int, "winrate": float(0–1)}`；無資料用 `null`
+
+## 每個檔案都有的 meta
+
+```json
+"meta": {"source": "cohdb.com", "source_urls": ["..."], "retrieved_at": "ISO8601 UTC", "patch": "3.0.4", "importer_version": "1"}
+```
+
+## 1. `site/data/cohdb.json`（scripts/import_cohdb.py）
+
+```json
+{
+  "meta": {...},
+  "archetypes": [
+    {"faction": "usf", "slug": "americans/barracks_motor_pool", "name": "Barracks Motor Pool",
+     "url": "https://cohdb.com/build_orders/americans/barracks_motor_pool",
+     "modes": {"all": Rec, "1v1": Rec, "2v2": Rec, "3v3": Rec, "4v4": Rec},
+     "bands": {"all": {"lt1000": {"winrate": 0.549, "games": 6685} | null, "...": ...}, "1v1": {...}, ...},
+     "openers": [{"label": "Most Common" | "Variant 1", "games": 9949, "steps": [Step]}],
+     "followups": [{"games": 14, "steps": [Step]}],
+     "tech_paths": [{"path": ["Barracks", "Motor Pool", "Tank Depot"], "games": 11271, "share": 0.561}]}
+  ],
+  "index_variants": [
+    {"faction": "british", "parent_slug": "british_africa/platoon_command", "variant": "Humber",
+     "name": "Platoon Command · Humber", "wins": 5125, "losses": 4885, "games": 10010}
+  ],
+  "battlegroups": [
+    {"faction": "usf", "name": "Airborne Battlegroup", "wins": 4902, "losses": 4230, "games": 9132,
+     "winrate": 0.537, "adjusted": 4.82, "selections": 9132}
+  ]
+}
+```
+
+`Step` = `{"name": "Riflemen Squad", "icon": "american/infantry/riflemen_us"}`（icon 為 cohdb 圖片路徑去掉 `/assets/races/` 與雜湊尾碼；前端不直接連 cohdb 圖片）。
+
+`index_variants` 來自 `/build_orders` 索引頁（索引頁的連結帶 `?variant=`，**只讀索引頁上的數字，不請求 variant 頁**）。
+
+## 2. `site/data/gamedata.json`（scripts/import_gamedata.py，來源 cohstats/coh3-data，MIT）
+
+```json
+{
+  "meta": {..., "source": "github.com/cohstats/coh3-data", "license": "MIT", "tag": "v3.0.4-1"},
+  "factions": {"usf": {"name_en": "US Forces", "name_zh": "..."}, ...},
+  "battlegroups": [
+    {"faction": "usf", "id": "airborne", "name_en": "Airborne Battlegroup", "name_zh": "...",
+     "cohdb_name": "Airborne Battlegroup" | null,
+     "branches": [{"name_en": "...", "name_zh": "...",
+                   "upgrades": [{"id": "...", "name_en": "...", "name_zh": "...", "cp": 1 | null}]}]}
+  ],
+  "maps": {"faymonville": {"name_en": "...", "name_zh": "..." | null, "players": 2 | null}}
+}
+```
+
+`cohdb_name` 用於與 cohdb.json 的 battlegroups[].name 對應；對不上的列在匯入器輸出的警告中，不要硬配。
+
+## 3. `site/data/matchstats.json`（scripts/import_matchstats.py，來源 storage.coh3stats.com 每日對戰 dump）
+
+只算自動配對（matchtype_id 20–23 → 1v1–4v4）。玩家的 band 依該玩家 `oldrating`。預設取最近 7 天。
+
+```json
+{
+  "meta": {..., "source": "coh3stats.com open data", "days": ["2026-11-24", ...], "matches": 123456},
+  "factions": {"1v1": {"all": {"usf": Rec, ...}, "lt1000": {...}, ...}, "2v2": ..., "all": ...},
+  "matchups_1v1": {"all": {"usf": {"wehrmacht": Rec, "dak": Rec}, ...}, "lt1000": {...}, ...},
+  "maps": {"1v1": {"faymonville": {"usf": Rec, ...}, ...}, ...}
+}
+```
+
+（Rec 以「玩家-場」為單位；matchups 以 1v1 的我方陣營對敵方陣營計。）

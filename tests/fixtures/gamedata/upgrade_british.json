@@ -1,0 +1,416 @@
+{
+ "battlegroups": {
+  "british_armored": {
+   "british_armored_churchill_production_unlock_uk": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "0"
+       }
+      }
+     },
+     "requirements": [
+      {
+       "required": {
+        "template_reference": {
+         "name": "required",
+         "value": "requirements\\required_player_resources"
+        },
+        "reason": "usage",
+        "ui_name": {
+         "locstring": {
+          "name": "ui_name",
+          "value": "0"
+         }
+        },
+        "resource": {
+         "action": 0.0,
+         "command": 0.0,
+         "popcap": 0.0,
+         "fuel": 0.0,
+         "munition": 0.0,
+         "manpower": 0.0,
+         "requisition": 0.0,
+         "ultimate": 0.0,
+         "ability_resource_1": 0.0,
+         "ability_resource_2": 0.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "british_armored_left_3b_churchill_black_prince_uk": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "11184728"
+       }
+      }
+     },
+     "requirements": [
+      {
+       "required": {
+        "template_reference": {
+         "name": "required",
+         "value": "requirements\\required_player_resources"
+        },
+        "reason": "usage",
+        "ui_name": {
+         "locstring": {
+          "name": "ui_name",
+          "value": "0"
+         }
+        },
+        "resource": {
+         "action": 0.0,
+         "command": 9.0,
+         "popcap": 0.0,
+         "fuel": 0.0,
+         "munition": 0.0,
+         "manpower": 0.0,
+         "requisition": 0.0,
+         "ultimate": 0.0,
+         "ability_resource_1": 0.0,
+         "ability_resource_2": 0.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "british_armored_left_1a_rigorous_vehicle_training_uk": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "11199712"
+       }
+      }
+     },
+     "requirements": [
+      {
+       "required": {
+        "template_reference": {
+         "name": "required",
+         "value": "requirements\\required_player_resources"
+        },
+        "reason": "usage",
+        "ui_name": {
+         "locstring": {
+          "name": "ui_name",
+          "value": "0"
+         }
+        },
+        "resource": {
+         "action": 0.0,
+         "command": 1.0,
+         "popcap": 0.0,
+         "fuel": 0.0,
+         "munition": 0.0,
+         "manpower": 0.0,
+         "requisition": 0.0,
+         "ultimate": 0.0,
+         "ability_resource_1": 0.0,
+         "ability_resource_2": 0.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "british_armored_right_1b_forward_repair_assembly_uk": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "11184732"
+       }
+      }
+     },
+     "requirements": [
+      {
+       "required": {
+        "template_reference": {
+         "name": "required",
+         "value": "requirements\\required_player_resources"
+        },
+        "reason": "usage",
+        "ui_name": {
+         "locstring": {
+          "name": "ui_name",
+          "value": "0"
+         }
+        },
+        "resource": {
+         "action": 0.0,
+         "command": 1.0,
+         "popcap": 0.0,
+         "fuel": 0.0,
+         "munition": 0.0,
+         "manpower": 0.0,
+         "requisition": 0.0,
+         "ultimate": 0.0,
+         "ability_resource_1": 0.0,
+         "ability_resource_2": 0.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "british_armored_right_1_on_hand_sappers": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "11247050"
+       }
+      }
+     },
+     "requirements": [
+      {
+       "required": {
+        "template_reference": {
+         "name": "required",
+         "value": "requirements\\required_player_resources"
+        },
+        "reason": "usage",
+        "ui_name": {
+         "locstring": {
+          "name": "ui_name",
+          "value": "0"
+         }
+        },
+        "resource": {
+         "action": 0.0,
+         "command": 2.0,
+         "popcap": 0.0,
+         "fuel": 0.0,
+         "munition": 0.0,
+         "manpower": 0.0,
+         "requisition": 0.0,
+         "ultimate": 0.0,
+         "ability_resource_1": 0.0,
+         "ability_resource_2": 0.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "british_armored_right_1a_light_withdraw_and_refit_uk": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "11184731"
+       }
+      }
+     },
+     "requirements": [
+      {
+       "required": {
+        "template_reference": {
+         "name": "required",
+         "value": "requirements\\required_player_resources"
+        },
+        "reason": "usage",
+        "ui_name": {
+         "locstring": {
+          "name": "ui_name",
+          "value": "0"
+         }
+        },
+        "resource": {
+         "action": 0.0,
+         "command": 1.0,
+         "popcap": 0.0,
+         "fuel": 0.0,
+         "munition": 0.0,
+         "manpower": 0.0,
+         "requisition": 0.0,
+         "ultimate": 0.0,
+         "ability_resource_1": 0.0,
+         "ability_resource_2": 0.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "british_armored_right_2_crusader_aa_uk": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "0"
+       }
+      }
+     },
+     "requirements": [
+      {
+       "required": {
+        "template_reference": {
+         "name": "required",
+         "value": "requirements\\required_player_resources"
+        },
+        "reason": "usage",
+        "ui_name": {
+         "locstring": {
+          "name": "ui_name",
+          "value": "0"
+         }
+        },
+        "resource": {
+         "action": 0.0,
+         "command": 1.0,
+         "popcap": 0.0,
+         "fuel": 0.0,
+         "munition": 0.0,
+         "manpower": 0.0,
+         "requisition": 0.0,
+         "ultimate": 0.0,
+         "ability_resource_1": 0.0,
+         "ability_resource_2": 0.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "british_armored_right_3a_recon_artillery_uk": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "11184736"
+       }
+      }
+     },
+     "requirements": [
+      {
+       "required": {
+        "template_reference": {
+         "name": "required",
+         "value": "requirements\\required_player_resources"
+        },
+        "reason": "usage",
+        "ui_name": {
+         "locstring": {
+          "name": "ui_name",
+          "value": "0"
+         }
+        },
+        "resource": {
+         "action": 0.0,
+         "command": 4.0,
+         "popcap": 0.0,
+         "fuel": 0.0,
+         "munition": 0.0,
+         "manpower": 0.0,
+         "requisition": 0.0,
+         "ultimate": 0.0,
+         "ability_resource_1": 0.0,
+         "ability_resource_2": 0.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "british_armored_right_3b_designate_targets_uk": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "11184739"
+       }
+      }
+     },
+     "requirements": [
+      {
+       "required": {
+        "template_reference": {
+         "name": "required",
+         "value": "requirements\\required_player_resources"
+        },
+        "reason": "usage",
+        "ui_name": {
+         "locstring": {
+          "name": "ui_name",
+          "value": "0"
+         }
+        },
+        "resource": {
+         "action": 0.0,
+         "command": 2.0,
+         "popcap": 0.0,
+         "fuel": 0.0,
+         "munition": 0.0,
+         "manpower": 0.0,
+         "requisition": 0.0,
+         "ultimate": 0.0,
+         "ability_resource_1": 0.0,
+         "ability_resource_2": 0.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "british_armored_left_1b_radio_net_uk": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "11191948"
+       }
+      }
+     },
+     "requirements": [
+      {
+       "required": {
+        "template_reference": {
+         "name": "required",
+         "value": "requirements\\required_player_resources"
+        },
+        "reason": "usage",
+        "ui_name": {
+         "locstring": {
+          "name": "ui_name",
+          "value": "0"
+         }
+        },
+        "resource": {
+         "action": 0.0,
+         "command": 1.0,
+         "popcap": 0.0,
+         "fuel": 0.0,
+         "munition": 0.0,
+         "manpower": 0.0,
+         "requisition": 0.0,
+         "ultimate": 0.0,
+         "ability_resource_1": 0.0,
+         "ability_resource_2": 0.0
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

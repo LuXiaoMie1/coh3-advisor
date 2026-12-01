@@ -1,0 +1,79 @@
+// 推薦引擎（純函式，無 DOM）。資料格式見 docs/schema.md。
+// 方法：統計層取「最細且樣本足夠」的切片，向同陣營加權平均做貝氏收縮，
+// 分數 = 收縮後勝率 − 陣營平均（百分點）；手工層只能加減最多 ±2 點並逐條列出理由。
+
+export const MIN_SAMPLE = 30;
+const ARCH_K = 50;   // archetype 收縮強度（虛擬場數）
+const BG_K = 100;    // battlegroup 收縮強度
+const BIAS_CAP = 2;
+
+export function confidenceOf(games) {
+  if (games >= 300) return "high";
+  if (games >= 100) return "medium";
+  if (games >= MIN_SAMPLE) return "low";
+  return "none";
+}
+
+function fromRec(r) {
+  if (!r || !r.games) return null;
+  const wins = r.wins ?? Math.round(r.winrate * r.games);
+  return { wins, games: r.games };
+}
+
+// 回傳 {wins, games, level: band|mode|all|none, fallbackReason?}
+export function pickEvidence(arch, mode, band) {
+  let fallbackReason;
+  if (band && band !== "all") {
+    const b = fromRec(arch.bands?.[mode]?.[band]);
+    if (b && b.games >= MIN_SAMPLE) return { ...b, level: "band" };
+    fallbackReason = "band-sample-small";
+  }
+  const m = fromRec(arch.modes?.[mode]);
+  if (m && m.games >= MIN_SAMPLE) return { ...m, level: "mode", fallbackReason };
+  const a = fromRec(arch.modes?.all);
+  if (a && a.games >= MIN_SAMPLE) return { ...a, level: "all", fallbackReason: fallbackReason ?? "mode-sample-small" };
+  return { wins: 0, games: 0, level: "none", fallbackReason: "no-data" };
+}
+
+const LEVEL_ZH = { band: "此模式＋此 ELO 區間", mode: "此模式全部 ELO", all: "全模式合計", none: "無資料" };
+
+export function scoreArchetypes(cohdb, curated, { faction, mode, band }) {
+  const list = (cohdb.archetypes || []).filter((a) => a.faction === faction);
+  if (!list.length) return [];
+  const ev = list.map((a) => [a, pickEvidence(a, mode, band)]);
+  const W = ev.reduce((s, [, e]) => s + e.wins, 0);
+  const N = ev.reduce((s, [, e]) => s + e.games, 0);
+  const prior = N ? W / N : 0.5;
+
+  return ev.map(([a, e]) => {
+    const shrunk = (e.wins + ARCH_K * prior) / (e.games + ARCH_K);
+    const cur = curated?.archetypes?.[a.slug];
+    const curatedBias = cur?.bias ? Math.max(-BIAS_CAP, Math.min(BIAS_CAP, cur.bias)) : 0;
+    const confidence = confidenceOf(e.games);
+    const stat = confidence === "none" ? 0 : (shrunk - prior) * 100;
+    const reasons = [
+      `統計依據：${LEVEL_ZH[e.level]}，${e.games.toLocaleString()} 場` +
+        (e.games ? `，原始勝率 ${(100 * e.wins / e.games).toFixed(1)}%` : ""),
+    ];
+    if (e.fallbackReason === "band-sample-small") reasons.push("此 ELO 區間樣本不足 30 場，改用較粗的切片");
+    if (confidence === "none") reasons.push("樣本不足，不計入統計分數");
+    if (curatedBias) reasons.push(`手工調整 ${curatedBias > 0 ? "+" : ""}${curatedBias} 點：${cur.note_zh || ""}`);
+    return {
+      slug: a.slug, name: a.name, archetype: a, evidence: e, prior, shrunk,
+      confidence, curatedBias, score: stat + curatedBias, reasons,
+    };
+  }).sort((x, y) => y.score - x.score || y.evidence.games - x.evidence.games);
+}
+
+export function rankBattlegroups(cohdb, faction) {
+  const list = (cohdb.battlegroups || []).filter((b) => b.faction === faction);
+  const W = list.reduce((s, b) => s + b.wins, 0);
+  const N = list.reduce((s, b) => s + b.games, 0);
+  const prior = N ? W / N : 0.5;
+  return list.map((b) => {
+    const shrunk = (b.wins + BG_K * prior) / (b.games + BG_K);
+    const confidence = confidenceOf(b.games);
+    return { ...b, prior, shrunk, confidence, score: confidence === "none" ? 0 : (shrunk - prior) * 100 };
+  }).sort((x, y) =>
+    (x.confidence === "none") - (y.confidence === "none") || y.score - x.score || y.games - x.games);
+}

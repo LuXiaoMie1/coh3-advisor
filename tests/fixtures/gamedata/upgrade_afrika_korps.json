@@ -1,0 +1,420 @@
+{
+ "battlegroups": {
+  "subterfuge": {
+   "left": {
+    "infiltration_left_1_vampire_ht_goliath": {
+     "upgrade_bag": {
+      "ui_info": {
+       "screen_name": {
+        "locstring": {
+         "name": "screen_name",
+         "value": "11262731"
+        }
+       }
+      },
+      "requirements": [
+       {
+        "required": {
+         "template_reference": {
+          "name": "required",
+          "value": "requirements\\required_player_resources"
+         },
+         "reason": "usage",
+         "ui_name": {
+          "locstring": {
+           "name": "ui_name",
+           "value": "0"
+          }
+         },
+         "resource": {
+          "action": 0.0,
+          "command": 1.0,
+          "popcap": 0.0,
+          "fuel": 0.0,
+          "munition": 0.0,
+          "manpower": 0.0,
+          "requisition": 0.0,
+          "ultimate": 0.0,
+          "ability_resource_1": 0.0,
+          "ability_resource_2": 0.0
+         }
+        }
+       }
+      ]
+     }
+    },
+    "infiltration_left_2a_anti_tank_specialists_ak": {
+     "upgrade_bag": {
+      "ui_info": {
+       "screen_name": {
+        "locstring": {
+         "name": "screen_name",
+         "value": "11261639"
+        }
+       }
+      },
+      "requirements": [
+       {
+        "required": {
+         "template_reference": {
+          "name": "required",
+          "value": "requirements\\required_player_resources"
+         },
+         "reason": "usage",
+         "ui_name": {
+          "locstring": {
+           "name": "ui_name",
+           "value": "0"
+          }
+         },
+         "resource": {
+          "action": 0.0,
+          "command": 2.0,
+          "popcap": 0.0,
+          "fuel": 0.0,
+          "munition": 0.0,
+          "manpower": 0.0,
+          "requisition": 0.0,
+          "ultimate": 0.0,
+          "ability_resource_1": 0.0,
+          "ability_resource_2": 0.0
+         }
+        }
+       }
+      ]
+     }
+    },
+    "infiltration_left_2b_ambush_tactics_ak": {
+     "upgrade_bag": {
+      "ui_info": {
+       "screen_name": {
+        "locstring": {
+         "name": "screen_name",
+         "value": "11261569"
+        }
+       }
+      },
+      "requirements": [
+       {
+        "required": {
+         "template_reference": {
+          "name": "required",
+          "value": "requirements\\required_player_resources"
+         },
+         "reason": "usage",
+         "ui_name": {
+          "locstring": {
+           "name": "ui_name",
+           "value": "0"
+          }
+         },
+         "resource": {
+          "action": 0.0,
+          "command": 3.0,
+          "popcap": 0.0,
+          "fuel": 0.0,
+          "munition": 0.0,
+          "manpower": 0.0,
+          "requisition": 0.0,
+          "ultimate": 0.0,
+          "ability_resource_1": 0.0,
+          "ability_resource_2": 0.0
+         }
+        }
+       }
+      ]
+     }
+    },
+    "infiltration_left_3_storm_operation_ak": {
+     "upgrade_bag": {
+      "ui_info": {
+       "screen_name": {
+        "locstring": {
+         "name": "screen_name",
+         "value": "11260256"
+        }
+       }
+      },
+      "requirements": [
+       {
+        "required": {
+         "template_reference": {
+          "name": "required",
+          "value": "requirements\\required_player_resources"
+         },
+         "reason": "usage",
+         "ui_name": {
+          "locstring": {
+           "name": "ui_name",
+           "value": "0"
+          }
+         },
+         "resource": {
+          "action": 0.0,
+          "command": 4.0,
+          "popcap": 0.0,
+          "fuel": 0.0,
+          "munition": 0.0,
+          "manpower": 0.0,
+          "requisition": 0.0,
+          "ultimate": 0.0,
+          "ability_resource_1": 0.0,
+          "ability_resource_2": 0.0
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   "right": {
+    "subterfuge_right_1a_intel_radio_beacon": {
+     "upgrade_bag": {
+      "ui_info": {
+       "screen_name": {
+        "locstring": {
+         "name": "screen_name",
+         "value": "11261665"
+        }
+       }
+      },
+      "requirements": [
+       {
+        "required": {
+         "template_reference": {
+          "name": "required",
+          "value": "requirements\\required_player_resources"
+         },
+         "reason": "usage",
+         "ui_name": {
+          "locstring": {
+           "name": "ui_name",
+           "value": "0"
+          }
+         },
+         "resource": {
+          "action": 0.0,
+          "command": 1.0,
+          "popcap": 0.0,
+          "fuel": 0.0,
+          "munition": 0.0,
+          "manpower": 0.0,
+          "requisition": 0.0,
+          "ultimate": 0.0,
+          "ability_resource_1": 0.0,
+          "ability_resource_2": 0.0
+         }
+        }
+       }
+      ]
+     }
+    },
+    "subterfuge_right_2a_plunder_ak": {
+     "upgrade_bag": {
+      "ui_info": {
+       "screen_name": {
+        "locstring": {
+         "name": "screen_name",
+         "value": "11260101"
+        }
+       }
+      },
+      "requirements": [
+       {
+        "required": {
+         "template_reference": {
+          "name": "required",
+          "value": "requirements\\required_player_resources"
+         },
+         "reason": "usage",
+         "ui_name": {
+          "locstring": {
+           "name": "ui_name",
+           "value": "0"
+          }
+         },
+         "resource": {
+          "action": 0.0,
+          "command": 2.0,
+          "popcap": 0.0,
+          "fuel": 0.0,
+          "munition": 0.0,
+          "manpower": 0.0,
+          "requisition": 0.0,
+          "ultimate": 0.0,
+          "ability_resource_1": 0.0,
+          "ability_resource_2": 0.0
+         }
+        }
+       }
+      ]
+     }
+    },
+    "subterfuge_right_2b_black_market_ak": {
+     "upgrade_bag": {
+      "ui_info": {
+       "screen_name": {
+        "locstring": {
+         "name": "screen_name",
+         "value": "11260078"
+        }
+       }
+      },
+      "requirements": [
+       {
+        "required": {
+         "template_reference": {
+          "name": "required",
+          "value": "requirements\\required_player_resources"
+         },
+         "reason": "usage",
+         "ui_name": {
+          "locstring": {
+           "name": "ui_name",
+           "value": "0"
+          }
+         },
+         "resource": {
+          "action": 0.0,
+          "command": 3.0,
+          "popcap": 0.0,
+          "fuel": 0.0,
+          "munition": 0.0,
+          "manpower": 0.0,
+          "requisition": 0.0,
+          "ultimate": 0.0,
+          "ability_resource_1": 0.0,
+          "ability_resource_2": 0.0
+         }
+        }
+       }
+      ]
+     }
+    },
+    "subterfuge_right_1b_siphon_radio_beacon": {
+     "upgrade_bag": {
+      "ui_info": {
+       "screen_name": {
+        "locstring": {
+         "name": "screen_name",
+         "value": "11261515"
+        }
+       }
+      },
+      "requirements": [
+       {
+        "required": {
+         "template_reference": {
+          "name": "required",
+          "value": "requirements\\required_player_resources"
+         },
+         "reason": "usage",
+         "ui_name": {
+          "locstring": {
+           "name": "ui_name",
+           "value": "0"
+          }
+         },
+         "resource": {
+          "action": 0.0,
+          "command": 0.0,
+          "popcap": 0.0,
+          "fuel": 0.0,
+          "munition": 0.0,
+          "manpower": 0.0,
+          "requisition": 0.0,
+          "ultimate": 0.0,
+          "ability_resource_1": 0.0,
+          "ability_resource_2": 0.0
+         }
+        }
+       }
+      ]
+     }
+    },
+    "subterfuge_right_3b_firestorm_ak": {
+     "upgrade_bag": {
+      "ui_info": {
+       "screen_name": {
+        "locstring": {
+         "name": "screen_name",
+         "value": "11259813"
+        }
+       }
+      },
+      "requirements": [
+       {
+        "required": {
+         "template_reference": {
+          "name": "required",
+          "value": "requirements\\required_player_resources"
+         },
+         "reason": "usage",
+         "ui_name": {
+          "locstring": {
+           "name": "ui_name",
+           "value": "0"
+          }
+         },
+         "resource": {
+          "action": 0.0,
+          "command": 2.0,
+          "popcap": 0.0,
+          "fuel": 0.0,
+          "munition": 0.0,
+          "manpower": 0.0,
+          "requisition": 0.0,
+          "ultimate": 0.0,
+          "ability_resource_1": 0.0,
+          "ability_resource_2": 0.0
+         }
+        }
+       }
+      ]
+     }
+    },
+    "subterfuge_right_3a_disruption_ak": {
+     "upgrade_bag": {
+      "ui_info": {
+       "screen_name": {
+        "locstring": {
+         "name": "screen_name",
+         "value": "11261776"
+        }
+       }
+      },
+      "requirements": [
+       {
+        "required": {
+         "template_reference": {
+          "name": "required",
+          "value": "requirements\\required_player_resources"
+         },
+         "reason": "usage",
+         "ui_name": {
+          "locstring": {
+           "name": "ui_name",
+           "value": "0"
+          }
+         },
+         "resource": {
+          "action": 0.0,
+          "command": 2.0,
+          "popcap": 0.0,
+          "fuel": 0.0,
+          "munition": 0.0,
+          "manpower": 0.0,
+          "requisition": 0.0,
+          "ultimate": 0.0,
+          "ability_resource_1": 0.0,
+          "ability_resource_2": 0.0
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

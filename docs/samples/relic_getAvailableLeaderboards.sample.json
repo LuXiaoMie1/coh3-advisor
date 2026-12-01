@@ -1,0 +1,30 @@
+{
+ "result": {
+  "code": 0,
+  "message": "SUCCESS"
+ },
+ "leaderboards": [
+  {
+   "id": 2130255,
+   "name": "1v1AmericanUnranked",
+   "isranked": 1,
+   "leaderboardmap": [
+    {
+     "matchtype_id": 20,
+     "statgroup_type": 0,
+     "race_id": 129494
+    }
+   ]
+  },
+  {
+   "id": 2130256,
+   "name": "1v1American",
+   "isranked": 1,
+   "leaderboardmap": [
+    {
+     "matchtype_id": 1,
+     "statgroup_type": 0,
+     "race_id": 129494
+    }
+   ]
+  },

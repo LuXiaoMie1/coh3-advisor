@@ -1,0 +1,30 @@
+afrika_korps/armored_support pbgid=2075338.0 nameid=11223239 en=Armored Support zh=裝甲支援
+afrika_korps/elite_forces pbgid=2169469.0 nameid=11273196 en=Elite Forces Battlegroup zh=精英部隊戰鬥群
+afrika_korps/italian_combined_arms pbgid=2074237.0 nameid=11222427 en=Italian Combined Arms zh=義大利聯合兵種
+afrika_korps/italian_infantry pbgid=2072429.0 nameid=11220719 en=Italian Infantry zh=義大利步兵
+afrika_korps/kriegsmarine pbgid=2166450.0 nameid=11268220 en=Kriegsmarine Battlegroup zh=戰爭海軍戰鬥群
+afrika_korps/panzerjager_kommand pbgid=2164392.0 nameid=11265827 en=Panzerjäger Kommand Battlegroup zh=坦克殺手指揮部戰鬥群
+afrika_korps/subterfuge pbgid=2151628.0 nameid=11260040 en=Battlefield Espionage Battlegroup zh=戰地諜報戰鬥群
+american/airborne pbgid=199102.0 nameid=11179625 en=Airborne Battlegroup zh=空中戰鬥群
+american/armored pbgid=199103.0 nameid=11179626 en=Armored Battlegroup zh=裝甲戰鬥群
+american/french pbgid=2168636.0 nameid=11272599 en=Free French Battlegroup zh=自由法國戰鬥群
+american/infantry pbgid=199104.0 nameid=11179627 en=Advanced Infantry Battlegroup zh=高級步兵戰鬥群
+american/partisans pbgid=2166941.0 nameid=11270263 en=Italian Partisan Battlegroup zh=義大利游擊隊戰鬥群
+american/special_operations pbgid=201151.0 nameid=11183783 en=Special Operations Battlegroup zh=特種作戰戰鬥群
+american/special_weapons pbgid=2164585.0 nameid=11266027 en=Heavy Weapons zh=重型武器
+british/australian_defense pbgid=2031369.0 nameid=11259593 en=Australian Defense Battlegroup zh=澳大利亞防禦戰鬥群
+british/british_air_and_sea pbgid=222365.0 nameid=11192975 en=Air and Sea Battlegroup zh=海空戰鬥群
+british/british_armored pbgid=202334.0 nameid=11245058 en=Heavy Armor Battlegroup zh=重型裝甲戰鬥群
+british/canadian_shock pbgid=2164115.0 nameid=11265573 en=Canadian Shock Battlegroup zh=加拿大突擊戰鬥群
+british/indian_artillery pbgid=201661.0 nameid=11184139 en=Indian Artillery Battlegroup zh=印度炮兵戰鬥群
+british/polish_cavalry pbgid=2166230.0 nameid=11267989 en=Polish Cavalry Battlegroup zh=波蘭騎兵戰鬥群
+british/special_services pbgid=2169174.0 nameid=11272891 en=Special Service Battlegroup zh=特勤戰鬥群
+german/breakthrough pbgid=199106.0 nameid=11182422 en=Breakthrough Battlegroup zh=突破戰鬥群
+german/coastal pbgid=2033170.0 nameid=11201992 en=Italian Coastal Battlegroup zh=義大利海岸戰鬥群
+german/last_stand pbgid=2166744.0 nameid=11270096 en=Last Stand Battlegroup zh=背水一戰戰鬥群
+german/luftwaffe pbgid=199091.0 nameid=11182420 en=Luftwaffe Battlegroup zh=德國空軍戰鬥群
+german/mechanized pbgid=199105.0 nameid=11182421 en=Mechanized Battlegroup zh=機械化戰鬥群
+german/siegebreakers pbgid=2168959.0 nameid=11272752 en=Siege Breaker Battlegroup zh=破城者戰鬥群
+german/terror pbgid=2163770.0 nameid=11265254 en=Terror Battlegroup zh=恐懼戰鬥群
+11152673 Americans | 美國人
+11154247 US Forces | 美國軍隊

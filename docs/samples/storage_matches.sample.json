@@ -1,0 +1,30 @@
+{
+ "id": 93267213,
+ "creator_profile_id": 961983,
+ "mapname": "faymonville",
+ "maxplayers": 16,
+ "matchtype_id": 20,
+ "description": "AUTOMATCH",
+ "startgametime": 1795910414,
+ "completiontime": 1795910445,
+ "matchhistoryreportresults": [
+  {
+   "profile_id": 155147,
+   "resulttype": 1,
+   "teamid": 0,
+   "race_id": 198437,
+   "counters": "{\"abil\":1,\"addonkill\":0,\"blost\":0,\"bprod\":5,\"cabil\":0,\"cflag",
+   "matchhistorymember": {
+    "statgroup_id": 104290,
+    "wins": 259,
+    "losses": 177,
+    "streak": 2,
+    "arbitration": 1,
+    "outcome": 1,
+    "oldrating": 1368,
+    "newrating": 1375,
+    "reporttype": 1
+   }
+  },
+  {
+   "profile_id": 961983,

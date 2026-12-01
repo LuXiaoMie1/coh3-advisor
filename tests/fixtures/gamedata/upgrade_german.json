@@ -1,0 +1,416 @@
+{
+ "battlegroups": {
+  "mechanized": {
+   "mechanized_left_1a_raid_package": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "11181689"
+       }
+      }
+     },
+     "requirements": [
+      {
+       "required": {
+        "template_reference": {
+         "name": "required",
+         "value": "requirements\\required_player_resources"
+        },
+        "reason": "usage",
+        "ui_name": {
+         "locstring": {
+          "name": "ui_name",
+          "value": "0"
+         }
+        },
+        "resource": {
+         "action": 0.0,
+         "command": 2.0,
+         "popcap": 0.0,
+         "fuel": 0.0,
+         "munition": 0.0,
+         "manpower": 0.0,
+         "requisition": 0.0,
+         "ultimate": 0.0,
+         "ability_resource_1": 0.0,
+         "ability_resource_2": 0.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "mechanized_left_2a_stug_assault_group": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "11181724"
+       }
+      }
+     },
+     "requirements": [
+      {
+       "required": {
+        "template_reference": {
+         "name": "required",
+         "value": "requirements\\required_player_resources"
+        },
+        "reason": "usage",
+        "ui_name": {
+         "locstring": {
+          "name": "ui_name",
+          "value": "0"
+         }
+        },
+        "resource": {
+         "action": 0.0,
+         "command": 2.0,
+         "popcap": 0.0,
+         "fuel": 0.0,
+         "munition": 0.0,
+         "manpower": 0.0,
+         "requisition": 0.0,
+         "ultimate": 0.0,
+         "ability_resource_1": 0.0,
+         "ability_resource_2": 0.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "mechanized_left_2b_8_rad": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "11241733"
+       }
+      }
+     },
+     "requirements": [
+      {
+       "required": {
+        "template_reference": {
+         "name": "required",
+         "value": "requirements\\required_player_resources"
+        },
+        "reason": "usage",
+        "ui_name": {
+         "locstring": {
+          "name": "ui_name",
+          "value": "0"
+         }
+        },
+        "resource": {
+         "action": 0.0,
+         "command": 2.0,
+         "popcap": 0.0,
+         "fuel": 0.0,
+         "munition": 0.0,
+         "manpower": 0.0,
+         "requisition": 0.0,
+         "ultimate": 0.0,
+         "ability_resource_1": 0.0,
+         "ability_resource_2": 0.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "mechanized_left_panther_production_unlock_ger": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "0"
+       }
+      }
+     },
+     "requirements": [
+      {
+       "required": {
+        "template_reference": {
+         "name": "required",
+         "value": "requirements\\required_player_resources"
+        },
+        "reason": "usage",
+        "ui_name": {
+         "locstring": {
+          "name": "ui_name",
+          "value": "0"
+         }
+        },
+        "resource": {
+         "action": 0.0,
+         "command": 2.0,
+         "popcap": 0.0,
+         "fuel": 0.0,
+         "munition": 0.0,
+         "manpower": 0.0,
+         "requisition": 0.0,
+         "ultimate": 0.0,
+         "ability_resource_1": 0.0,
+         "ability_resource_2": 0.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "mechanized_right_1a_mobile_repair_ger": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "11261224"
+       }
+      }
+     },
+     "requirements": [
+      {
+       "required": {
+        "template_reference": {
+         "name": "required",
+         "value": "requirements\\required_player_resources"
+        },
+        "reason": "usage",
+        "ui_name": {
+         "locstring": {
+          "name": "ui_name",
+          "value": "0"
+         }
+        },
+        "resource": {
+         "action": 0.0,
+         "command": 1.0,
+         "popcap": 0.0,
+         "fuel": 0.0,
+         "munition": 0.0,
+         "manpower": 0.0,
+         "requisition": 0.0,
+         "ultimate": 0.0,
+         "ability_resource_1": 0.0,
+         "ability_resource_2": 0.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "mechanized_right_1b_spotting_scopes": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "11158350"
+       }
+      }
+     },
+     "requirements": [
+      {
+       "required": {
+        "template_reference": {
+         "name": "required",
+         "value": "requirements\\required_player_resources"
+        },
+        "reason": "usage",
+        "ui_name": {
+         "locstring": {
+          "name": "ui_name",
+          "value": "0"
+         }
+        },
+        "resource": {
+         "action": 0.0,
+         "command": 1.0,
+         "popcap": 0.0,
+         "fuel": 0.0,
+         "munition": 0.0,
+         "manpower": 0.0,
+         "requisition": 0.0,
+         "ultimate": 0.0,
+         "ability_resource_1": 0.0,
+         "ability_resource_2": 0.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "mechanized_right_2a_mechanized_assault": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "11243856"
+       }
+      }
+     },
+     "requirements": [
+      {
+       "required": {
+        "template_reference": {
+         "name": "required",
+         "value": "requirements\\required_player_resources"
+        },
+        "reason": "usage",
+        "ui_name": {
+         "locstring": {
+          "name": "ui_name",
+          "value": "0"
+         }
+        },
+        "resource": {
+         "action": 0.0,
+         "command": 2.0,
+         "popcap": 0.0,
+         "fuel": 0.0,
+         "munition": 0.0,
+         "manpower": 0.0,
+         "requisition": 0.0,
+         "ultimate": 0.0,
+         "ability_resource_1": 0.0,
+         "ability_resource_2": 0.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "mechanized_right_2b_encirclement_barrage": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "11243836"
+       }
+      }
+     },
+     "requirements": [
+      {
+       "required": {
+        "template_reference": {
+         "name": "required",
+         "value": "requirements\\required_player_resources"
+        },
+        "reason": "usage",
+        "ui_name": {
+         "locstring": {
+          "name": "ui_name",
+          "value": "0"
+         }
+        },
+        "resource": {
+         "action": 0.0,
+         "command": 3.0,
+         "popcap": 0.0,
+         "fuel": 0.0,
+         "munition": 0.0,
+         "manpower": 0.0,
+         "requisition": 0.0,
+         "ultimate": 0.0,
+         "ability_resource_1": 0.0,
+         "ability_resource_2": 0.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "mechanized_right_3a_stosstruppen_package": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "11243834"
+       }
+      }
+     },
+     "requirements": [
+      {
+       "required": {
+        "template_reference": {
+         "name": "required",
+         "value": "requirements\\required_player_resources"
+        },
+        "reason": "usage",
+        "ui_name": {
+         "locstring": {
+          "name": "ui_name",
+          "value": "0"
+         }
+        },
+        "resource": {
+         "action": 0.0,
+         "command": 1.0,
+         "popcap": 0.0,
+         "fuel": 0.0,
+         "munition": 0.0,
+         "manpower": 0.0,
+         "requisition": 0.0,
+         "ultimate": 0.0,
+         "ability_resource_1": 0.0,
+         "ability_resource_2": 0.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "mechanized_right_3b_wespe": {
+    "upgrade_bag": {
+     "ui_info": {
+      "screen_name": {
+       "locstring": {
+        "name": "screen_name",
+        "value": "11239184"
+       }
+      }
+     },
+     "requirements": [
+      {
+       "required": {
+        "template_reference": {
+         "name": "required",
+         "value": "requirements\\required_player_resources"
+        },
+        "reason": "usage",
+        "ui_name": {
+         "locstring": {
+          "name": "ui_name",
+          "value": "0"
+         }
+        },
+        "resource": {
+         "action": 0.0,
+         "command": 2.0,
+         "popcap": 0.0,
+         "fuel": 0.0,
+         "munition": 0.0,
+         "manpower": 0.0,
+         "requisition": 0.0,
+         "ultimate": 0.0,
+         "ability_resource_1": 0.0,
+         "ability_resource_2": 0.0
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

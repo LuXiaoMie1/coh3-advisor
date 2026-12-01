@@ -1,0 +1,73 @@
+name: Update data and deploy
+
+on:
+  schedule:
+    - cron: "30 7 * * *"   # 07:30 UTC，coh3stats 對戰 dump 06:00 產生之後
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["site/**"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      # 每個匯入器 fail-closed：失敗時不覆寫既有檔案。單一來源失敗不擋其他來源。
+      - name: Import cohdb
+        id: cohdb
+        continue-on-error: true
+        run: python scripts/import_cohdb.py --output site/data/cohdb.json
+      - name: Import match stats (7 days)
+        id: matchstats
+        continue-on-error: true
+        run: python scripts/import_matchstats.py --output site/data/matchstats.json --days 7
+      - name: Import game data
+        id: gamedata
+        continue-on-error: true
+        run: python scripts/import_gamedata.py --output site/data/gamedata.json --latest
+      - name: Commit data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data
+          git diff --cached --quiet || git commit -m "data: daily update $(date -u +%F)"
+          git push
+      - name: Report importer failures
+        if: steps.cohdb.outcome == 'failure' || steps.matchstats.outcome == 'failure' || steps.gamedata.outcome == 'failure'
+        run: |
+          echo "::warning::importer failed: cohdb=${{ steps.cohdb.outcome }} matchstats=${{ steps.matchstats.outcome }} gamedata=${{ steps.gamedata.outcome }}"
+
+  deploy:
+    needs: [update]
+    if: always() && (needs.update.result == 'success' || needs.update.result == 'skipped')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Engine tests
+        run: node --test tests/*.test.mjs
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - id: deployment
+        uses: actions/deploy-pages@v4

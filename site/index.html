@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CoH3 戰術參謀</title>
+  <meta name="description" content="非官方 Company of Heroes 3 開局與戰鬥群組分析：依陣營、模式、ELO 區間推薦 build order。">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="mark">◆</span>
+      <div>
+        <h1>CoH3 戰術參謀</h1>
+        <p class="sub" id="patch-line">載入資料中…</p>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button data-tab="advisor">智慧推薦</button>
+      <button data-tab="match">對戰模式</button>
+      <button data-tab="builds">開局總覽</button>
+      <button data-tab="bg">戰鬥群組排名</button>
+      <button data-tab="creators">實況主 Build</button>
+      <button data-tab="method">資料來源與方法</button>
+    </nav>
+  </header>
+
+  <section class="filters" id="filters">
+    <label>我的陣營 <select id="f-faction"></select></label>
+    <label class="scoped band-only">模式 <select id="f-mode"></select></label>
+    <label class="scoped band-only">ELO 區間 <select id="f-band"></select></label>
+    <label class="only-match">敵方陣營 <select id="f-enemy"></select></label>
+    <label class="only-match">地圖 <select id="f-map"></select></label>
+  </section>
+
+  <div id="warn" class="warn" hidden></div>
+  <main id="view"></main>
+
+  <footer class="foot">
+    非官方社群工具，與 Relic Entertainment／SEGA 無關。遊戲名稱與素材版權屬原權利人。
+    統計資料：<a href="https://cohdb.com" rel="noopener">cohdb.com</a>、
+    <a href="https://coh3stats.com/other/open-data" rel="noopener">coh3stats.com Open Data</a>；
+    遊戲資料：<a href="https://github.com/cohstats/coh3-data" rel="noopener">cohstats/coh3-data</a>（MIT）。
+  </footer>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
