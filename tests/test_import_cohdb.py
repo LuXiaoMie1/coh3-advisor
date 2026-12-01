@@ -179,6 +179,12 @@ class PipelineTests(unittest.TestCase):
         with self.assertRaises(ic.ParseError):
             ic.build_dataset(fetch)
 
+    def test_fail_closed_before_patch_3_0(self):
+        def fetch(url):
+            return self.fake_fetch(url).replace("3.0.4", "2.5.6")
+        with self.assertRaisesRegex(ic.ParseError, "3.0"):
+            ic.build_dataset(fetch)
+
     def test_main_broken_html_writes_nothing(self):
         with tempfile.TemporaryDirectory() as d:
             fx = Path(d) / "fx"

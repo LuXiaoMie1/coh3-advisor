@@ -151,7 +151,7 @@ function viewMatch() {
     const top = scoreArchetypes(D.cohdb, D.curated, S).slice(0, 3);
     parts.push(`<h3 style="margin:18px 0 8px">這個條件下的前三名開局</h3>` + top.map(archetypeCard).join(""));
   }
-  return `<p class="meta">對戰統計來自 coh3stats 每日公開對戰資料（自動配對），期間 ${esc(ms.meta?.days?.[0] ?? "?")} ～ ${esc(ms.meta?.days?.at(-1) ?? "?")}，共 ${num(ms.meta?.matches)} 場。</p>` + parts.join("");
+  return `<p class="meta">對戰統計來自 coh3stats 每日公開對戰資料（自動配對），期間（僅 3.0 改版後）${esc(ms.meta?.days?.[0] ?? "?")} ～ ${esc(ms.meta?.days?.at(-1) ?? "?")}，共 ${num(ms.meta?.matches)} 場。</p>` + parts.join("");
 }
 
 function viewBuilds() {
@@ -201,7 +201,8 @@ function viewCreators() {
 
 function viewMethod() {
   const m = (x) => x?.meta ? `${esc(x.meta.source)}，擷取時間 ${esc(x.meta.retrieved_at)}${x.meta.patch ? `，版本 ${esc(x.meta.patch)}` : ""}` : "未載入";
-  return `<div class="card"><h3>資料來源</h3><ul>
+  return `<div class="card"><h3>資料來源</h3>
+    <p><strong>只使用 3.0 改版（2026-11-05）之後的資料。</strong>匯入時若來源版本早於 3.0 就不更新；對戰統計逐場檢查開始時間，3.0 之前的對局不計。</p><ul>
     <li>開局與戰鬥群統計：${m(D.cohdb)}。只抓 robots.txt 允許的無參數頁面，每頁間隔 3 秒以上。</li>
     <li>陣營、對陣、地圖勝率：${m(D.matchstats)}。只計自動配對；依每位玩家賽前 ELO 分層。</li>
     <li>戰鬥群名稱、科技樹、繁中名稱：${m(D.gamedata)}（MIT 授權）。</li>

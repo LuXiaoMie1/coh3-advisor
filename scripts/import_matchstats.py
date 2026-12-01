@@ -38,6 +38,10 @@ FACTIONS = ["usf", "british", "wehrmacht", "dak"]
 MATCHTYPES = {20: "1v1", 21: "2v2", 22: "3v3", 23: "4v4"}
 MODES = ["1v1", "2v2", "3v3", "4v4"]
 BANDS = ["lt1000", "1000-1200", "1200-1400", "1400-1600", "1600-1800", "1800+"]
+# Patch 3.0.0 went live 2026-11-05 (coh3stats config.ts statsPatchSelector "3.0.2": from 2026-11-05).
+# Only matches started on or after this moment are counted.
+PATCH_3_0_DATE = "2026-11-05"
+PATCH_3_0_START = int(dt.datetime(2026, 11, 5, tzinfo=dt.timezone.utc).timestamp())
 
 
 def band_of(rating):
@@ -72,6 +76,11 @@ class Stats:
         if mode is None:
             self.ignored_other_matchtype += 1
             return
+        start = _int(match.get("startgametime"))
+        if start is None:
+            return self.skip("missing_time")
+        if start < PATCH_3_0_START:
+            return self.skip("before_3_0")
         results = match.get("matchhistoryreportresults")
         n = int(mode[0])
         if not isinstance(results, list) or len(results) != 2 * n:
@@ -159,6 +168,7 @@ def build_output(stats, days, source_urls):
             "retrieved_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "importer_version": IMPORTER_VERSION,
             "days": days,
+            "since": PATCH_3_0_DATE,
             "matches": stats.matches,
             "matches_by_mode": stats.by_mode,
             "skipped": stats.skipped,
@@ -243,6 +253,8 @@ def main(argv=None):
         today = dt.datetime.now(dt.timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
         for i in range(1, args.days + 1):  # today's file may not exist yet: start from yesterday
             day = today - dt.timedelta(days=i)
+            if day.timestamp() < PATCH_3_0_START:
+                break
             url = DUMP_URL.format(ts=int(day.timestamp()))
             label = day.strftime("%Y-%m-%d")
             fd, tmp = tempfile.mkstemp(prefix="matches-", suffix=".json")

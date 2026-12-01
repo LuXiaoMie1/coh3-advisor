@@ -478,6 +478,8 @@ def build_dataset(fetch) -> dict:
     bg = parse_battlegroups(fetch(f"{BASE}/battlegroups"))
     if len(bg["battlegroups"]) < MIN_BATTLEGROUPS:
         raise ParseError(f"only {len(bg['battlegroups'])} battlegroups found (< {MIN_BATTLEGROUPS})")
+    if int(bg["patch"].split(".")[0]) < 3:  # 本站只收 3.0 之後的資料
+        raise ParseError(f"patch {bg['patch']} is before 3.0")
 
     archetypes = []
     for slug in slugs:

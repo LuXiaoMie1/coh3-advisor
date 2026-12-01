@@ -26,6 +26,7 @@
   - push 走 Git Credential Manager（gh token 無 workflow scope）
 - ✓ 全繁中化（2026-12-01）：scripts/build_i18n.py（官方 zh-hant locstring 自動對照＋site/data/i18n-overrides.json），185 條、0 遺漏；前端顯示繁中、滑鼠移上去看原文；Action 每日重建
   - 已查證：cohdb 基本類型勝率偏低（如 DAK 火力支援 38.3%）是原始數字（變體另計），非解析錯誤；畫面加註說明
+- ✓ 只收 3.0 之後資料（2026-12-01，使用者要求）：3.0.0 上線日 2026-11-05（來源 coh3stats config.ts statsPatchSelector）；import_matchstats 逐場濾 startgametime、meta.since；import_cohdb 版本 <3 即 fail；方法頁加註
 - □ 小事：actions 版本升級（Node 20 deprecation 警告，目前仍可跑）
 - □ curated.json 內容：archetype 註記與實況主 build 目前為空（不可無來源捏造）
 - 已知限制：BG 統計只有全模式；英／德／DAK 的 archetype 只有 2–3 個（variant 頁被 robots 禁，只有索引頁數字）

@@ -117,6 +117,21 @@ class ImportMatchstatsTest(unittest.TestCase):
                 {"resulttype": 1, "teamid": 0, "race_id": 999, "matchhistorymember": {"oldrating": 1}},
                 {"resulttype": 0, "teamid": 1, "race_id": 999, "matchhistorymember": {"oldrating": 1}}]}]}))
 
+    def test_only_matches_since_patch_3_0_are_counted(self):
+        def match(ts):
+            m = {"mapname": "x", "matchtype_id": 20, "matchhistoryreportresults": [
+                {"resulttype": 1, "teamid": 0, "race_id": 129494, "matchhistorymember": {"oldrating": 1100}},
+                {"resulttype": 0, "teamid": 1, "race_id": 137123, "matchhistorymember": {"oldrating": 1100}}]}
+            if ts is not None:
+                m["startgametime"] = ts
+            return m
+        s = self.mod.Stats()
+        for ts in (self.mod.PATCH_3_0_START - 1, None, self.mod.PATCH_3_0_START):
+            s.add_match(match(ts))
+        self.assertEqual(s.matches, 1)
+        self.assertEqual(s.skipped, {"before_3_0": 1, "missing_time": 1})
+        self.assertEqual(self.data["meta"]["since"], "2026-11-05")
+
     def test_default_min_matches_fails_closed(self):
         d = tempfile.TemporaryDirectory()
         self.addCleanup(d.cleanup)
