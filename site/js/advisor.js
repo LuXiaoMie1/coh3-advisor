@@ -65,6 +65,34 @@ export function scoreArchetypes(cohdb, curated, { faction, mode, band }) {
   }).sort((x, y) => y.score - x.score || y.evidence.games - x.evidence.games);
 }
 
+// 某陣營「戰鬥群專屬單位／能力」的英文名（小寫）→ 戰鬥群名（與 cohdb battlegroups[].name 同一套）。
+// 只做完全同名比對：對不到不代表一定是基本單位（名稱寫法不同時會漏），但對到的不會錯標。
+export function bgUnitIndex(gamedata, faction) {
+  const idx = new Map();
+  for (const b of gamedata?.battlegroups || []) {
+    if (b.faction !== faction) continue;
+    for (const br of b.branches || []) {
+      for (const u of br.upgrades || []) {
+        if (u.name_en) idx.set(u.name_en.toLowerCase(), b.cohdb_name || b.name_en);
+      }
+    }
+  }
+  return idx;
+}
+
+// 一串開局步驟用到哪些戰鬥群：[{bg, units:[步驟英文名]}]，依首次出現的順序，不重複。
+export function requiredBattlegroups(index, steps) {
+  const out = [];
+  for (const s of steps || []) {
+    const bg = index.get(String(s.name).toLowerCase());
+    if (!bg) continue;
+    let g = out.find((x) => x.bg === bg);
+    if (!g) out.push((g = { bg, units: [] }));
+    if (!g.units.includes(s.name)) g.units.push(s.name);
+  }
+  return out;
+}
+
 export function rankBattlegroups(cohdb, faction) {
   const list = (cohdb.battlegroups || []).filter((b) => b.faction === faction);
   const W = list.reduce((s, b) => s + b.wins, 0);
