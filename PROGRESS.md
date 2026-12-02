@@ -80,6 +80,11 @@
     - 遊戲資料沒有資源條件或 command 為 0 的升級改成 0 點（原本當成未知，共 22 個，多為第一層免費選項，如探路者、M29）；現在 280 個升級全部有 cp 與 cp_total
     - 前端：開局步驟標籤改「累計 N 指揮點」，滑鼠移上去看本身與上層各多少；科技樹列出「連上層累計」；實戰範例的能力點選順序維持「這一步本身花的點數」（上層會出現在前面幾步）
     - 驗證：Python 82、前端 18 全過（紅→綠）；機械化七個有名字的升級對照使用者遊戲截圖全對（八輪 4、黃蜂 4、彈幕 5…）；本機截圖國防軍 1v1 顯示「機械化・累計 4 指揮點」。其他陣營畫面未實看
+    - 已推上線：`eaae7cd`，部署 run 46899520885 成功，線上 app.js 含 cpLabel、gamedata.json 280 筆 cp_total
+  - **存檔點（2026-12-02 深夜，家用機；使用者：先存起來、明天繼續）**
+    - 本機 `main`＝origin/main＋本條 PROGRESS commit；家用機凌晨的「高手對局」WIP 留在本機分支 `backup/home-highelo-wip`（`33daecf`，未推；與公司版實戰範例重疊，若要「戰鬥群排名加高手勝率」再從這裡挑）
+    - **討論到一半：實戰範例（replays.json，515 場 11/06～12/02）怎麼更新**。目前只能手動：`python scripts/sample_replays.py`（不要加 `--cache`，會讀到舊的玩家對局清單）→ `python scripts/build_i18n.py` → 測試 → commit `site/data site/img` → push。約 5～15 分鐘
+    - 待使用者選：①維持手動 ②每日排程加 sample_replays ③排程每週一次（我建議 ③，保留 30 天、每週補即可）。選定後再改 `.github/workflows/update-and-deploy.yml`
   - **收工狀態（2026-12-02 下班前，使用者：先存起來、回家再繼續）**
     - 線上＝`main` `09bcf91`（部署成功，線上 `js/app.js` 已含 `stepTimings`）；本機 `main`＝origin/main、工作區乾淨（本條除外）。測試 Python 80、前端 18 全過
     - 部署曾失敗兩次，都是 GitHub 檔案包問題（先是找不到 `github-pages`、重跑後同一次執行有兩份同名）；刪掉該次執行的兩份檔案包再 `gh run rerun --failed` 才過。程式與工作流程沒改；再發生照這個做
