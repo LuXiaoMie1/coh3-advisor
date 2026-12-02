@@ -80,6 +80,20 @@ export function bgUnitIndex(gamedata, faction) {
   return idx;
 }
 
+// 某陣營戰鬥群專屬單位／能力的英文名（小寫）→ 解鎖所需指揮點；資料沒有點數的不收。
+export function bgCpIndex(gamedata, faction) {
+  const idx = new Map();
+  for (const b of gamedata?.battlegroups || []) {
+    if (b.faction !== faction) continue;
+    for (const br of b.branches || []) {
+      for (const u of br.upgrades || []) {
+        if (u.name_en && u.cp != null) idx.set(u.name_en.toLowerCase(), u.cp);
+      }
+    }
+  }
+  return idx;
+}
+
 // 一串開局步驟用到哪些戰鬥群：[{bg, units:[步驟英文名]}]，依首次出現的順序，不重複。
 export function requiredBattlegroups(index, steps) {
   const out = [];
@@ -127,6 +141,27 @@ export function sampleBattlegroups(replays, { faction, mode }) {
     if (g.won !== null) { row.decided += 1; row.wins += g.won ? 1 : 0; }
   }
   return [...by.values()].sort((a, b) => b.games - a.games);
+}
+
+// 一串開局步驟各自「在抽樣對局裡幾秒做到」：同名步驟第 k 次出現對第 k 次（第三班步兵看第三班的時間）。
+// 回傳與 steps 等長：{fastest, median, games}（秒；games＝有做到這一步的玩家場數），少於 minGames 場為 null。
+export function stepTimings(replays, { faction, mode }, steps, minGames = 3) {
+  const games = sampleGames(replays, { faction, mode }).map(({ player: p }) => {
+    const byName = new Map();
+    for (const e of [...(p.units || []), ...(p.structures || []), ...(p.upgrades || [])].sort((a, b) => a.t - b.t)) {
+      if (!byName.has(e.name)) byName.set(e.name, []);
+      byName.get(e.name).push(e.t);
+    }
+    return byName;
+  });
+  const seen = new Map();
+  return (steps || []).map((s) => {
+    const k = seen.get(s.name) || 0;
+    seen.set(s.name, k + 1);
+    const ts = games.map((g) => g.get(s.name)?.[k]).filter((t) => t !== undefined).sort((a, b) => a - b);
+    if (!ts.length || ts.length < minGames) return null;
+    return { fastest: ts[0], median: ts[Math.floor((ts.length - 1) / 2)], games: ts.length };
+  });
 }
 
 export function rankBattlegroups(cohdb, faction) {

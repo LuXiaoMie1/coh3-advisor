@@ -1,4 +1,4 @@
-import { scoreArchetypes, rankBattlegroups, bgUnitIndex, requiredBattlegroups, sampleGames, sampleBattlegroups, MIN_SAMPLE } from "./advisor.js";
+import { scoreArchetypes, rankBattlegroups, bgUnitIndex, requiredBattlegroups, sampleGames, sampleBattlegroups, stepTimings, bgCpIndex, MIN_SAMPLE } from "./advisor.js";
 
 const FACTIONS = { usf: "美軍", british: "英軍", wehrmacht: "國防軍", dak: "非洲軍團" };
 const MODES = { all: "全部模式", "1v1": "1v1", "2v2": "2v2", "3v3": "3v3", "4v4": "4v4" };
@@ -78,13 +78,20 @@ const bgShort = (name) => bgZh(name).replace(/戰鬥群$/, "");
 // 步驟圖示：site/img/<icon>.webp（scripts/fetch_icons.py 下載）；沒有檔案時圖會自己移除，只剩文字
 const iconHtml = (icon) => /^[a-z0-9_]+(\/[a-z0-9_]+)*$/.test(icon || "")
   ? `<img class="ico" src="img/${icon}.webp" alt="" loading="lazy" onerror="this.remove()">` : "";
-function stepsHtml(steps, faction) {
+// timed：在每一步後面標「實戰範例」抽樣裡高分玩家做到這一步的最快與常見（中位數）遊戲時間
+function stepsHtml(steps, faction, timed = false) {
   const idx = bgIdx(faction);
-  return `<ol class="steps">${(steps || []).map((s) => {
+  const cps = bgCpIndex(D.gamedata, faction);
+  const times = timed && D.replays ? stepTimings(D.replays.replays, sampleFilter(), steps) : [];
+  return `<ol class="steps">${(steps || []).map((s, i) => {
     const bg = idx.get(String(s.name).toLowerCase());
-    return bg ? `<li class="bgu">${iconHtml(s.icon)}${tz(s.name)}<span class="bgtag" title="戰鬥群專屬：${esc(bgZh(bg))}">${esc(bgShort(bg))}</span></li>` : `<li>${iconHtml(s.icon)}${tz(s.name)}</li>`;
+    const tm = times[i];
+    const when = tm ? `<span class="t" title="抽樣對局裡 ${tm.games} 人次做到這一步；最快 ${clock(tm.fastest)}，中位數 ${clock(tm.median)}">最快 ${clock(tm.fastest)}・常見 ${clock(tm.median)}</span>` : "";
+    const cp = cps.get(String(s.name).toLowerCase());
+    return bg ? `<li class="bgu">${iconHtml(s.icon)}${tz(s.name)}${when}<span class="bgtag" title="戰鬥群專屬：${esc(bgZh(bg))}${cp != null ? `，解鎖要 ${cp} 指揮點` : ""}">${esc(bgShort(bg))}${cp != null ? `・${cp} 指揮點` : ""}</span></li>` : `<li>${iconHtml(s.icon)}${tz(s.name)}${when}</li>`;
   }).join("")}</ol>`;
 }
+const TIMING_NOTE = "步驟後面的時間＝實戰範例抽樣裡高分玩家做到這一步的遊戲時間（最快／常見），不足 3 人次不標";
 function bgNeedHtml(steps, faction) {
   const need = requiredBattlegroups(bgIdx(faction), steps);
   return need.length ? `<p class="meta">要照這串步驟，得帶<b>${need.map((n) => esc(bgZh(n.bg))).join("、")}</b>（${need.flatMap((n) => n.units).map(tz).join("、")}是戰鬥群專屬）。</p>` : "";
@@ -103,12 +110,12 @@ function archetypeCard(r, i) {
       ${signed(r.score)} ${confChip(r.confidence)}
       <span class="meta">依 ${num(r.evidence.games)} 場・收縮後勝率 ${pct(r.shrunk)}（陣營平均 ${pct(r.prior)}）</span></div>
     ${cur?.note_zh ? `<p>${esc(cur.note_zh)}</p>` : ""}
-    ${opener ? `<div class="meta">最常見的一種步驟順序（cohdb 開局頁列 ${num(opener.games)} 場；統計範圍與上面分數用的場數不同，不能互相比較）</div>${stepsHtml(opener.steps, a.faction)}${bgNeedHtml(opener.steps, a.faction)}` : ""}
+    ${opener ? `<div class="meta">最常見的一種步驟順序（cohdb 開局頁列 ${num(opener.games)} 場；統計範圍與上面分數用的場數不同，不能互相比較。${TIMING_NOTE}）</div>${stepsHtml(opener.steps, a.faction, true)}${bgNeedHtml(opener.steps, a.faction)}` : ""}
     <ul class="reasons">${r.reasons.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
     ${cur?.bgs?.length ? `<p class="meta">建議搭配戰鬥群：${cur.bgs.map((b) => esc(bgZh(b))).join("、")}</p>` : ""}
     ${S.mode === "1v1" && cur?.vs?.[S.enemy] ? `<p class="meta">對${FACTIONS[S.enemy]}：${esc(cur.vs[S.enemy])}</p>` : ""}
     <details><summary>變體、後續發展、科技路線、ELO 分層</summary>
-      ${(a.openers || []).slice(1).map((o) => `<div class="meta" style="margin-top:8px">${esc(OPENER_LABEL(o.label))}（${num(o.games)} 場）</div>${stepsHtml(o.steps, a.faction)}`).join("")}
+      ${(a.openers || []).slice(1).map((o) => `<div class="meta" style="margin-top:8px">${esc(OPENER_LABEL(o.label))}（${num(o.games)} 場）</div>${stepsHtml(o.steps, a.faction, true)}`).join("")}
       ${(a.followups || []).length ? `<div class="meta" style="margin-top:10px">常見後續（開局之後）</div>` + a.followups.map((f) => `${stepsHtml(f.steps, a.faction)}<div class="meta">${num(f.games)} 場</div>`).join("") : ""}
       ${(a.tech_paths || []).length ? `<table style="margin-top:10px"><tr><th>科技路線</th><th class="num">場數</th><th class="num">占比</th></tr>
         ${a.tech_paths.map((t) => `<tr><td>${t.path.map(tz).join(" → ")}</td><td class="num">${num(t.games)}</td><td class="num">${pct(t.share)}</td></tr>`).join("")}</table>` : ""}
@@ -273,7 +280,12 @@ function gameCard(g) {
     <div class="meta">對手：${g.opponents.map((o) => `${FACTIONS[o.faction]} ${esc(o.name)}（${esc(bgName(o.battlegroup, o.faction))}）`).join("、")}</div>
     <p>戰鬥群：<b>${esc(bgName(p.battlegroup, p.faction))}</b>${chosenAt ? `（${clock(chosenAt.t)} 選定）` : ""}${p.archetype ? `・cohdb 把這場歸為 ${tz(p.archetype)}` : ""}</p>
     ${build.length ? `<div class="meta">出兵與建築順序（前 ${Math.min(build.length, 18)} 步，共 ${build.length} 步；前面是遊戲時間）</div>${timedSteps(build.slice(0, 18), p.faction)}` : `<p class="meta">這場沒有出兵紀錄。</p>`}
-    ${abilities.length ? `<div class="meta" style="margin-top:8px">戰鬥群能力點選順序（標籤是科技樹的哪一邊）</div>${timedSteps(abilities, p.faction, (e) => { const br = branchOf(e.label); return br ? br.name_zh || br.name_en : ""; })}` : ""}
+    ${abilities.length ? `<div class="meta" style="margin-top:8px">戰鬥群能力點選順序（標籤是科技樹的哪一邊與所需指揮點）</div>${timedSteps(abilities, p.faction, (e) => {
+      const br = branchOf(e.label);
+      if (!br) return "";
+      const cp = br.upgrades.find((u) => u.name_en?.toLowerCase() === e.label.toLowerCase())?.cp;
+      return (br.name_zh || br.name_en) + (cp != null ? `・${cp} 指揮點` : "");
+    })}` : ""}
     <p class="meta"><a href="${esc(r.url)}/builds" rel="noopener">在 cohdb 看這場的完整時間軸</a></p>
   </article>`;
 }
