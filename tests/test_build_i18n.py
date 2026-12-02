@@ -45,6 +45,30 @@ class TranslateTest(unittest.TestCase):
                  "index_variants": [{"name": "V", "variant": "v"}], "battlegroups": [{"name": "BG"}]}
         self.assertEqual(B.collect_strings(cohdb), {"A", "S1", "S2", "T1", "V", "v", "BG"})
 
+    def test_collect_strings_from_replays_drops_action_prefixes(self):
+        replays = {"replays": [{"map": "Twin Beaches", "players": [{
+            "battlegroup": "Heavy Armor", "archetype": "Barracks",
+            "units": [{"t": 1, "name": "Riflemen Squad"}],
+            "structures": [{"t": 2, "name": "Construct Tank Depot"}],
+            "upgrades": [{"t": 3, "name": "Not Shown"}],
+            "bg_picks": [{"t": 4, "name": "Selects Radio Net"}, {"t": 5, "name": "Recon Loiter"}]},
+            {"battlegroup": None}]}]}
+        self.assertEqual(B.collect_replay_strings(replays), {
+            "Twin Beaches", "Barracks", "Riflemen Squad", "Tank Depot", "Radio Net"})
+
+    def test_map_names_match_official_rows_that_carry_a_player_count_prefix(self):
+        d = B.official_dict({"1": "(2) Villa Fiore", "2": "(4) Day 101", "3": "Day 101"},
+                            {"1": "(2)費歐蕾別墅", "2": "（4）第101天", "3": "一零一"})
+        self.assertEqual(B.translate("Villa Fiore", d, {}), "費歐蕾別墅")
+        self.assertEqual(B.translate("Day 101", d, {}), "一零一")  # an exact row wins over a prefixed one
+
+    def test_build_translates_replay_names_too(self):
+        out = B.build({"archetypes": [], "index_variants": [], "battlegroups": []}, EN, ZH, OVR, "t",
+                      replays={"replays": [{"map": "Nowhere", "players": [
+                          {"structures": [{"t": 2, "name": "Construct Tank Depot"}]}]}]})
+        self.assertEqual(out["names"], {"Tank Depot": "坦克庫"})
+        self.assertEqual(out["missing"], ["Nowhere"])
+
     def test_build_reports_missing(self):
         out = B.build({"archetypes": [], "index_variants": [], "battlegroups": [{"name": "Barracks Spaceship"}, {"name": "Barracks"}]},
                       EN, ZH, OVR, "2026-12-01T00:00:00Z")

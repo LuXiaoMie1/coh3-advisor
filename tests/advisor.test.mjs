@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   pickEvidence, confidenceOf, scoreArchetypes, rankBattlegroups,
-  bgUnitIndex, requiredBattlegroups,
+  bgUnitIndex, requiredBattlegroups, sampleGames, sampleBattlegroups,
 } from "../site/js/advisor.js";
 
 const rec = (wins, losses) => ({ wins, losses, games: wins + losses, winrate: wins / (wins + losses) });
@@ -114,6 +114,39 @@ test("requiredBattlegroups lists each battlegroup once, in step order, with its 
 test("requiredBattlegroups is empty when every step is a base-roster unit", () => {
   assert.deepEqual(requiredBattlegroups(bgUnitIndex(gamedata, "usf"), [{ name: "Riflemen Squad" }]), []);
   assert.deepEqual(requiredBattlegroups(bgUnitIndex(null, "usf"), undefined), []);
+});
+
+const P = (id, faction, elo, battlegroup) => ({ player_id: id, name: "p" + id, faction, elo, battlegroup });
+const sample = [
+  { replay_id: 1, mode: "1v1", date: "2026-12-01", victor: "axis",
+    players: [P(1, "usf", 2100, "Airborne"), P(2, "wehrmacht", 2000, "Terror")] },
+  { replay_id: 2, mode: "1v1", date: "2026-12-02", victor: "allies",
+    players: [P(1, "usf", 1900, "Airborne"), P(3, "dak", 1800, null)] },
+  { replay_id: 3, mode: "4v4", date: "2026-12-02", victor: "allies",
+    players: [P(4, "usf", 1500, "Armored"), P(5, "british", 1400, "Heavy Armor"), P(6, "wehrmacht", 1450, "Terror")] },
+  { replay_id: 4, mode: "1v1", date: "2026-12-02", victor: null,
+    players: [P(7, "usf", 2200, "Special Operations"), P(2, "wehrmacht", 2000, "Terror")] },
+];
+
+test("sampleGames lists one entry per player of the faction in that mode, highest ELO first", () => {
+  const g = sampleGames(sample, { faction: "usf", mode: "1v1" });
+  assert.deepEqual(g.map((x) => [x.replay.replay_id, x.player.player_id, x.won]), [[4, 7, null], [1, 1, false], [2, 1, true]]);
+  assert.deepEqual(g[1].opponents.map((p) => p.player_id), [2]);
+});
+
+test("sampleGames: mode 'all' keeps every mode, bg narrows to one battlegroup, opponents exclude allies", () => {
+  assert.equal(sampleGames(sample, { faction: "usf", mode: "all" }).length, 4);
+  const g = sampleGames(sample, { faction: "usf", mode: "all", bg: "Armored" });
+  assert.deepEqual(g.map((x) => x.replay.replay_id), [3]);
+  assert.deepEqual(g[0].opponents.map((p) => p.player_id), [6]);
+});
+
+test("sampleBattlegroups counts appearances and decided wins per battlegroup, most played first", () => {
+  assert.deepEqual(sampleBattlegroups(sample, { faction: "usf", mode: "1v1" }), [
+    { bg: "Airborne", games: 2, wins: 1, decided: 2 },
+    { bg: "Special Operations", games: 1, wins: 0, decided: 0 },
+  ]);
+  assert.deepEqual(sampleBattlegroups(sample, { faction: "dak", mode: "1v1" }), [{ bg: null, games: 1, wins: 0, decided: 1 }]);
 });
 
 test("scoreArchetypes returns empty list for faction without data", () => {

@@ -93,6 +93,42 @@ export function requiredBattlegroups(index, steps) {
   return out;
 }
 
+// ---- 實戰範例（site/data/replays.json：高名次玩家近期對局的「抽樣」，不是全站統計） ----
+const ALLIES = new Set(["usf", "british"]);
+const sideOf = (faction) => (ALLIES.has(faction) ? "allies" : "axis");
+
+// 某陣營在某模式的每一個「玩家×對局」：[{replay, player, won(true|false|null), opponents}]，ELO 高的在前。
+// bg 傳戰鬥群名（與 replay 內 players[].battlegroup 同一套）時只留帶那個戰鬥群的。
+export function sampleGames(replays, { faction, mode, bg }) {
+  const out = [];
+  for (const r of replays || []) {
+    if (mode && mode !== "all" && r.mode !== mode) continue;
+    for (const p of r.players || []) {
+      if (p.faction !== faction) continue;
+      if (bg !== undefined && bg !== "" && p.battlegroup !== bg) continue;
+      const side = sideOf(p.faction);
+      out.push({
+        replay: r, player: p, won: r.victor ? r.victor === side : null,
+        opponents: r.players.filter((q) => sideOf(q.faction) !== side),
+      });
+    }
+  }
+  return out.sort((a, b) => (b.player.elo || 0) - (a.player.elo || 0) || String(b.replay.date).localeCompare(String(a.replay.date)));
+}
+
+// 抽樣內各戰鬥群的出場數；wins／decided 只算有勝負紀錄的對局。出場多的在前。
+export function sampleBattlegroups(replays, { faction, mode }) {
+  const by = new Map();
+  for (const g of sampleGames(replays, { faction, mode })) {
+    const k = g.player.battlegroup ?? null;
+    if (!by.has(k)) by.set(k, { bg: k, games: 0, wins: 0, decided: 0 });
+    const row = by.get(k);
+    row.games += 1;
+    if (g.won !== null) { row.decided += 1; row.wins += g.won ? 1 : 0; }
+  }
+  return [...by.values()].sort((a, b) => b.games - a.games);
+}
+
 export function rankBattlegroups(cohdb, faction) {
   const list = (cohdb.battlegroups || []).filter((b) => b.faction === faction);
   const W = list.reduce((s, b) => s + b.wins, 0);

@@ -1,14 +1,14 @@
-import { scoreArchetypes, rankBattlegroups, bgUnitIndex, requiredBattlegroups, MIN_SAMPLE } from "./advisor.js";
+import { scoreArchetypes, rankBattlegroups, bgUnitIndex, requiredBattlegroups, sampleGames, sampleBattlegroups, MIN_SAMPLE } from "./advisor.js";
 
 const FACTIONS = { usf: "美軍", british: "英軍", wehrmacht: "國防軍", dak: "非洲軍團" };
 const MODES = { all: "全部模式", "1v1": "1v1", "2v2": "2v2", "3v3": "3v3", "4v4": "4v4" };
 const BANDS = { all: "全部 ELO", lt1000: "1000 以下", "1000-1200": "1000–1200", "1200-1400": "1200–1400",
   "1400-1600": "1400–1600", "1600-1800": "1600–1800", "1800+": "1800 以上" };
 const CONF = { high: "信心高", medium: "信心中", low: "弱證據", none: "樣本不足" };
-const TABS = ["advisor", "match", "builds", "bg", "creators", "method"];
+const TABS = ["advisor", "replays", "match", "builds", "bg", "creators", "method"];
 
-const D = { cohdb: null, gamedata: null, matchstats: null, curated: null, i18n: null };
-const S = { tab: "advisor", faction: "usf", mode: "1v1", band: "all", enemy: "wehrmacht", map: "" };
+const D = { cohdb: null, gamedata: null, matchstats: null, curated: null, i18n: null, replays: null };
+const S = { tab: "advisor", faction: "usf", mode: "1v1", band: "all", enemy: "wehrmacht", map: "", bg: "" };
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -64,8 +64,11 @@ function setupFilters() {
   fillSelect("#f-enemy", Object.entries(FACTIONS), S.enemy);
   const maps = Object.keys(D.matchstats?.maps?.[S.mode === "all" ? "1v1" : S.mode] || {}).sort((a, b) => mapName(a).localeCompare(mapName(b)));
   fillSelect("#f-map", [["", "（不指定）"], ...maps.map((m) => [m, mapName(m)])], maps.includes(S.map) ? S.map : "");
-  for (const k of ["faction", "mode", "band", "enemy", "map"]) {
-    $("#f-" + k).onchange = (e) => { S[k] = e.target.value; if (k === "mode") setupFilters(); render(); };
+  const bgRows = D.replays ? sampleBattlegroups(D.replays.replays, sampleFilter()).filter((x) => x.bg) : [];
+  if (!bgRows.some((x) => x.bg === S.bg)) S.bg = "";
+  fillSelect("#f-bg", [["", "（全部）"], ...bgRows.map((x) => [x.bg, `${bgName(x.bg, S.faction)}（${x.games}）`])], S.bg);
+  for (const k of ["faction", "mode", "band", "enemy", "map", "bg"]) {
+    $("#f-" + k).onchange = (e) => { S[k] = e.target.value; if (k === "mode" || k === "faction") setupFilters(); render(); };
   }
 }
 
@@ -124,6 +127,7 @@ function viewAdvisor() {
   const need = requiredBattlegroups(bgIdx(S.faction), ranked[0].archetype.openers?.[0]?.steps);
   return `<div class="card"><div class="row"><h3>推薦結論</h3>
       <span class="meta">${FACTIONS[S.faction]}・${MODES[S.mode]}・${BANDS[S.band]}</span></div>
+      ${sampleBgLine()}
       <p>首選開局：<b>${tz(ranked[0].name)}</b> ${confChip(ranked[0].confidence)}</p>
       <p>${need.length
         ? `搭配戰鬥群：這個開局最常見的一種步驟順序用到<b>${need.map((n) => esc(bgZh(n.bg))).join("、")}</b>的專屬單位（${need.flatMap((n) => n.units).map(tz).join("、")}），要照著做就帶這個戰鬥群。`
@@ -224,6 +228,7 @@ function viewMethod() {
     <li>陣營、對陣、地圖勝率：${m(D.matchstats)}。只計自動配對；依每位玩家賽前 ELO 分層。</li>
     <li>戰鬥群名稱、科技樹、繁中名稱：${m(D.gamedata)}（MIT 授權）。</li>
     <li>開局、單位、建築的繁中名稱：遊戲官方繁中文字（coh3-data）自動對照；組合名稱（如「兵營→坦克庫」）為本站依官方譯名組成。</li>
+    <li>實戰範例：${D.replays ? `${esc(D.replays.source)}，擷取時間 ${esc(D.replays.generated_at)}，${num(D.replays.replays.length)} 場` : "未載入"}。從預設排行榜前 20 名玩家的最近對局，以及他們團戰對局裡 ELO 最高的玩家的 3v3／4v4 對局抽樣，保留 30 天；是抽樣，不是全站統計。</li>
     <li>手工註記與實況主開局：本站維護的 curated.json，每筆附來源。</li></ul></div>
   <div class="card"><h3>推薦方法</h3><ol>
     <li>取最細且樣本 ≥ ${MIN_SAMPLE} 場的切片：模式＋ELO 區間 → 該模式 → 全模式。</li>
@@ -234,18 +239,97 @@ function viewMethod() {
     <p class="meta">勝率是相關性，不是因果：高手偏好的開局勝率自然較高。請把分數當參考，不是唯一正解。</p></div>`;
 }
 
-const VIEWS = { advisor: viewAdvisor, match: viewMatch, builds: viewBuilds, bg: viewBg, creators: viewCreators, method: viewMethod };
+// ---- 實戰範例：replays.json（高名次玩家近期對局的抽樣） ----
+const stripBg = (n) => String(n || "").replace(/ Battlegroup$/, "");
+const bgData = (short, faction) => D.gamedata?.battlegroups?.find((b) => b.faction === faction && stripBg(b.cohdb_name || b.name_en) === stripBg(short));
+const bgName = (short, faction) => (short ? bgData(short, faction)?.name_zh || T(short) : "未選戰鬥群");
+const clock = (t) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
+const SIDE_ZH = { true: "勝", false: "敗", null: "勝負不明" };
+const sampleFilter = () => ({ faction: S.faction, mode: S.mode });
+
+// 圖示對照在 replays.json 的 icons[陣營][事件原名]（同名單位各陣營圖不同）
+function timedSteps(events, faction, tagOf) {
+  const icons = D.replays?.icons?.[faction] || {};
+  return `<ol class="steps timed">${events.map((e) => {
+    const tag = tagOf?.(e);
+    return `<li${tag ? ' class="bgu"' : ""}><span class="t">${clock(e.t)}</span>${iconHtml(icons[e.name])}${tz(e.label ?? e.name)}${tag ? `<span class="bgtag">${esc(tag)}</span>` : ""}</li>`;
+  }).join("")}</ol>`;
+}
+
+function gameCard(g) {
+  const { replay: r, player: p } = g;
+  const rank = D.replays.leaderboard?.find((x) => x.player_id === p.player_id);
+  const build = [...(p.units || []), ...(p.structures || []).map((e) => ({ ...e, label: e.name.replace(/^Construct /, "") }))]
+    .sort((a, b) => a.t - b.t);
+  const bg = bgData(p.battlegroup, p.faction);
+  const branchOf = (name) => bg?.branches?.find((br) => br.upgrades.some((u) => u.name_en?.toLowerCase() === name.toLowerCase()));
+  const picks = (p.bg_picks || []).filter((e) => e.name.startsWith("Selects ")).map((e) => ({ ...e, label: e.name.slice(8) }));
+  const chosenAt = picks.find((e) => / Battlegroup$/.test(e.label));
+  const abilities = picks.filter((e) => e !== chosenAt);
+  return `<article class="card">
+    <div class="row"><h3>${esc(p.name)}</h3>${rank ? `<span class="conf high" title="cohdb 預設排行榜（美軍 1v1）">美軍 1v1 榜第 ${rank.rank} 名</span>` : ""}
+      <span class="score ${g.won === false ? "neg" : "pos"}">${SIDE_ZH[g.won]}</span>
+      <span class="meta">對局當時 ELO ${num(p.elo)}・${esc(r.date)}・${esc(r.mode)}・${tz(r.map)}・${esc(r.duration)}・版本 ${esc(r.patch)}</span></div>
+    <div class="meta">對手：${g.opponents.map((o) => `${FACTIONS[o.faction]} ${esc(o.name)}（${esc(bgName(o.battlegroup, o.faction))}）`).join("、")}</div>
+    <p>戰鬥群：<b>${esc(bgName(p.battlegroup, p.faction))}</b>${chosenAt ? `（${clock(chosenAt.t)} 選定）` : ""}${p.archetype ? `・cohdb 把這場歸為 ${tz(p.archetype)}` : ""}</p>
+    ${build.length ? `<div class="meta">出兵與建築順序（前 ${Math.min(build.length, 18)} 步，共 ${build.length} 步；前面是遊戲時間）</div>${timedSteps(build.slice(0, 18), p.faction)}` : `<p class="meta">這場沒有出兵紀錄。</p>`}
+    ${abilities.length ? `<div class="meta" style="margin-top:8px">戰鬥群能力點選順序（標籤是科技樹的哪一邊）</div>${timedSteps(abilities, p.faction, (e) => { const br = branchOf(e.label); return br ? br.name_zh || br.name_en : ""; })}` : ""}
+    <p class="meta"><a href="${esc(r.url)}/builds" rel="noopener">在 cohdb 看這場的完整時間軸</a></p>
+  </article>`;
+}
+
+function sampleNote(games) {
+  const elos = games.map((g) => g.player.elo).filter(Boolean).sort((a, b) => a - b);
+  const dates = games.map((g) => g.replay.date).sort();
+  return games.length
+    ? `共 ${num(games.length)} 人次，${esc(dates[0])} ～ ${esc(dates.at(-1))}，ELO 中位數 ${num(elos[Math.floor(elos.length / 2)])}。`
+    : "";
+}
+
+function viewReplays() {
+  if (!D.replays) return `<p class="empty">尚無實戰範例資料（site/data/replays.json）。</p>`;
+  const all = sampleGames(D.replays.replays, sampleFilter());
+  const rows = sampleBattlegroups(D.replays.replays, sampleFilter());
+  const games = sampleGames(D.replays.replays, { ...sampleFilter(), bg: S.bg || undefined }).filter((g) => !S.bg || g.player.battlegroup === S.bg);
+  const SHOW = 40;
+  const known = (D.gamedata?.battlegroups || []).filter((b) => b.faction === S.faction).map((b) => stripBg(b.cohdb_name || b.name_en));
+  const unseen = known.filter((k) => !rows.some((x) => stripBg(x.bg) === k));
+  return `<div class="card"><div class="row"><h3>${FACTIONS[S.faction]}・${MODES[S.mode]}：高分對局裡帶了哪些戰鬥群</h3></div>
+      <p class="meta">這是<b>抽樣</b>，不是全站統計：從 cohdb 排行榜前段玩家與他們團戰隊友、對手的最近對局抓來的。${sampleNote(all)}場數少的戰鬥群，勝敗只能當參考。</p>
+      ${rows.length ? `<table><tr><th>戰鬥群</th><th class="num">出場</th><th class="num">勝–敗</th><th></th></tr>
+        ${rows.map((x) => `<tr${(x.bg || "") === S.bg && S.bg ? ' style="font-weight:600"' : ""}><td>${esc(bgName(x.bg, S.faction))}</td><td class="num">${x.games}</td><td class="num">${x.wins}–${x.decided - x.wins}</td>
+          <td>${x.bg ? `<button class="link" data-bg="${esc(x.bg)}">看這個戰鬥群怎麼開</button>` : ""}</td></tr>`).join("")}</table>` : `<p class="empty">這個條件下抽樣裡沒有對局。</p>`}
+      ${unseen.length ? `<p class="meta">抽樣裡還沒出現：${unseen.map((k) => esc(bgName(k, S.faction))).join("、")}。</p>` : ""}
+      ${S.bg ? `<p><button class="link" data-bg="">← 取消戰鬥群篩選，看全部</button></p>` : ""}</div>
+    <h3 style="margin:18px 0 8px">${S.bg ? esc(bgName(S.bg, S.faction)) + "：" : ""}實際對局（ELO 高的在前${games.length > SHOW ? `，顯示前 ${SHOW} 場，共 ${games.length} 場` : `，共 ${games.length} 場`}）</h3>
+    ${games.slice(0, SHOW).map(gameCard).join("") || `<p class="empty">沒有符合的對局。</p>`}`;
+}
+
+function sampleBgLine() {
+  if (!D.replays) return "";
+  const rows = sampleBattlegroups(D.replays.replays, sampleFilter()).filter((x) => x.bg);
+  const n = rows.reduce((s, x) => s + x.games, 0);
+  if (!n) return "";
+  return `<p>先決定戰鬥群：${MODES[S.mode]}的高分對局抽樣（${num(n)} 人次）裡，${FACTIONS[S.faction]}最常帶
+    ${rows.slice(0, 3).map((x) => `<button class="link" data-goto="replays" data-bg="${esc(x.bg)}"><b>${esc(bgName(x.bg, S.faction))}</b></button>（${x.games} 次，${x.wins} 勝 ${x.decided - x.wins} 敗）`).join("、")}。
+    點名字看這些玩家帶它時實際怎麼出兵、戰鬥群先點哪一邊。<span class="meta">抽樣不是全站統計，場數少時勝敗只能當參考。</span></p>`;
+}
+
+const VIEWS = { advisor: viewAdvisor, replays: viewReplays, match: viewMatch, builds: viewBuilds, bg: viewBg, creators: viewCreators, method: viewMethod };
 
 function render() {
   document.body.dataset.tab = S.tab;
   for (const b of document.querySelectorAll("#tabs button")) b.setAttribute("aria-selected", b.dataset.tab === S.tab);
   $("#view").innerHTML = VIEWS[S.tab]();
+  for (const b of document.querySelectorAll("#view [data-bg]")) {
+    b.onclick = () => { S.bg = b.dataset.bg; if (b.dataset.goto) S.tab = b.dataset.goto; setupFilters(); render(); window.scrollTo(0, 0); };
+  }
   writeHash();
 }
 
 async function main() {
   readHash();
-  [D.cohdb, D.gamedata, D.matchstats, D.curated, D.i18n] = await Promise.all(["cohdb", "gamedata", "matchstats", "curated", "i18n"].map(loadJson));
+  [D.cohdb, D.gamedata, D.matchstats, D.curated, D.i18n, D.replays] = await Promise.all(["cohdb", "gamedata", "matchstats", "curated", "i18n", "replays"].map(loadJson));
   const missing = Object.entries(D).filter(([, v]) => !v).map(([k]) => k);
   if (missing.length) { $("#warn").hidden = false; $("#warn").textContent = `部分資料未載入：${missing.join("、")}。相關分頁會顯示為空。`; }
   $("#patch-line").textContent = D.cohdb?.meta ? `遊戲版本 ${D.cohdb.meta.patch}・資料更新 ${String(D.cohdb.meta.retrieved_at).slice(0, 10)}` : "非官方 Company of Heroes 3 分析工具";

@@ -18,6 +18,7 @@
     </div>
     <nav class="tabs" id="tabs">
       <button data-tab="advisor">智慧推薦</button>
+      <button data-tab="replays">實戰範例</button>
       <button data-tab="match">對戰模式</button>
       <button data-tab="builds">開局總覽</button>
       <button data-tab="bg">戰鬥群排名</button>
@@ -29,7 +30,8 @@
   <section class="filters" id="filters">
     <label>我的陣營 <select id="f-faction"></select></label>
     <label class="scoped band-only">模式 <select id="f-mode"></select></label>
-    <label class="scoped band-only">ELO 區間 <select id="f-band"></select></label>
+    <label class="scoped band-only no-replays">ELO 區間 <select id="f-band"></select></label>
+    <label class="only-replays">戰鬥群 <select id="f-bg"></select></label>
     <label class="only-match">敵方陣營 <select id="f-enemy"></select></label>
     <label class="only-match">地圖 <select id="f-map"></select></label>
   </section>

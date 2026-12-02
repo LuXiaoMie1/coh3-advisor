@@ -23,6 +23,7 @@ from import_gamedata import SOURCE_FILES, Source  # noqa: E402
 
 SEP = re.compile(r"\s+[·•–—]\s+")
 MAX_WORDS = 6
+_PLAYERS_RE = re.compile(r"^[(（]\d+[)）]\s*")
 
 
 def official_dict(loc_en, loc_zh):
@@ -32,7 +33,13 @@ def official_dict(loc_en, loc_zh):
         en, zh = loc_en[k], loc_zh.get(k)
         if isinstance(en, str) and isinstance(zh, str) and en.strip() and zh.strip() and zh != en:
             rev[en.strip().lower()][zh.strip()] += 1
-    return {k: c.most_common(1)[0][0] for k, c in rev.items()}
+    out = {k: c.most_common(1)[0][0] for k, c in rev.items()}
+    # 地圖名在官方字串表帶人數前綴「(2) Villa Fiore」；cohdb 對局頁不帶，補一份去前綴的（不蓋過完全同名者）
+    for k, v in list(out.items()):
+        m = _PLAYERS_RE.match(k)
+        if m:
+            out.setdefault(k[m.end():], _PLAYERS_RE.sub("", v))
+    return out
 
 
 def _lookup(text, official, overrides):
@@ -87,10 +94,24 @@ def collect_strings(cohdb):
     return s
 
 
-def build(cohdb, loc_en, loc_zh, overrides, retrieved_at, extra=None):
+def collect_replay_strings(replays):
+    """replays.json 裡畫面會顯示的名稱：地圖、分類、單位、建築、戰鬥群能力（去掉動作前綴）。
+    戰鬥群名稱不收：前端用 gamedata.json 的譯名。"""
+    s = set()
+    for r in replays.get("replays", []):
+        s.add(r.get("map"))
+        for p in r.get("players", []):
+            s.add(p.get("archetype"))
+            s.update(e["name"] for e in p.get("units", []))
+            s.update(re.sub(r"^Construct ", "", e["name"]) for e in p.get("structures", []))
+            s.update(e["name"][8:] for e in p.get("bg_picks", []) if e["name"].startswith("Selects "))
+    return {x for x in s if x}
+
+
+def build(cohdb, loc_en, loc_zh, overrides, retrieved_at, extra=None, replays=None):
     official = official_dict(loc_en, loc_zh)
     names, missing = dict(extra or {}), []
-    for s in sorted(collect_strings(cohdb)):
+    for s in sorted(collect_strings(cohdb) | collect_replay_strings(replays or {})):
         zh = translate(s, official, overrides)
         if zh:
             names[s] = zh
@@ -104,13 +125,17 @@ def build(cohdb, loc_en, loc_zh, overrides, retrieved_at, extra=None):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--cohdb", default="site/data/cohdb.json")
+    ap.add_argument("--replays", default="site/data/replays.json", help="有這個檔才一併翻譯其中的名稱")
     ap.add_argument("--overrides", default="site/data/i18n-overrides.json")
     ap.add_argument("--output", default="site/data/i18n.json")
     ap.add_argument("--tag", default=None, help="coh3-data tag；預設讀 gamedata.json 的 meta.tag")
     ap.add_argument("--cache-dir", default=".cache")
     a = ap.parse_args(argv)
+    if hasattr(sys.stdout, "reconfigure"):  # Windows 主控台預設 cp950，印不出部分單位名
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     try:
         cohdb = json.loads(Path(a.cohdb).read_text(encoding="utf-8"))
+        replays = json.loads(Path(a.replays).read_text(encoding="utf-8")) if Path(a.replays).exists() else None
         ovr_file = json.loads(Path(a.overrides).read_text(encoding="utf-8"))
         overrides, extra = ovr_file["names"], ovr_file.get("extra", {})
         tag = a.tag or json.loads(Path("site/data/gamedata.json").read_text(encoding="utf-8"))["meta"]["tag"]
@@ -121,7 +146,7 @@ def main(argv=None):
         print(f"build_i18n failed: {e}", file=sys.stderr)
         return 1
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    out = build(cohdb, en, zh, overrides, now, extra)
+    out = build(cohdb, en, zh, overrides, now, extra, replays)
     tmp = a.output + ".tmp"
     Path(tmp).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     os.replace(tmp, a.output)
