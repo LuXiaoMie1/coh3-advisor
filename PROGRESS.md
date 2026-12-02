@@ -75,6 +75,12 @@
     - `advisor.js` `stepTimings`：用 replays.json 抽樣算每一步的最快／中位數遊戲時間，同名步驟第 k 次對第 k 次，依目前陣營＋模式，不足 3 人次不標；`bgCpIndex`：戰鬥群專屬單位／能力 → 所需指揮點（gamedata 的 cp）。兩者有測試（前端 18 項）
     - 畫面：智慧推薦的主開局與變體步驟後面標「最快 m:ss・常見 m:ss」；戰鬥群專屬步驟的標籤加「N 指揮點」；實戰範例的能力點選順序標籤也加指揮點
     - 已知：時間是每個單位各自統計，不限於照這個開局打的對局，所以前後步驟的時間可能不遞增（例：國防軍 MG42 常見 3:43 排在擲彈兵 0:28 前面）；「常見後續」那幾串沒有標時間（第幾次出現無法接續計算）
+  - **收工狀態（2026-12-02 下班前，使用者：先存起來、回家再繼續）**
+    - 線上＝`main` `09bcf91`（部署成功，線上 `js/app.js` 已含 `stepTimings`）；本機 `main`＝origin/main、工作區乾淨（本條除外）。測試 Python 80、前端 18 全過
+    - 部署曾失敗兩次，都是 GitHub 檔案包問題（先是找不到 `github-pages`、重跑後同一次執行有兩份同名）；刪掉該次執行的兩份檔案包再 `gh run rerun --failed` 才過。程式與工作流程沒改；再發生照這個做
+    - 還沒做、等使用者說才動：①每日排程加 `sample_replays.py`（使用者：再說）②3 個圖示因檔名含連字號被跳過（`american/abilities/155mm_off-map`、`afrika_corps/abilities/stuka_anti-tank_loiter`、`afrika_corps/abilities/anti-tank_barrage`），現在只顯示文字 ③「常見後續」步驟沒有時間 ④時間改成「只算照這個開局打的對局」（現在是每個單位各自統計）⑤部分合成譯名不通順 ⑥智慧推薦頁的敵方陣營篩選沒有作用 ⑦舊分支 `feature/bg-unit-tags`、`feature/replay-samples`、`feature/step-timings` 本機與遠端都還在
+    - 換電腦接續：`git clone`／`git pull` 後 `python -m http.server 8765`（在 `site/` 下）即可本機看；`.cache/` 與抽樣的 1,111 頁快取只在公司電腦的暫存資料夾，不在 repo，重跑抽樣會重新抓
+    - 環境：本機 8765 預覽伺服器已停
   - 現有資料下「戰鬥群→開局」的對應很薄：只有步驟含專屬單位的類型對得上（USF：自由法國→WSC 系、特種作戰→WSC Barracks；國防軍：機械化→8rads；英軍：印度砲兵→Company Command 的一個變體；DAK 沒有），其餘開局都是通用
 - □ 小事：actions 版本升級（Node 20 deprecation 警告，目前仍可跑）
 - □ curated.json 內容：archetype 註記與實況主 build 目前為空（不可無來源捏造）
