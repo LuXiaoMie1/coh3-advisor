@@ -43,7 +43,7 @@
 }
 ```
 
-`Step` = `{"name": "Riflemen Squad", "icon": "american/infantry/riflemen_us"}`（icon 為 cohdb 圖片路徑去掉 `/assets/races/` 與雜湊尾碼；前端不直接連 cohdb 圖片）。
+`Step` = `{"name": "Riflemen Squad", "icon": "american/infantry/riflemen_us"}`（icon 為 cohdb 圖片路徑去掉 `/assets/races/` 與雜湊尾碼；前端不直接連 cohdb 圖片）。圖檔由 `scripts/fetch_icons.py` 下載成 `site/img/<icon>.webp`，前端讀本站這份；檔案不存在時只顯示文字。
 
 `index_variants` 來自 `/build_orders` 索引頁（索引頁的連結帶 `?variant=`，**只讀索引頁上的數字，不請求 variant 頁**）。
 

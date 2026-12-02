@@ -1,4 +1,4 @@
-import { scoreArchetypes, rankBattlegroups, MIN_SAMPLE } from "./advisor.js";
+import { scoreArchetypes, rankBattlegroups, bgUnitIndex, requiredBattlegroups, MIN_SAMPLE } from "./advisor.js";
 
 const FACTIONS = { usf: "美軍", british: "英軍", wehrmacht: "國防軍", dak: "非洲軍團" };
 const MODES = { all: "全部模式", "1v1": "1v1", "2v2": "2v2", "3v3": "3v3", "4v4": "4v4" };
@@ -69,8 +69,22 @@ function setupFilters() {
   }
 }
 
-function stepsHtml(steps) {
-  return `<ol class="steps">${(steps || []).map((s) => `<li>${tz(s.name)}</li>`).join("")}</ol>`;
+// 戰鬥群專屬單位標示：步驟名稱與 gamedata 戰鬥群升級完全同名才標
+const bgIdx = (faction) => bgUnitIndex(D.gamedata, faction);
+const bgShort = (name) => bgZh(name).replace(/戰鬥群$/, "");
+// 步驟圖示：site/img/<icon>.webp（scripts/fetch_icons.py 下載）；沒有檔案時圖會自己移除，只剩文字
+const iconHtml = (icon) => /^[a-z0-9_]+(\/[a-z0-9_]+)*$/.test(icon || "")
+  ? `<img class="ico" src="img/${icon}.webp" alt="" loading="lazy" onerror="this.remove()">` : "";
+function stepsHtml(steps, faction) {
+  const idx = bgIdx(faction);
+  return `<ol class="steps">${(steps || []).map((s) => {
+    const bg = idx.get(String(s.name).toLowerCase());
+    return bg ? `<li class="bgu">${iconHtml(s.icon)}${tz(s.name)}<span class="bgtag" title="戰鬥群專屬：${esc(bgZh(bg))}">${esc(bgShort(bg))}</span></li>` : `<li>${iconHtml(s.icon)}${tz(s.name)}</li>`;
+  }).join("")}</ol>`;
+}
+function bgNeedHtml(steps, faction) {
+  const need = requiredBattlegroups(bgIdx(faction), steps);
+  return need.length ? `<p class="meta">要照這串步驟，得帶<b>${need.map((n) => esc(bgZh(n.bg))).join("、")}</b>（${need.flatMap((n) => n.units).map(tz).join("、")}是戰鬥群專屬）。</p>` : "";
 }
 
 function archetypeCard(r, i) {
@@ -84,15 +98,15 @@ function archetypeCard(r, i) {
   return `<article class="card">
     <div class="row"><h3><span class="rank">#${i + 1}</span>${tz(a.name)}</h3>
       ${signed(r.score)} ${confChip(r.confidence)}
-      <span class="meta">收縮後勝率 ${pct(r.shrunk)}（陣營平均 ${pct(r.prior)}）</span></div>
+      <span class="meta">依 ${num(r.evidence.games)} 場・收縮後勝率 ${pct(r.shrunk)}（陣營平均 ${pct(r.prior)}）</span></div>
     ${cur?.note_zh ? `<p>${esc(cur.note_zh)}</p>` : ""}
-    ${opener ? `<div class="meta">最常見開局（${num(opener.games)} 場）</div>${stepsHtml(opener.steps)}` : ""}
+    ${opener ? `<div class="meta">最常見的一種步驟順序（cohdb 開局頁列 ${num(opener.games)} 場；統計範圍與上面分數用的場數不同，不能互相比較）</div>${stepsHtml(opener.steps, a.faction)}${bgNeedHtml(opener.steps, a.faction)}` : ""}
     <ul class="reasons">${r.reasons.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
     ${cur?.bgs?.length ? `<p class="meta">建議搭配戰鬥群：${cur.bgs.map((b) => esc(bgZh(b))).join("、")}</p>` : ""}
     ${S.mode === "1v1" && cur?.vs?.[S.enemy] ? `<p class="meta">對${FACTIONS[S.enemy]}：${esc(cur.vs[S.enemy])}</p>` : ""}
     <details><summary>變體、後續發展、科技路線、ELO 分層</summary>
-      ${(a.openers || []).slice(1).map((o) => `<div class="meta" style="margin-top:8px">${esc(OPENER_LABEL(o.label))}（${num(o.games)} 場）</div>${stepsHtml(o.steps)}`).join("")}
-      ${(a.followups || []).length ? `<div class="meta" style="margin-top:10px">常見後續（開局之後）</div>` + a.followups.map((f) => `${stepsHtml(f.steps)}<div class="meta">${num(f.games)} 場</div>`).join("") : ""}
+      ${(a.openers || []).slice(1).map((o) => `<div class="meta" style="margin-top:8px">${esc(OPENER_LABEL(o.label))}（${num(o.games)} 場）</div>${stepsHtml(o.steps, a.faction)}`).join("")}
+      ${(a.followups || []).length ? `<div class="meta" style="margin-top:10px">常見後續（開局之後）</div>` + a.followups.map((f) => `${stepsHtml(f.steps, a.faction)}<div class="meta">${num(f.games)} 場</div>`).join("") : ""}
       ${(a.tech_paths || []).length ? `<table style="margin-top:10px"><tr><th>科技路線</th><th class="num">場數</th><th class="num">占比</th></tr>
         ${a.tech_paths.map((t) => `<tr><td>${t.path.map(tz).join(" → ")}</td><td class="num">${num(t.games)}</td><td class="num">${pct(t.share)}</td></tr>`).join("")}</table>` : ""}
       <table style="margin-top:10px"><tr><th>模式</th><th class="num">整體</th>${Object.entries(BANDS).filter(([b]) => b !== "all").map(([, v]) => `<th class="num">${v}</th>`).join("")}</tr>
@@ -107,11 +121,14 @@ function viewAdvisor() {
   const ranked = scoreArchetypes(D.cohdb, D.curated, S);
   if (!ranked.length) return `<p class="empty">此陣營沒有開局資料。</p>`;
   const bgs = rankBattlegroups(D.cohdb, S.faction).filter((b) => b.name !== "No Battlegroup").slice(0, 3);
+  const need = requiredBattlegroups(bgIdx(S.faction), ranked[0].archetype.openers?.[0]?.steps);
   return `<div class="card"><div class="row"><h3>推薦結論</h3>
       <span class="meta">${FACTIONS[S.faction]}・${MODES[S.mode]}・${BANDS[S.band]}</span></div>
-      <p>首選開局：<b>${tz(ranked[0].name)}</b> ${confChip(ranked[0].confidence)}；
-      戰鬥群首選：<b>${bgs[0] ? esc(bgZh(bgs[0].name)) : "—"}</b>
-      <span class="meta">（戰鬥群統計為全模式合計，cohdb 未提供可合規取得的分層資料）</span></p>
+      <p>首選開局：<b>${tz(ranked[0].name)}</b> ${confChip(ranked[0].confidence)}</p>
+      <p>${need.length
+        ? `搭配戰鬥群：這個開局最常見的一種步驟順序用到<b>${need.map((n) => esc(bgZh(n.bg))).join("、")}</b>的專屬單位（${need.flatMap((n) => n.units).map(tz).join("、")}），要照著做就帶這個戰鬥群。`
+        : `搭配戰鬥群：這個開局最常見的一種步驟順序只用陣營基本單位，帶哪個戰鬥群都做得出來。`}</p>
+      <p class="meta">整體勝率最高的戰鬥群是 ${bgs[0] ? esc(bgZh(bgs[0].name)) : "—"}（全模式、全 ELO 合計）。cohdb 沒有可合規取得的「開局×戰鬥群」搭配統計，所以這個排名與上面的開局無關，不能直接配成一組。</p>
       ${ranked[0].prior < 0.45 ? `<p class="meta">註：此陣營的開局類型平均勝率只有 ${pct(ranked[0].prior)}，這是 cohdb 原始數字。cohdb 會把打出明確後續的對局另外歸成「變體」（見「開局總覽」），留在基本類型的多是沒打出後續的對局，勝率因此普遍偏低。請看同陣營之間的相對分數，不要看絕對勝率。</p>` : ""}</div>
     ${ranked.slice(0, 5).map(archetypeCard).join("")}
     ${ranked.length > 5 ? `<details><summary>其餘 ${ranked.length - 5} 個開局</summary>${ranked.slice(5).map((r, i) => archetypeCard(r, i + 5)).join("")}</details>` : ""}`;
@@ -195,7 +212,7 @@ function viewCreators() {
   if (!list.length) return `<div class="card"><h3>實況主開局</h3><p>目前還沒有收錄。每筆收錄都必須附上原始影片或文章連結，
     格式見 repo 的 <code>site/data/curated.json</code>（<code>creators</code> 陣列）。</p></div>`;
   return list.map((c) => `<div class="card"><div class="row"><h3>${esc(c.title)}</h3><span class="meta">${esc(c.creator)}・${FACTIONS[c.faction] || ""}・${esc(c.mode || "")}・版本 ${esc(c.patch || "?")}</span></div>
-    ${c.summary_zh ? `<p>${esc(c.summary_zh)}</p>` : ""}${stepsHtml((c.steps || []).map((n) => ({ name: n })))}
+    ${c.summary_zh ? `<p>${esc(c.summary_zh)}</p>` : ""}${stepsHtml((c.steps || []).map((n) => ({ name: n })), c.faction)}
     <p class="meta"><a href="${esc(c.source_url)}" rel="noopener">原始來源</a>${c.cohdb_slug ? `・對應 cohdb 類型 ${esc(c.cohdb_slug)}` : ""}</p></div>`).join("");
 }
 

@@ -27,6 +27,32 @@
 - ✓ 全繁中化（2026-12-01）：scripts/build_i18n.py（官方 zh-hant locstring 自動對照＋site/data/i18n-overrides.json），185 條、0 遺漏；前端顯示繁中、滑鼠移上去看原文；Action 每日重建
   - 已查證：cohdb 基本類型勝率偏低（如 DAK 火力支援 38.3%）是原始數字（變體另計），非解析錯誤；畫面加註說明
 - ✓ 只收 3.0 之後資料（2026-12-01，使用者要求）：3.0.0 上線日 2026-11-05（來源 coh3stats config.ts statsPatchSelector）；import_matchstats 逐場濾 startgametime、meta.since；import_cohdb 版本 <3 即 fail；方法頁加註
+- → 戰鬥群專屬單位標示（2026-12-02，分支 `feature/bg-unit-tags`，未 commit、未推）
+  - 起因：開局與戰鬥群各自排名、沒有連動；美軍首選開局的示範步驟用到特種作戰的 M29，結論卻並列義大利游擊隊
+  - 做法：`advisor.js` 加 `bgUnitIndex`／`requiredBattlegroups`（node 測試 12 綠，先紅後綠）；步驟上標戰鬥群小標籤、卡片加「要照這串步驟得帶 X」、推薦結論改成跟著首選開局的步驟走，戰鬥群排名另列並註明與開局無關
+  - 比對規則：步驟英文名與 gamedata 戰鬥群升級「同陣營、完全同名」才標。目前全部步驟 92 種名稱中對到 11 種
+  - 已知限制：名稱寫法不同會漏標（沒標不保證是基本單位）；gamedata 有 10 個升級 `name_en` 為 null（多為生產解鎖類）對不到
+  - 本機實看：美軍、國防軍 1v1 兩個畫面正常，console 無錯誤。英軍、非洲軍團與其他頁籤未實看
+- → 步驟圖示（2026-12-02，同分支，未 commit）：使用者決定圖檔直接放 repo、來源走 cohdb（robots 允許 `/assets`；coh3stats 圖床 robots 是 `Disallow: /` 所以不用）
+  - `scripts/fetch_icons.py`：讀 cohdb.json 用到的 icon → 從開局頁找帶雜湊的圖網址 → 存 `site/img/<icon>.webp`；每次請求間隔 3 秒、已存在就跳過、驗 WebP 檔頭。手動執行，不在每日排程內（之後出現新單位要再跑一次，沒圖時前端只顯示文字）
+  - 已下載 88／88 張，共 852 KB；有一張在 `/assets/legacy/` 底下（第一次漏抓，補測試後修正）
+  - 本機實看美軍、非洲軍團、英軍 1v1 圖示正常
+- 卡片場數標示（2026-12-02）：信心旁加「依 N 場」；步驟順序的場數（`openers[].games`）統計範圍**不明**：不是 1v1（非洲軍團機械化 1v1 只有 287 場、該步驟順序 2,632 場），也不是類型全模式的子集（國防軍德國空軍連步驟順序 4,063 場 > 類型全模式 3,450 場）。畫面只標「cohdb 開局頁列 N 場，不能與分數的場數比較」。□ 待查 cohdb 開局頁 Build Order 區塊的場數到底算什麼
+- 模式分層盤點（2026-12-02，使用者要求 1v1～4v4 各自分開）：
+  - 已分模式：開局類型的勝率／分數／信心（模式＋ELO）、陣營勝率、1v1 對陣、地圖勝率
+  - 仍混全模式、目前無合規來源：①戰鬥群排名（cohdb 分模式頁帶查詢參數，被 robots 禁）②步驟順序／變體／常見後續／科技路線（cohdb 開局頁整頁只有一份，不隨模式頁籤變）
+  - 已查證：coh3stats 每日對戰 dump **沒有戰鬥群**——2026-11-29 整檔 21,914 場，`matchhistoryitems` 每位玩家只有 2 筆，itemlocation 2 共 4 種 id、itemlocation 6 共 3 種 id，不可能是 28 個戰鬥群；也沒有建造順序。docs/data-sources.md 第 17 行的「battlegroup 選擇：未驗證」可改為「查無」
+  - 使用者決定不管 robots 直接抓分模式頁。2026-12-02 用匯入器原本的 User-Agent 試抓一次 `https://cohdb.com/battlegroups?mode=ones` → **403，Cloudflare 驗證頁（Just a moment...）**；同一時間無參數的 `/battlegroups` 仍是 200。結論：帶參數的頁面被 cohdb 主動擋機器人，不只是 robots 文字。沒有重試、沒有改 User-Agent、沒有寫進匯入器；不做繞過驗證
+  - **找到合規的替代路徑（2026-12-02 驗證可行，尚未實作）**：cohdb 每張地圖的無參數頁 `/maps/<slug>`（robots 允許，實抓 15 張 1v1 地圖皆 200、無 Cloudflare）有「Popular Battlegroups」區塊：戰鬥群名、陣營、該圖選用占比、場數、勝率。地圖綁人數（2p＝1v1、4p＝2v2、6p＝3v3、8p＝4v4；`eindhoven`、`faymonville` 檔名沒人數，要用 gamedata 的 players），同人數地圖加總即為該模式的戰鬥群統計。全站 59 張圖，每日多 59 個請求（間隔 3 秒約 3 分鐘）
+    - 限制：每張圖只列前 8 名（四個陣營合計），冷門戰鬥群不會出現。1v1 試算涵蓋：美軍 3 個完整（空降 1,736 場 46.1%、特種作戰 1,305 場 49.7%、裝甲 923 場 47.9%），國防軍 3 個（突破 1,979、機械化 1,926、空軍 832），英軍只有重型裝甲 1,023 場較完整，非洲軍團只有義大利合成 548 場（9/15 張圖）
+    - 佐證使用者的質疑：全模式排名美軍第一的義大利游擊隊，在 1v1 任何一張圖都沒進前 8
+    - 另查：網路搜尋只找到 coh3stats 與 cohdb 兩個 CoH3 統計站，沒有第三個；coh3stats 有重播下載功能（`download-replay.tsx`，用 dump 的 `matchurls` key），理論上可自己下載重播解析出戰鬥群與建造順序，工程量大、未評估
+  - **C 路線（自己下載重播解析）可行性評估（2026-12-02，使用者選 C；只做了唯讀調查，未下載任何重播、未寫程式）**
+    - 解析端可行：`ryantaylor/vault`（Rust，crates.io v11.0.1，Cargo.toml 標 MIT，2026-03 仍有更新；cohdb 作者的專案），可讀指令流（含 pbgid），理論上拿得到選戰鬥群與建造指令；pbgid→名稱要靠 coh3-data。未實跑驗證
+    - 取得端**卡住**：重播檔在 Relic 的雲端。Relic 公開介面 `getRecentMatchHistoryByProfileId` 的 `matchurls` 只給 `key`（`replay_files_repo/coh3/profile_<id>/<hash>`）與 `size`，沒有公開的下載端點。coh3stats 的做法是由它的後端（`cache.coh3stats.com/sharedAPIGen2Http/matches/<id>/replay`，POST、帶登入憑證）去 Relic 取檔再放到 `replays.coh3stats.com/<matchID>.rec`；沒人按過下載的對局該網址是 404（實測 2 場皆 404）。大量使用等於拿別人未公開的後端替我們產檔，須先取得 coh3stats 同意（其 open-data 頁寫歡迎到 Discord 分享專案、願意協助）
+    - 量體：實測 3 個重播約 2.9 MB／個；每日約 21,900 場 → 全抓約 60 GB／日，不可能，只能抽樣（例如每模式每天數百場）
+    - 下一步候選：①到 coh3stats Discord 問能否批次取得重播或請他們在 dump 加戰鬥群欄位 ②先用使用者自己電腦裡的重播檔（遊戲的 playback 資料夾）做解析原型，證明拿得到戰鬥群與建造順序
+  - 其他出路：向 cohdb 作者要許可或資料介面（英文信草稿在 2026-12-02 對話中，未寄）；或選定特定模式時把混模式的內容收起來
 - □ 小事：actions 版本升級（Node 20 deprecation 警告，目前仍可跑）
 - □ curated.json 內容：archetype 註記與實況主 build 目前為空（不可無來源捏造）
 - 已知限制：BG 統計只有全模式；英／德／DAK 的 archetype 只有 2–3 個（variant 頁被 robots 禁，只有索引頁數字）

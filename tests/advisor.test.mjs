@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   pickEvidence, confidenceOf, scoreArchetypes, rankBattlegroups,
+  bgUnitIndex, requiredBattlegroups,
 } from "../site/js/advisor.js";
 
 const rec = (wins, losses) => ({ wins, losses, games: wins + losses, winrate: wins / (wins + losses) });
@@ -74,6 +75,45 @@ test("rankBattlegroups excludes other factions and shrinks small samples toward 
   const r = rankBattlegroups(data, "usf");
   assert.deepEqual(r.map((x) => x.name), ["Big", "Tiny"]);
   assert.equal(r[1].confidence, "none");
+});
+
+const gamedata = { battlegroups: [
+  { faction: "usf", name_en: "Special Operations Battlegroup", cohdb_name: "Special Operations Battlegroup", branches: [
+    { upgrades: [{ id: "w", name_en: "M29 Weasel Recon Vehicle", cp: null }, { id: "x", name_en: null, cp: 2 }] },
+  ] },
+  { faction: "usf", name_en: "Airborne Battlegroup", cohdb_name: "Airborne Battlegroup", branches: [
+    { upgrades: [{ id: "p", name_en: "Paratrooper Squad Paradrop", cp: 1 }] },
+  ] },
+  { faction: "wehrmacht", name_en: "Mechanized Battlegroup", cohdb_name: "Mechanized Battlegroup", branches: [
+    { upgrades: [{ id: "r", name_en: "8 Rad Armored Car", cp: 2 }] },
+  ] },
+] };
+
+test("bgUnitIndex maps a battlegroup unit name to its battlegroup, ignoring case", () => {
+  const idx = bgUnitIndex(gamedata, "usf");
+  assert.equal(idx.get("m29 weasel recon vehicle"), "Special Operations Battlegroup");
+  assert.equal(idx.size, 2); // name_en 為 null 的升級不收
+});
+
+test("bgUnitIndex keeps factions apart: DAK's base 8 Rad is not a Wehrmacht battlegroup unit", () => {
+  assert.equal(bgUnitIndex(gamedata, "dak").has("8 rad armored car"), false);
+  assert.equal(bgUnitIndex(gamedata, "wehrmacht").get("8 rad armored car"), "Mechanized Battlegroup");
+});
+
+test("requiredBattlegroups lists each battlegroup once, in step order, with its distinct units", () => {
+  const steps = [
+    { name: "Riflemen Squad" }, { name: "Paratrooper Squad Paradrop" },
+    { name: "M29 Weasel Recon Vehicle" }, { name: "Paratrooper Squad Paradrop" },
+  ];
+  assert.deepEqual(requiredBattlegroups(bgUnitIndex(gamedata, "usf"), steps), [
+    { bg: "Airborne Battlegroup", units: ["Paratrooper Squad Paradrop"] },
+    { bg: "Special Operations Battlegroup", units: ["M29 Weasel Recon Vehicle"] },
+  ]);
+});
+
+test("requiredBattlegroups is empty when every step is a base-roster unit", () => {
+  assert.deepEqual(requiredBattlegroups(bgUnitIndex(gamedata, "usf"), [{ name: "Riflemen Squad" }]), []);
+  assert.deepEqual(requiredBattlegroups(bgUnitIndex(null, "usf"), undefined), []);
 });
 
 test("scoreArchetypes returns empty list for faction without data", () => {
