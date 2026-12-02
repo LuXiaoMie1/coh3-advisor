@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   pickEvidence, confidenceOf, scoreArchetypes, rankBattlegroups,
-  bgUnitIndex, requiredBattlegroups, sampleGames, sampleBattlegroups,
+  bgUnitIndex, requiredBattlegroups, sampleGames, sampleBattlegroups, stepTimings, bgCpIndex,
 } from "../site/js/advisor.js";
 
 const rec = (wins, losses) => ({ wins, losses, games: wins + losses, winrate: wins / (wins + losses) });
@@ -151,4 +151,44 @@ test("sampleBattlegroups counts appearances and decided wins per battlegroup, mo
 
 test("scoreArchetypes returns empty list for faction without data", () => {
   assert.deepEqual(scoreArchetypes({ archetypes: [] }, null, { faction: "dak", mode: "all", band: "all" }), []);
+});
+
+const timed = (faction, mode, units, extra = {}) => ({
+  mode, players: [{ faction, units: units.map(([t, name]) => ({ t, name })), ...extra }],
+});
+
+test("stepTimings gives fastest and median time of the k-th occurrence of each step", () => {
+  const replays = [
+    timed("wehrmacht", "1v1", [[40, "Grenadier Squad"], [100, "Grenadier Squad"]],
+      { structures: [{ t: 10, name: "Construct Infanterie Kompanie" }] }),
+    timed("wehrmacht", "1v1", [[30, "Grenadier Squad"], [130, "Grenadier Squad"]],
+      { upgrades: [{ t: 200, name: "Infanterie Officer Quarters" }] }),
+    timed("wehrmacht", "1v1", [[50, "Grenadier Squad"]]),
+    timed("wehrmacht", "4v4", [[1, "Grenadier Squad"]]),   // other mode
+    timed("usf", "1v1", [[2, "Grenadier Squad"]]),         // other faction
+  ];
+  const steps = ["Construct Infanterie Kompanie", "Grenadier Squad", "Grenadier Squad", "Infanterie Officer Quarters", "Nobody Builds This"]
+    .map((name) => ({ name }));
+  assert.deepEqual(stepTimings(replays, { faction: "wehrmacht", mode: "1v1" }, steps, 1), [
+    { fastest: 10, median: 10, games: 1 },
+    { fastest: 30, median: 40, games: 3 },
+    { fastest: 100, median: 100, games: 2 },
+    { fastest: 200, median: 200, games: 1 },
+    null,
+  ]);
+});
+
+test("stepTimings hides steps seen in fewer games than the minimum, and mode 'all' pools every mode", () => {
+  const replays = [timed("usf", "1v1", [[20, "Riflemen Squad"]]), timed("usf", "4v4", [[10, "Riflemen Squad"]])];
+  const steps = [{ name: "Riflemen Squad" }];
+  assert.deepEqual(stepTimings(replays, { faction: "usf", mode: "1v1" }, steps, 2), [null]);
+  assert.deepEqual(stepTimings(replays, { faction: "usf", mode: "all" }, steps, 2), [{ fastest: 10, median: 10, games: 2 }]);
+});
+
+test("bgCpIndex maps a battlegroup unit or ability to its command point cost, skipping unknown costs", () => {
+  const idx = bgCpIndex(gamedata, "usf");
+  assert.equal(idx.get("paratrooper squad paradrop"), 1);
+  assert.equal(idx.has("m29 weasel recon vehicle"), false); // cp 為 null
+  assert.equal(bgCpIndex(gamedata, "wehrmacht").get("8 rad armored car"), 2);
+  assert.equal(idx.has("8 rad armored car"), false);
 });
