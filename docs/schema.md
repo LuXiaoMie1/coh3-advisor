@@ -79,3 +79,27 @@
 ```
 
 （Rec 以「玩家-場」為單位；matchups 以 1v1 的我方陣營對敵方陣營計。）
+
+## 4. `site/data/replays.json`（scripts/sample_replays.py，來源 cohdb.com 對局頁；手動執行）
+
+高名次玩家近期對局的「抽樣」，不是全站統計。沒有共用的 `meta`，頂層是：
+
+```json
+{
+  "generated_at": "2026-12-02T08:00:00Z", "source": "https://cohdb.com",
+  "leaderboard": [{"rank": 1, "player_id": 871, "name": "Rei", "elo": 2172}],
+  "icons": {"usf": {"Riflemen Squad": "american/infantry/riflemen_us", "Construct Barracks": "...", "Selects Radio Net": "assets/common/battlegroups/..."}},
+  "replays": [{
+    "replay_id": 7168847, "url": "https://cohdb.com/replays/7168847", "match_id": 93599833,
+    "mode": "1v1", "map": "Pachino Stalemate", "duration": "26:03", "date": "2026-12-02", "patch": "v3.0.4",
+    "victor": "axis",
+    "players": [{"player_id": 229969, "name": "...", "faction": "british", "elo": 1042, "battlegroup": "Heavy Armor",
+                 "archetype": "Company Command",
+                 "units": [Event], "structures": [Event], "upgrades": [Event], "bg_picks": [Event]}]
+  }]
+}
+```
+
+`Event` = `{"t": 31, "name": "Dingo Light Scout Car"}`（t 為遊戲內秒數；建築名帶 `Construct `，選戰鬥群與能力帶 `Selects `，沒有前綴的 bg_picks 是施放能力）。
+`victor` 為 `allies`／`axis`／`null`；`archetype`、`battlegroup`、`elo` 可能是 `null`。
+`icons[陣營][事件原名]` 是圖示鍵，規則同 `Step.icon`，圖檔在 `site/img/<鍵>.webp`；只收單位、建築與 `Selects ` 事件。

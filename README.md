@@ -21,6 +21,7 @@ python scripts/import_cohdb.py --output site/data/cohdb.json
 python scripts/import_matchstats.py --output site/data/matchstats.json --days 7
 python scripts/import_gamedata.py --output site/data/gamedata.json
 python scripts/fetch_icons.py        # 補抓 cohdb.json 用到、site/img/ 還沒有的步驟圖示（手動執行，不在每日排程內）
+python scripts/sample_replays.py     # 抽樣高名次玩家近期對局到 site/data/replays.json（手動執行；會累積、已存的不重抓，首次約 1,000 個請求；同時把步驟圖示存進 site/img/。跑完再跑 build_i18n.py 補中文名）
 python -m http.server -d site 8000   # 開 http://localhost:8000
 ```
 
