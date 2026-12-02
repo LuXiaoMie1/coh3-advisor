@@ -80,14 +80,14 @@ export function bgUnitIndex(gamedata, faction) {
   return idx;
 }
 
-// 某陣營戰鬥群專屬單位／能力的英文名（小寫）→ 解鎖所需指揮點；資料沒有點數的不收。
+// 某陣營戰鬥群專屬單位／能力的英文名（小寫）→ {cp: 本身點數, total: 連同必須先解鎖的上層、最少累計點數（未知為 null）}；資料沒有點數的不收。
 export function bgCpIndex(gamedata, faction) {
   const idx = new Map();
   for (const b of gamedata?.battlegroups || []) {
     if (b.faction !== faction) continue;
     for (const br of b.branches || []) {
       for (const u of br.upgrades || []) {
-        if (u.name_en && u.cp != null) idx.set(u.name_en.toLowerCase(), u.cp);
+        if (u.name_en && u.cp != null) idx.set(u.name_en.toLowerCase(), { cp: u.cp, total: u.cp_total ?? null });
       }
     }
   }

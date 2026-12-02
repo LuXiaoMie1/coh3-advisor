@@ -119,14 +119,65 @@ def _upgrade_node(upgrades, ref):
 
 
 def _upgrade_cp(bag):
-    """CP unlock requirement: the 'required_player_resources' requirement's command amount; None if absent."""
+    """CP unlock requirement: the 'required_player_resources' requirement's command amount.
+    No resource requirement or command 0 means free (0): battlegroups often have a free first-tier upgrade."""
     for r in bag.get("requirements") or []:
         req = (r or {}).get("required") or {}
         if str(req.get("template_reference", {}).get("value", "")).endswith("required_player_resources"):
             cmd = (req.get("resource") or {}).get("command")
             if isinstance(cmd, (int, float)) and cmd > 0:
                 return int(cmd) if float(cmd).is_integer() else cmd
-    return None
+    return 0
+
+
+def _present_upgrade_ref(req):
+    """instance_reference of a required_player_upgrade with is_present True, else None."""
+    if not str(req.get("template_reference", {}).get("value", "")).endswith("required_player_upgrade"):
+        return None
+    if str(req.get("is_present")) != "True":
+        return None
+    return (req.get("upgrade_name") or {}).get("instance_reference")
+
+
+def _upgrade_prereq_refs(bag):
+    """Prerequisite groups as instance_references: every group must be met, any one entry meets a group."""
+    groups = []
+    for r in bag.get("requirements") or []:
+        req = (r or {}).get("required") or {}
+        if str(req.get("template_reference", {}).get("value", "")).endswith("required_any_in_list"):
+            refs = [_present_upgrade_ref((x or {}).get("requirement") or {}) for x in req.get("requirements") or []]
+            groups.append([x for x in refs if x])
+        else:
+            ref = _present_upgrade_ref(req)
+            if ref:
+                groups.append([ref])
+    return groups
+
+
+def _fill_cp_total(ups):
+    """cp_total = 自己的 cp ＋ 每組前置裡最便宜那條路的累計 cp（遊戲裡要先解鎖上一層）；任何一環未知就是 None。"""
+    by_id = {u["id"]: u for u in ups}
+    memo = {}
+
+    def total(uid, seen=()):
+        if uid in memo:
+            return memo[uid]
+        u = by_id[uid]
+        t = u["cp"]
+        if t is not None and uid not in seen:
+            for g in u["requires"]:
+                opts = [total(x, seen + (uid,)) for x in g]
+                if any(o is None for o in opts):
+                    t = None
+                    break
+                t += min(opts)
+        else:
+            t = None
+        memo[uid] = t
+        return t
+
+    for u in ups:
+        u["cp_total"] = total(u["id"])
 
 
 _MAP_PREFIX = re.compile(r"^[(（]\d+[)）]\s*")
@@ -164,6 +215,7 @@ def build_gamedata(battlegroup_json, loc_en, loc_zh, upgrades, maps_json, tag, r
             if cohdb is None:
                 warnings.append(f"cohdb_name: no match for {faction}/{bg_id} (name_en={name_en!r}); set null")
             branches = []
+            prereq_refs = {}  # upgrade id -> 前置條件 instance_reference 群組
             for br in bag.get("branches") or []:
                 b = br.get("branch") or {}
                 b_en, b_zh = _name_pair(loc_en, loc_zh, _locstring_value(b.get("name")))
@@ -180,7 +232,15 @@ def build_gamedata(battlegroup_json, loc_en, loc_zh, upgrades, maps_json, tag, r
                     sid = _locstring_value(((ub.get("ui_info") or {}).get("screen_name")))
                     u_en, u_zh = _name_pair(loc_en, loc_zh, sid)
                     ups.append({"id": up_id, "name_en": u_en, "name_zh": u_zh, "cp": _upgrade_cp(ub)})
+                    prereq_refs[up_id] = _upgrade_prereq_refs(ub)
                 branches.append({"name_en": b_en, "name_zh": b_zh, "upgrades": ups})
+            # 前置條件只留同一戰鬥群樹裡的升級（戰鬥群本身的啟用升級、總部研究等不算）
+            all_ups = [u for b in branches for u in b["upgrades"]]
+            tree_ids = {u["id"] for u in all_ups}
+            for u in all_ups:
+                groups = [[r.rsplit("/", 1)[-1] for r in g] for g in prereq_refs.get(u["id"], [])]
+                u["requires"] = [g for g in ([x for x in g if x in tree_ids] for g in groups) if g]
+            _fill_cp_total(all_ups)
             bgs.append({"faction": faction, "id": bg_id, "name_en": name_en, "name_zh": name_zh,
                         "cohdb_name": cohdb, "branches": branches})
 

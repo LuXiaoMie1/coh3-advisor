@@ -78,6 +78,11 @@ const bgShort = (name) => bgZh(name).replace(/戰鬥群$/, "");
 // 步驟圖示：site/img/<icon>.webp（scripts/fetch_icons.py 下載）；沒有檔案時圖會自己移除，只剩文字
 const iconHtml = (icon) => /^[a-z0-9_]+(\/[a-z0-9_]+)*$/.test(icon || "")
   ? `<img class="ico" src="img/${icon}.webp" alt="" loading="lazy" onerror="this.remove()">` : "";
+// 指揮點標籤：科技樹要從上層一路點下來，所以標「累計」（連同必須先解鎖的上層、走最便宜的路）
+const cpLabel = (c) => !c ? "" : c.total != null ? `・累計 ${c.total} 指揮點` : `・本身 ${c.cp} 指揮點`;
+const cpTitle = (c) => !c ? "" : c.total != null && c.total > c.cp
+  ? `；本身 ${c.cp} 點，要先解鎖上層（最便宜的路 ${c.total - c.cp} 點），累計 ${c.total} 點才點得到`
+  : `；解鎖要 ${c.cp} 指揮點`;
 // timed：在每一步後面標「實戰範例」抽樣裡高分玩家做到這一步的最快與常見（中位數）遊戲時間
 function stepsHtml(steps, faction, timed = false) {
   const idx = bgIdx(faction);
@@ -87,8 +92,8 @@ function stepsHtml(steps, faction, timed = false) {
     const bg = idx.get(String(s.name).toLowerCase());
     const tm = times[i];
     const when = tm ? `<span class="t" title="抽樣對局裡 ${tm.games} 人次做到這一步；最快 ${clock(tm.fastest)}，中位數 ${clock(tm.median)}">最快 ${clock(tm.fastest)}・常見 ${clock(tm.median)}</span>` : "";
-    const cp = cps.get(String(s.name).toLowerCase());
-    return bg ? `<li class="bgu">${iconHtml(s.icon)}${tz(s.name)}${when}<span class="bgtag" title="戰鬥群專屬：${esc(bgZh(bg))}${cp != null ? `，解鎖要 ${cp} 指揮點` : ""}">${esc(bgShort(bg))}${cp != null ? `・${cp} 指揮點` : ""}</span></li>` : `<li>${iconHtml(s.icon)}${tz(s.name)}${when}</li>`;
+    const c = cps.get(String(s.name).toLowerCase());
+    return bg ? `<li class="bgu">${iconHtml(s.icon)}${tz(s.name)}${when}<span class="bgtag" title="戰鬥群專屬：${esc(bgZh(bg))}${cpTitle(c)}">${esc(bgShort(bg))}${cpLabel(c)}</span></li>` : `<li>${iconHtml(s.icon)}${tz(s.name)}${when}</li>`;
   }).join("")}</ol>`;
 }
 const TIMING_NOTE = "步驟後面的時間＝實戰範例抽樣裡高分玩家做到這一步的遊戲時間（最快／常見），不足 3 人次不標";
@@ -202,7 +207,7 @@ function bgTree(name) {
   const g = D.gamedata?.battlegroups?.find((b) => b.cohdb_name === name);
   if (!g?.branches?.length) return "";
   return `<details><summary>科技樹</summary><div class="tree">${g.branches.map((br) => `<div><b>${esc(br.name_zh || br.name_en)}</b>
-    ${br.upgrades.map((u) => `${esc(u.name_zh || D.i18n?.names?.[u.id] || u.name_en || u.id)}${u.cp != null ? `<span class="meta">（${u.cp} 指揮點）</span>` : ""}`).join("<br>")}</div>`).join("")}</div></details>`;
+    ${br.upgrades.map((u) => `${esc(u.name_zh || D.i18n?.names?.[u.id] || u.name_en || u.id)}${u.cp != null ? `<span class="meta">（${u.cp} 指揮點${u.cp_total != null && u.cp_total > u.cp ? `，連上層累計 ${u.cp_total}` : ""}）</span>` : ""}`).join("<br>")}</div>`).join("")}</div></details>`;
 }
 
 function viewBg() {
@@ -280,7 +285,7 @@ function gameCard(g) {
     <div class="meta">對手：${g.opponents.map((o) => `${FACTIONS[o.faction]} ${esc(o.name)}（${esc(bgName(o.battlegroup, o.faction))}）`).join("、")}</div>
     <p>戰鬥群：<b>${esc(bgName(p.battlegroup, p.faction))}</b>${chosenAt ? `（${clock(chosenAt.t)} 選定）` : ""}${p.archetype ? `・cohdb 把這場歸為 ${tz(p.archetype)}` : ""}</p>
     ${build.length ? `<div class="meta">出兵與建築順序（前 ${Math.min(build.length, 18)} 步，共 ${build.length} 步；前面是遊戲時間）</div>${timedSteps(build.slice(0, 18), p.faction)}` : `<p class="meta">這場沒有出兵紀錄。</p>`}
-    ${abilities.length ? `<div class="meta" style="margin-top:8px">戰鬥群能力點選順序（標籤是科技樹的哪一邊與所需指揮點）</div>${timedSteps(abilities, p.faction, (e) => {
+    ${abilities.length ? `<div class="meta" style="margin-top:8px">戰鬥群能力點選順序（標籤是科技樹的哪一邊與這一步本身花的指揮點；上層要先點，會出現在前面）</div>${timedSteps(abilities, p.faction, (e) => {
       const br = branchOf(e.label);
       if (!br) return "";
       const cp = br.upgrades.find((u) => u.name_en?.toLowerCase() === e.label.toLowerCase())?.cp;

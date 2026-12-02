@@ -85,7 +85,7 @@ const gamedata = { battlegroups: [
     { upgrades: [{ id: "p", name_en: "Paratrooper Squad Paradrop", cp: 1 }] },
   ] },
   { faction: "wehrmacht", name_en: "Mechanized Battlegroup", cohdb_name: "Mechanized Battlegroup", branches: [
-    { upgrades: [{ id: "r", name_en: "8 Rad Armored Car", cp: 2 }] },
+    { upgrades: [{ id: "r", name_en: "8 Rad Armored Car", cp: 2, cp_total: 4 }] },
   ] },
 ] };
 
@@ -185,10 +185,11 @@ test("stepTimings hides steps seen in fewer games than the minimum, and mode 'al
   assert.deepEqual(stepTimings(replays, { faction: "usf", mode: "all" }, steps, 2), [{ fastest: 10, median: 10, games: 2 }]);
 });
 
-test("bgCpIndex maps a battlegroup unit or ability to its command point cost, skipping unknown costs", () => {
+test("bgCpIndex gives own and cumulative command points (prerequisite tiers included), skipping unknown costs", () => {
   const idx = bgCpIndex(gamedata, "usf");
-  assert.equal(idx.get("paratrooper squad paradrop"), 1);
+  assert.deepEqual(idx.get("paratrooper squad paradrop"), { cp: 1, total: null }); // 沒有 cp_total → 累計未知，不可假設等於本身
   assert.equal(idx.has("m29 weasel recon vehicle"), false); // cp 為 null
-  assert.equal(bgCpIndex(gamedata, "wehrmacht").get("8 rad armored car"), 2);
+  // 八輪式裝甲車本身 2 點，但要先解鎖上一層 2 點 → 累計 4
+  assert.deepEqual(bgCpIndex(gamedata, "wehrmacht").get("8 rad armored car"), { cp: 2, total: 4 });
   assert.equal(idx.has("8 rad armored car"), false);
 });

@@ -73,6 +73,35 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(right["mechanized_right_2b_encirclement_barrage"]["cp"], 3)
         self.assertEqual(right["mechanized_right_2b_encirclement_barrage"]["name_zh"], "火炮彈幕校準")
 
+    def test_prerequisites_and_cumulative_cp(self):
+        # 遊戲裡第二層要先解鎖第一層：八輪裝甲車本身 2 點，前一層突襲裝備包 2 點 → 最少累計 4 點
+        bg = self.bgs[("wehrmacht", "mechanized")]
+        left = {u["id"]: u for u in bg["branches"][0]["upgrades"]}
+        right = {u["id"]: u for u in bg["branches"][1]["upgrades"]}
+        self.assertEqual(left["mechanized_left_1a_raid_package"]["requires"], [])
+        self.assertEqual(left["mechanized_left_1a_raid_package"]["cp_total"], 2)
+        self.assertEqual(left["mechanized_left_2b_8_rad"]["requires"], [["mechanized_left_1a_raid_package"]])
+        self.assertEqual(left["mechanized_left_2b_8_rad"]["cp_total"], 4)
+        # 右邊：id 的數字不是層數（3a 衝鋒隊其實在第二層），要照前置條件算
+        # 衝鋒隊 1 ＋ 第一層最便宜 1 ＝ 2；彈幕 3 ＋ 第二層最便宜那條（衝鋒隊累計 2）＝ 5
+        self.assertEqual(right["mechanized_right_3a_stosstruppen_package"]["cp_total"], 2)
+        self.assertEqual(right["mechanized_right_2b_encirclement_barrage"]["cp_total"], 5)
+        self.assertEqual(right["mechanized_right_3b_wespe"]["cp_total"], 4)
+
+    def test_upgrade_without_cp_requirement_is_free(self):
+        # 戰鬥群第一層常有免費升級（遊戲資料沒有資源條件或 command 為 0）→ 0 點，下層照常累計
+        ups = {r: load(f"upgrade_{r}.json") for r in UPGRADE_RACES}
+        raid = ups["german"]["battlegroups"]["mechanized"]["mechanized_left_1a_raid_package"]["upgrade_bag"]
+        raid["requirements"] = [r for r in raid["requirements"]
+                                if not r["required"]["template_reference"]["value"].endswith("required_player_resources")]
+        data, _ = ig.build_gamedata(load("battlegroup.json"), load("locstring.json"), load("zh-hant-locstring.json"),
+                                    lambda race: ups.get(race, {}), load("mp-maps.json"),
+                                    tag="t", retrieved_at="2026-12-01T00:00:00Z")
+        bg = next(b for b in data["battlegroups"] if b["id"] == "mechanized")
+        left = {u["id"]: u for u in bg["branches"][0]["upgrades"]}
+        self.assertEqual(left["mechanized_left_1a_raid_package"]["cp"], 0)
+        self.assertEqual(left["mechanized_left_2b_8_rad"]["cp_total"], 2)
+
     def test_upgrade_without_name_is_null(self):
         up = {u["id"]: u for u in self.bgs[("wehrmacht", "mechanized")]["branches"][0]["upgrades"]}
         pan = up["mechanized_left_panther_production_unlock_ger"]
@@ -147,6 +176,7 @@ class ErrorPathTests(unittest.TestCase):
         last = b["branches"][0]["upgrades"][-1]
         self.assertEqual(last["id"], "does_not_exist")
         self.assertIsNone(last["cp"])
+        self.assertIsNone(last["cp_total"])
         self.assertIsNone(last["name_en"])
         self.assertTrue(any("does_not_exist" in w for w in warnings))
 

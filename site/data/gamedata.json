@@ -8,7 +8,7 @@
    "https://raw.githubusercontent.com/cohstats/coh3-data/v3.0.4-1/data/locales/zh-hant-locstring.json",
    "https://raw.githubusercontent.com/cohstats/coh3-data/v3.0.4-1/data/mp-maps.json"
   ],
-  "retrieved_at": "2026-12-01T15:46:28Z",
+  "retrieved_at": "2026-12-02T13:43:42Z",
   "patch": "3.0.4",
   "importer_version": "1",
   "tag": "v3.0.4-1"
@@ -47,31 +47,54 @@
        "id": "armored_support_vehicle_awareness_global_ak",
        "name_en": "Vehicle Awareness",
        "name_zh": "載具警覺",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "armored_support_auto_salvage_ak",
        "name_en": "Salvage Kits",
        "name_zh": "回收包",
-       "cp": 3
+       "cp": 3,
+       "requires": [],
+       "cp_total": 3
       },
       {
        "id": "armored_support_breakthrough_ak",
        "name_en": "Panzer Storm",
        "name_zh": "裝甲風暴",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "armored_support_auto_salvage_ak",
+         "armored_support_vehicle_awareness_global_ak"
+        ]
+       ],
+       "cp_total": 3
       },
       {
        "id": "armored_support_stuka_dive_bomb_ak",
        "name_en": "Stuka Dive Bomb",
        "name_zh": "斯圖卡俯衝轟炸",
-       "cp": 4
+       "cp": 4,
+       "requires": [
+        [
+         "armored_support_breakthrough_ak"
+        ]
+       ],
+       "cp_total": 7
       },
       {
        "id": "armored_support_at_loiter_ak",
        "name_en": "Stuka Anti-tank Loiter",
        "name_zh": "斯圖卡反坦克巡航",
-       "cp": 5
+       "cp": 5,
+       "requires": [
+        [
+         "armored_support_breakthrough_ak"
+        ]
+       ],
+       "cp_total": 8
       }
      ]
     },
@@ -83,31 +106,54 @@
        "id": "armored_support_veteran_gunners_ak",
        "name_en": "Veteran Gunners",
        "name_zh": "老兵炮手",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "armored_support_coax_upgrade_ak",
        "name_en": "Superior Fire Drills",
        "name_zh": "優越射擊演習",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "armored_support_flame_p3_ak",
        "name_en": "Flammpanzer III Medium Tank",
        "name_zh": "三號中型火焰噴射坦克",
-       "cp": 4
+       "cp": 4,
+       "requires": [
+        [
+         "armored_support_coax_upgrade_ak",
+         "armored_support_veteran_gunners_ak"
+        ]
+       ],
+       "cp_total": 5
       },
       {
        "id": "armored_support_command_p4_ak",
        "name_en": "Command Panzer IV F Medium Tank",
        "name_zh": "四號F型中型指揮坦克",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "armored_support_flame_p3_ak"
+        ]
+       ],
+       "cp_total": 8
       },
       {
        "id": "armored_support_assault_salvage_ak",
        "name_en": "Battlefield Salvage",
        "name_zh": "戰場回收",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "armored_support_flame_p3_ak"
+        ]
+       ],
+       "cp_total": 7
       }
      ]
     }
@@ -128,31 +174,59 @@
        "id": "elite_forces_skirmisher_upgrade_ak",
        "name_en": "Skirmisher Package",
        "name_zh": "散兵裝備包",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "elite_forces_medical_supplements_ak",
        "name_en": "Medical Supplements",
        "name_zh": "醫療補給",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "elite_forces_skirmisher_upgrade_ak"
+        ]
+       ],
+       "cp_total": 2
       },
       {
        "id": "elite_forces_daring_assault_ak",
        "name_en": "Daring Assault",
        "name_zh": "大膽突擊",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "elite_forces_skirmisher_upgrade_ak"
+        ]
+       ],
+       "cp_total": 3
       },
       {
        "id": "elite_forces_stuka_ace_ak",
        "name_en": "Ace Squadron",
        "name_zh": "王牌中隊",
-       "cp": 4
+       "cp": 4,
+       "requires": [
+        [
+         "elite_forces_daring_assault_ak",
+         "elite_forces_medical_supplements_ak"
+        ]
+       ],
+       "cp_total": 6
       },
       {
        "id": "elite_forces_aerial_spotter_ak",
        "name_en": "Aerial Spotter",
        "name_zh": "空中觀測員",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "elite_forces_daring_assault_ak",
+         "elite_forces_medical_supplements_ak"
+        ]
+       ],
+       "cp_total": 4
       }
      ]
     },
@@ -164,31 +238,59 @@
        "id": "elite_forces_command_8rad_ak",
        "name_en": "Command 8 Rad Armored Car",
        "name_zh": "八輪式裝甲指揮車",
-       "cp": 2
+       "cp": 2,
+       "requires": [],
+       "cp_total": 2
       },
       {
        "id": "elite_forces_field_modifications_ak",
        "name_en": "Field Modifications",
        "name_zh": "戰地改裝",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "elite_forces_command_8rad_ak"
+        ]
+       ],
+       "cp_total": 4
       },
       {
        "id": "elite_forces_long_war_veterans_ak",
        "name_en": "Long War Veterans",
        "name_zh": "長期戰爭老兵",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "elite_forces_command_8rad_ak"
+        ]
+       ],
+       "cp_total": 3
       },
       {
        "id": "elite_forces_tiger_ace_ak",
        "name_en": "Tiger Ace Heavy Tank",
        "name_zh": "虎式王牌重型坦克",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "elite_forces_field_modifications_ak",
+         "elite_forces_long_war_veterans_ak"
+        ]
+       ],
+       "cp_total": 4
       },
       {
        "id": "elite_forces_crack_armor_ak",
        "name_en": "Crack Armor Upgrades",
        "name_zh": "精銳裝甲升級",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "elite_forces_field_modifications_ak",
+         "elite_forces_long_war_veterans_ak"
+        ]
+       ],
+       "cp_total": 6
       }
      ]
     }
@@ -209,31 +311,59 @@
        "id": "italian_combined_arms_bersaglieri_ak",
        "name_en": "Bersaglieri Squad",
        "name_zh": "神射手小隊",
-       "cp": null
+       "cp": 0,
+       "requires": [],
+       "cp_total": 0
       },
       {
        "id": "italian_combined_arms_bersaglieri_bolster_ak",
        "name_en": "Bersaglieri Bolster",
        "name_zh": "神射手強化",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "italian_combined_arms_bersaglieri_ak"
+        ]
+       ],
+       "cp_total": 2
       },
       {
        "id": "litalian_combined_arms_secured_flanks_ak",
        "name_en": "Vehicle Support - Secure Location",
        "name_zh": "載具支援：奪取地點",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "italian_combined_arms_bersaglieri_ak"
+        ]
+       ],
+       "cp_total": 1
       },
       {
        "id": "italian_combined_arms_recon_loiter_mark_target_ak",
        "name_en": "Mark Vehicle Loiter",
        "name_zh": "標記載具巡航",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "italian_combined_arms_bersaglieri_bolster_ak",
+         "litalian_combined_arms_secured_flanks_ak"
+        ]
+       ],
+       "cp_total": 4
       },
       {
        "id": "italian_combined_arms_force_recon_ak",
        "name_en": "Vehicle Support - Force Recon",
        "name_zh": "載具支援：部隊偵察",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "italian_combined_arms_bersaglieri_bolster_ak",
+         "litalian_combined_arms_secured_flanks_ak"
+        ]
+       ],
+       "cp_total": 2
       }
      ]
     },
@@ -245,31 +375,59 @@
        "id": "italian_combined_arms_semovente_ak",
        "name_en": null,
        "name_zh": null,
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "italian_combined_arms_m13_40_ak",
        "name_en": null,
        "name_zh": null,
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "italian_combined_arms_semovente_ak"
+        ]
+       ],
+       "cp_total": 3
       },
       {
        "id": "italian_combined_arms_vehicle_strafe_ak",
        "name_en": "Strafing Run",
        "name_zh": "掃射巡航",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "italian_combined_arms_semovente_ak"
+        ]
+       ],
+       "cp_total": 4
       },
       {
        "id": "italian_combined_arms_covering_fire_ak",
        "name_en": "Artillery Cover",
        "name_zh": "火炮掩護",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "italian_combined_arms_m13_40_ak",
+         "italian_combined_arms_vehicle_strafe_ak"
+        ]
+       ],
+       "cp_total": 5
       },
       {
        "id": "italian_combined_italian_vehicle_improvements_ak",
        "name_en": "Improved Italian Munitions",
        "name_zh": "強化義大利彈藥",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "italian_combined_arms_m13_40_ak",
+         "italian_combined_arms_vehicle_strafe_ak"
+        ]
+       ],
+       "cp_total": 6
       }
      ]
     }
@@ -290,25 +448,46 @@
        "id": "italian_infantry_guastatori_ak",
        "name_en": "Guastatori Squad",
        "name_zh": "突擊工兵小隊",
-       "cp": 2
+       "cp": 2,
+       "requires": [],
+       "cp_total": 2
       },
       {
        "id": "italian_infantry_registered_artillery_ak",
        "name_en": "Registered Artillery",
        "name_zh": "精準火炮",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "italian_infantry_guastatori_ak"
+        ]
+       ],
+       "cp_total": 3
       },
       {
        "id": "italian_infantry_cannone_da_105_ak",
        "name_en": "Towed Cannone da 105/28 Field Howitzer",
        "name_zh": "牽引式105毫米/28倍徑野戰加農榴彈炮",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "italian_infantry_registered_artillery_ak",
+         "italian_infantry_defensive_operations_ak"
+        ]
+       ],
+       "cp_total": 4
       },
       {
        "id": "italian_infantry_defensive_operations_ak",
        "name_en": "Defensive Operations",
        "name_zh": "防禦行動",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "italian_infantry_guastatori_ak"
+        ]
+       ],
+       "cp_total": 3
       }
      ]
     },
@@ -320,37 +499,69 @@
        "id": "italian_infantry_territory_booby_traps_ak",
        "name_en": "Territory Booby Traps",
        "name_zh": "領地詭雷",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "italian_infantry_sound_the_alarm_ak",
        "name_en": "Sound the Alarm",
        "name_zh": "拉響警報",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "italian_infantry_propaganda_war_ak",
        "name_en": "Propaganda War",
        "name_zh": "宣傳戰",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "italian_infantry_territory_booby_traps_ak",
+         "italian_infantry_sound_the_alarm_ak"
+        ]
+       ],
+       "cp_total": 2
       },
       {
        "id": "italian_infantry_defense_of_the_motherland_ak",
        "name_en": "Prepared Positions",
        "name_zh": "就緒陣地",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "italian_infantry_double_l640_ak",
+         "italian_infantry_propaganda_war_ak"
+        ]
+       ],
+       "cp_total": 5
       },
       {
        "id": "italian_infantry_obice_barrage_ak",
        "name_en": "Obice 305mm Barrage",
        "name_zh": "305毫米榴彈炮彈幕",
-       "cp": 4
+       "cp": 4,
+       "requires": [
+        [
+         "italian_infantry_double_l640_ak",
+         "italian_infantry_propaganda_war_ak"
+        ]
+       ],
+       "cp_total": 6
       },
       {
        "id": "italian_infantry_double_l640_ak",
        "name_en": "L6/40 Light Tank",
        "name_zh": "L6/40輕型坦克",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "italian_infantry_territory_booby_traps_ak",
+         "italian_infantry_sound_the_alarm_ak"
+        ]
+       ],
+       "cp_total": 2
       }
      ]
     }
@@ -371,31 +582,59 @@
        "id": "kriegsmarine_sld_starburst_flares_ak",
        "name_en": "SLD Starburst Flares",
        "name_zh": "SLD星爆信號彈",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "kriegsmarine_kriegsmariner_squad_ak"
+        ]
+       ],
+       "cp_total": 1
       },
       {
        "id": "kriegsmarine_naval_intervention_ak",
        "name_en": "Naval Intervention",
        "name_zh": "海軍干預",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "kriegsmarine_sld_starburst_flares_ak",
+         "kriegsmarine_stuka_tri_bomb_ak"
+        ]
+       ],
+       "cp_total": 4
       },
       {
        "id": "kriegsmarine_kriegsmariner_squad_ak",
        "name_en": "Kriegsmariner Squad",
        "name_zh": "戰爭海軍班",
-       "cp": null
+       "cp": 0,
+       "requires": [],
+       "cp_total": 0
       },
       {
        "id": "kriegsmarine_stuka_tri_bomb_ak",
        "name_en": "Stuka Overflight",
        "name_zh": "俯衝轟炸機飛越",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "kriegsmarine_kriegsmariner_squad_ak"
+        ]
+       ],
+       "cp_total": 3
       },
       {
        "id": "kriegsmarine_fritz_x_ak",
        "name_en": "Fritz X Guided Bomb",
        "name_zh": "弗里茨X導引炸彈",
-       "cp": 4
+       "cp": 4,
+       "requires": [
+        [
+         "kriegsmarine_sld_starburst_flares_ak",
+         "kriegsmarine_stuka_tri_bomb_ak"
+        ]
+       ],
+       "cp_total": 5
       }
      ]
     },
@@ -407,31 +646,59 @@
        "id": "kriegsmarine_supply_reserves_ak",
        "name_en": "Supply Reserves",
        "name_zh": "補給儲備",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "kriegsmarine_hardpoints_ak"
+        ]
+       ],
+       "cp_total": 2
       },
       {
        "id": "kriegsmarine_strategic_mobility_ak",
        "name_en": "Strategic Mobility",
        "name_zh": "戰略機動性",
-       "cp": 4
+       "cp": 4,
+       "requires": [
+        [
+         "kriegsmarine_supply_reserves_ak",
+         "kriegsmarine_improved_hardpoints_ak"
+        ]
+       ],
+       "cp_total": 6
       },
       {
        "id": "kriegsmarine_supply_interdiction_ak",
        "name_en": "Supply Interdiction",
        "name_zh": "補給攔截",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "kriegsmarine_supply_reserves_ak",
+         "kriegsmarine_improved_hardpoints_ak"
+        ]
+       ],
+       "cp_total": 4
       },
       {
        "id": "kriegsmarine_improved_hardpoints_ak",
        "name_en": "Improved Hardpoints",
        "name_zh": "改進版掛載點",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "kriegsmarine_hardpoints_ak"
+        ]
+       ],
+       "cp_total": 3
       },
       {
        "id": "kriegsmarine_hardpoints_ak",
        "name_en": "Hardpoints",
        "name_zh": "掛載點",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       }
      ]
     }
@@ -452,31 +719,56 @@
        "id": "panzerjager_kommand_mine_fields_ak",
        "name_en": "Mine Fields",
        "name_zh": "地雷區",
-       "cp": null
+       "cp": 0,
+       "requires": [],
+       "cp_total": 0
       },
       {
        "id": "panzerjager_kommand_road_blocks_ak",
        "name_en": "Blockade Equipment",
        "name_zh": "路障裝備",
-       "cp": null
+       "cp": 0,
+       "requires": [],
+       "cp_total": 0
       },
       {
        "id": "panzerjager_kommand_entrenchment_ak",
        "name_en": "Defensive Positions",
        "name_zh": "防禦陣地",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "panzerjager_kommand_road_blocks_ak",
+         "panzerjager_kommand_mine_fields_ak"
+        ]
+       ],
+       "cp_total": 2
       },
       {
        "id": "panzerjager_kommand_early_warning_ak",
        "name_en": "Early Warning",
        "name_zh": "早期預警",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "panzerjager_kommand_road_blocks_ak",
+         "panzerjager_kommand_mine_fields_ak"
+        ]
+       ],
+       "cp_total": 2
       },
       {
        "id": "panzerjager_kommand_buttefly_bomb_drop_ak",
        "name_en": "Butterfly Bomb Drop",
        "name_zh": "蝴蝶炸彈空投",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "panzerjager_kommand_entrenchment_ak",
+         "panzerjager_kommand_early_warning_ak"
+        ]
+       ],
+       "cp_total": 4
       }
      ]
     },
@@ -488,31 +780,54 @@
        "id": "panzerjager_kommand_tank_busters_ak",
        "name_en": "Tank Busters",
        "name_zh": "坦克破壞者",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "panzerjager_kommand_grb_requisition_ak",
        "name_en": "GrB 39 Grenade Launcher Requisition",
        "name_zh": "GRB-39榴彈發射器徵調",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "panzerjager_kommand_crew_shock_tactics_ak",
        "name_en": "Crew Shock Tactics",
        "name_zh": "乘員衝擊戰術",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "panzerjager_kommand_tank_busters_ak",
+         "panzerjager_kommand_grb_requisition_ak"
+        ]
+       ],
+       "cp_total": 3
       },
       {
        "id": "panzerjager_kommand_elefant_ak",
        "name_en": "Elefant Tank Destroyer",
        "name_zh": "象式驅逐戰車",
-       "cp": 6
+       "cp": 6,
+       "requires": [
+        [
+         "panzerjager_kommand_crew_shock_tactics_ak"
+        ]
+       ],
+       "cp_total": 9
       },
       {
        "id": "panzerjager_kommand_anti_tank_barrage_ak",
        "name_en": "Anti-tank Overwatch",
        "name_zh": "反坦克守望",
-       "cp": 4
+       "cp": 4,
+       "requires": [
+        [
+         "panzerjager_kommand_crew_shock_tactics_ak"
+        ]
+       ],
+       "cp_total": 7
       }
      ]
     }
@@ -533,25 +848,46 @@
        "id": "infiltration_left_1_vampire_ht_goliath",
        "name_en": "250/3 Funkpanzerwagen",
        "name_zh": "250/3無線電裝甲車",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "infiltration_left_2a_anti_tank_specialists_ak",
        "name_en": "Anti-Tank Incendiary Munitions",
        "name_zh": "反坦克燃燒彈藥",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "infiltration_left_1_vampire_ht_goliath"
+        ]
+       ],
+       "cp_total": 3
       },
       {
        "id": "infiltration_left_2b_ambush_tactics_ak",
        "name_en": "Advanced Ambush Training",
        "name_zh": "高級伏擊訓練",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "infiltration_left_1_vampire_ht_goliath"
+        ]
+       ],
+       "cp_total": 4
       },
       {
        "id": "infiltration_left_3_storm_operation_ak",
        "name_en": "Operation Skorpion",
        "name_zh": "天蠍行動",
-       "cp": 4
+       "cp": 4,
+       "requires": [
+        [
+         "infiltration_left_2a_anti_tank_specialists_ak",
+         "infiltration_left_2b_ambush_tactics_ak"
+        ]
+       ],
+       "cp_total": 7
       }
      ]
     },
@@ -563,37 +899,69 @@
        "id": "subterfuge_right_1a_intel_radio_beacon",
        "name_en": "Intel Disruption Beacon",
        "name_zh": "情報干擾信標",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "subterfuge_right_2a_plunder_ak",
        "name_en": "Plunder",
        "name_zh": "掠奪",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "subterfuge_right_2b_black_market_ak",
+         "subterfuge_right_3a_disruption_ak"
+        ]
+       ],
+       "cp_total": 4
       },
       {
        "id": "subterfuge_right_2b_black_market_ak",
        "name_en": "Transfer Depots",
        "name_zh": "轉運站",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "subterfuge_right_1a_intel_radio_beacon",
+         "subterfuge_right_1b_siphon_radio_beacon"
+        ]
+       ],
+       "cp_total": 3
       },
       {
        "id": "subterfuge_right_1b_siphon_radio_beacon",
        "name_en": "Sector Subterfuge Beacon",
        "name_zh": "區域詭計信標",
-       "cp": null
+       "cp": 0,
+       "requires": [],
+       "cp_total": 0
       },
       {
        "id": "subterfuge_right_3b_firestorm_ak",
        "name_en": "Firestorm",
        "name_zh": "火焰風暴",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "subterfuge_right_2b_black_market_ak",
+         "subterfuge_right_3a_disruption_ak"
+        ]
+       ],
+       "cp_total": 4
       },
       {
        "id": "subterfuge_right_3a_disruption_ak",
        "name_en": "Disruption Operation",
        "name_zh": "干擾行動",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "subterfuge_right_1a_intel_radio_beacon",
+         "subterfuge_right_1b_siphon_radio_beacon"
+        ]
+       ],
+       "cp_total": 2
       }
      ]
     }
@@ -614,37 +982,69 @@
        "id": "airborne_left_1b_recon_loiter_us",
        "name_en": "Recon Loiter",
        "name_zh": "偵察巡航",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "airborne_left_1a_smoke_us",
        "name_en": "Smoke Bombing Run",
        "name_zh": "煙霧轟炸巡航",
-       "cp": null
+       "cp": 0,
+       "requires": [],
+       "cp_total": 0
       },
       {
        "id": "airborne_left_2a_supply_drop_us",
        "name_en": "Supply Drop",
        "name_zh": "補給空投",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "airborne_left_1b_recon_loiter_us",
+         "airborne_left_1a_smoke_us"
+        ]
+       ],
+       "cp_total": 1
       },
       {
        "id": "airborne_left_2b_air_dropped_reinforcement_us",
        "name_en": "Paradrop Reinforcements",
        "name_zh": "傘降增援",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "airborne_left_1b_recon_loiter_us",
+         "airborne_left_1a_smoke_us"
+        ]
+       ],
+       "cp_total": 2
       },
       {
        "id": "airborne_left_3a_rocket_strike_us",
        "name_en": "Dual P-47 Rocket Strike",
        "name_zh": "雙P-47戰鬥機火箭攻擊",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "airborne_left_2a_supply_drop_us",
+         "airborne_left_2b_air_dropped_reinforcement_us"
+        ]
+       ],
+       "cp_total": 4
       },
       {
        "id": "airborne_left_3b_carpet_bombing_run_us",
        "name_en": "Carpet Bombing Run",
        "name_zh": "地毯式轟炸巡航",
-       "cp": 5
+       "cp": 5,
+       "requires": [
+        [
+         "airborne_left_2a_supply_drop_us",
+         "airborne_left_2b_air_dropped_reinforcement_us"
+        ]
+       ],
+       "cp_total": 6
       }
      ]
     },
@@ -656,25 +1056,42 @@
        "id": "airborne_right_1a_pathfinders_us",
        "name_en": "Pathfinders",
        "name_zh": "偵察隊",
-       "cp": null
+       "cp": 0,
+       "requires": [],
+       "cp_total": 0
       },
       {
        "id": "airborne_right_1b_paradrop_hmg_us",
        "name_en": "Heavy Machine Gun Paradrop",
        "name_zh": "重機槍傘降",
-       "cp": null
+       "cp": 0,
+       "requires": [],
+       "cp_total": 0
       },
       {
        "id": "airborne_right_2_paratrooper_us",
        "name_en": "Paratrooper Squad Paradrop",
        "name_zh": "傘兵隊傘降",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "airborne_right_1a_pathfinders_us",
+         "airborne_right_1b_paradrop_hmg_us"
+        ]
+       ],
+       "cp_total": 1
       },
       {
        "id": "airborne_right_3_paradrop_at_gun_us",
        "name_en": "Anti-tank Gun Team Paradrop",
        "name_zh": "反坦克炮小隊傘降",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "airborne_right_2_paratrooper_us"
+        ]
+       ],
+       "cp_total": 3
       }
      ]
     }
@@ -695,31 +1112,54 @@
        "id": "armored_left_1a_assault_engineers_us",
        "name_en": "Assault Engineers",
        "name_zh": "突擊工兵",
-       "cp": null
+       "cp": 0,
+       "requires": [],
+       "cp_total": 0
       },
       {
        "id": "armored_left_2a_field_repairs",
        "name_en": "Field Repairs",
        "name_zh": "戰地修理",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "armored_left_2b_recovery_vehicle_us",
        "name_en": "M31 Recovery Vehicle",
        "name_zh": "M31坦克搶修車",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "armored_left_1b_veteran_crews_us"
+        ]
+       ],
+       "cp_total": 5
       },
       {
        "id": "armored_left_1b_veteran_crews_us",
        "name_en": "Veteran Crews",
        "name_zh": "老兵乘員",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "armored_left_2a_field_repairs",
+         "armored_left_1a_assault_engineers_us"
+        ]
+       ],
+       "cp_total": 2
       },
       {
        "id": "armored_right_2a_scott_us",
        "name_en": null,
        "name_zh": null,
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "armored_left_1b_veteran_crews_us"
+        ]
+       ],
+       "cp_total": 3
       }
      ]
     },
@@ -731,31 +1171,54 @@
        "id": "armored_right_1a_fast_deploy_us",
        "name_en": "Fast Deploy",
        "name_zh": "快速部署",
-       "cp": 2
+       "cp": 2,
+       "requires": [],
+       "cp_total": 2
       },
       {
        "id": "armored_right_1b_strength_in_steel_us",
        "name_en": "Strength in Steel",
        "name_zh": "鋼鐵力量",
-       "cp": 2
+       "cp": 2,
+       "requires": [],
+       "cp_total": 2
       },
       {
        "id": "armored_right_2b_seek_and_destroy",
        "name_en": "Seek and Destroy",
        "name_zh": "搜索並摧毀",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "armored_right_1b_strength_in_steel_us",
+         "armored_right_1a_fast_deploy_us"
+        ]
+       ],
+       "cp_total": 4
       },
       {
        "id": "armored_right_3_sherman_easy_8_production_unlock_us",
        "name_en": null,
        "name_zh": null,
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "armored_right_2b_seek_and_destroy"
+        ]
+       ],
+       "cp_total": 6
       },
       {
        "id": "armored_left_3_war_machine_us",
        "name_en": "War Machine",
        "name_zh": "戰爭機器",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "armored_right_2b_seek_and_destroy"
+        ]
+       ],
+       "cp_total": 7
       }
      ]
     }
@@ -776,31 +1239,59 @@
        "id": "french_infantry_callin_us",
        "name_en": "French Rifle Section",
        "name_zh": "法國步槍分隊",
-       "cp": null
+       "cp": 0,
+       "requires": [],
+       "cp_total": 0
       },
       {
        "id": "french_new_blood_us",
        "name_en": "New Blood",
        "name_zh": "新鮮血液",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "french_infantry_callin_us"
+        ]
+       ],
+       "cp_total": 2
       },
       {
        "id": "french_old_guard_us",
        "name_en": "Old Guard",
        "name_zh": "老兵",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "french_infantry_callin_us"
+        ]
+       ],
+       "cp_total": 2
       },
       {
        "id": "french_defiance_us",
        "name_en": "Defiance",
        "name_zh": "蔑視",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "french_new_blood_us",
+         "french_old_guard_us"
+        ]
+       ],
+       "cp_total": 4
       },
       {
        "id": "french_railway_artillery_us",
        "name_en": "Railway Artillery",
        "name_zh": "鐵路火炮",
-       "cp": 4
+       "cp": 4,
+       "requires": [
+        [
+         "french_new_blood_us",
+         "french_old_guard_us"
+        ]
+       ],
+       "cp_total": 6
       }
      ]
     },
@@ -812,31 +1303,54 @@
        "id": "french_maginot_line_us",
        "name_en": "Maginot Line",
        "name_zh": "馬奇諾防線",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "french_red_zone_us",
+         "french_boundary_lockdown_us"
+        ]
+       ],
+       "cp_total": 2
       },
       {
        "id": "french_red_zone_us",
        "name_en": "Zone Rouge",
        "name_zh": null,
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "french_boundary_lockdown_us",
        "name_en": "Boundary Lockdown",
        "name_zh": "邊界封鎖",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "french_char_b1_us",
        "name_en": "Unlock Char B1 Heavy Tank Production",
        "name_zh": "解鎖Char B1重型坦克生產",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "french_maginot_line_us"
+        ]
+       ],
+       "cp_total": 5
       },
       {
        "id": "french_advanced_tourelles_us",
        "name_en": "Advanced Tourelles",
        "name_zh": "高級Tourelle",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "french_maginot_line_us"
+        ]
+       ],
+       "cp_total": 4
       }
      ]
     }
@@ -857,31 +1371,65 @@
        "id": "infantry_left_1_convert_rifleman_to_ranger_us",
        "name_en": "Convert to Ranger Squad",
        "name_zh": "改裝為遊騎兵隊",
-       "cp": 2
+       "cp": 2,
+       "requires": [],
+       "cp_total": 2
       },
       {
        "id": "infantry_left_2a_frontline_medical_tent_us",
        "name_en": "Frontline Medical Station",
        "name_zh": "前線醫療站",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "infantry_left_1_convert_rifleman_to_ranger_us"
+        ]
+       ],
+       "cp_total": 3
       },
       {
        "id": "infantry_left_2a_designate_assault",
        "name_en": "Designate Assault Position",
        "name_zh": "指定突擊陣地",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "infantry_left_1_convert_rifleman_to_ranger_us"
+        ]
+       ],
+       "cp_total": 3
       },
       {
        "id": "infantry_left_3a_ranger_weapon_training_us",
        "name_en": "Ranger Weapon Training",
        "name_zh": "遊騎兵武器訓練",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "infantry_left_1_convert_rifleman_to_ranger_us"
+        ],
+        [
+         "infantry_left_2a_frontline_medical_tent_us",
+         "infantry_left_2a_designate_assault"
+        ]
+       ],
+       "cp_total": 8
       },
       {
        "id": "infantry_left_3b_infantry_assault_us",
        "name_en": "Infantry Assault",
        "name_zh": "步兵突擊",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "infantry_left_1_convert_rifleman_to_ranger_us"
+        ],
+        [
+         "infantry_left_2a_designate_assault",
+         "infantry_left_2a_frontline_medical_tent_us"
+        ]
+       ],
+       "cp_total": 8
       }
      ]
     },
@@ -893,31 +1441,62 @@
        "id": "infantry_right_1a_artillery_observers_us",
        "name_en": "Artillery Observers",
        "name_zh": "火炮觀察員",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "infantry_right_1b_ammunition_storage_us",
        "name_en": "Ammunition Storage",
        "name_zh": "彈藥庫",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "infantry_right_2_howitzer_105mm_us",
        "name_en": "M2A1 105mm Howitzer Emplacement",
        "name_zh": "M2A1 105毫米榴彈炮炮位",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "infantry_right_1a_artillery_observers_us",
+         "infantry_right_1b_ammunition_storage_us"
+        ]
+       ],
+       "cp_total": 4
       },
       {
        "id": "infantry_right_3a_off_map_artillery_us",
        "name_en": "155mm Rapid Artillery Barrage",
        "name_zh": "155毫米高速火炮彈幕",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "infantry_right_2_howitzer_105mm_us"
+        ],
+        [
+         "infantry_right_1a_artillery_observers_us",
+         "infantry_right_1b_ammunition_storage_us"
+        ]
+       ],
+       "cp_total": 7
       },
       {
        "id": "infantry_right_3b_auto_fire_howitzer_us",
        "name_en": "Free Fire Drills",
        "name_zh": "自由射擊演習",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "infantry_right_2_howitzer_105mm_us"
+        ],
+        [
+         "infantry_right_1a_artillery_observers_us",
+         "infantry_right_1b_ammunition_storage_us"
+        ]
+       ],
+       "cp_total": 7
       }
      ]
     }
@@ -938,31 +1517,59 @@
        "id": "partisans_tunnel_network_us",
        "name_en": "Tunnel Network",
        "name_zh": "隧道網",
-       "cp": null
+       "cp": 0,
+       "requires": [],
+       "cp_total": 0
       },
       {
        "id": "partisans_smuggling_routes_us",
        "name_en": "Smuggling Routes",
        "name_zh": "走私路線",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "partisans_tunnel_network_us"
+        ]
+       ],
+       "cp_total": 2
       },
       {
        "id": "partisans_medical_caches_us",
        "name_en": "Medical Caches",
        "name_zh": "醫療貯藏",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "partisans_oss_coordination_us",
+         "partisans_smuggling_routes_us"
+        ]
+       ],
+       "cp_total": 3
       },
       {
        "id": "partisans_underground_detonation_us",
        "name_en": "Underground Detonation",
        "name_zh": "地下引爆",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "partisans_smuggling_routes_us",
+         "partisans_oss_coordination_us"
+        ]
+       ],
+       "cp_total": 5
       },
       {
        "id": "partisans_oss_coordination_us",
        "name_en": "OSS Coordination",
        "name_zh": "OSS協同",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "partisans_tunnel_network_us"
+        ]
+       ],
+       "cp_total": 2
       }
      ]
     },
@@ -974,31 +1581,59 @@
        "id": "partisans_resistance_fighters_us",
        "name_en": "Resistance Fighter Infiltration",
        "name_zh": "反抗軍戰士滲透",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "partisans_saboteur_infiltration_us",
        "name_en": "Saboteur Infiltration",
        "name_zh": "破壞者滲透",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "partisans_resistance_fighters_us"
+        ]
+       ],
+       "cp_total": 2
       },
       {
        "id": "partisans_forward_headquarters_us",
        "name_en": "Forward Headquarters",
        "name_zh": "前線總部",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "partisans_resistance_fighters_us"
+        ]
+       ],
+       "cp_total": 2
       },
       {
        "id": "partisans_false_orders_us",
        "name_en": "False Orders",
        "name_zh": "假命令",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "partisans_forward_headquarters_us",
+         "partisans_saboteur_infiltration_us"
+        ]
+       ],
+       "cp_total": 5
       },
       {
        "id": "partisans_spy_network_us",
        "name_en": "Spy Network",
        "name_zh": "間諜網路",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "partisans_saboteur_infiltration_us",
+         "partisans_forward_headquarters_us"
+        ]
+       ],
+       "cp_total": 5
       }
      ]
     }
@@ -1019,31 +1654,56 @@
        "id": "special_operations_left_1a_m29_weasal_us",
        "name_en": "M29 Weasel Recon Vehicle",
        "name_zh": "M29「黃鼠狼」偵察車",
-       "cp": null
+       "cp": 0,
+       "requires": [],
+       "cp_total": 0
       },
       {
        "id": "special_operations_left_1b_m29_weasal_with_pack_howitzer",
        "name_en": "M29 Weasel with M1 Pack Howitzer",
        "name_zh": "M29「黃鼠狼」偵察車與M1組合榴彈炮",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "special_operations_left_2a_mark_target_vehicle_us",
        "name_en": "Mark Vehicle",
        "name_zh": "標記載具",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "special_operations_left_1a_m29_weasal_us",
+         "special_operations_left_1b_m29_weasal_with_pack_howitzer"
+        ]
+       ],
+       "cp_total": 2
       },
       {
        "id": "special_operations_left_2b_strafing_support_us",
        "name_en": "P-47 Anti-Infantry Loiter",
        "name_zh": "P-47戰鬥機反步兵巡邏",
-       "cp": 4
+       "cp": 4,
+       "requires": [
+        [
+         "special_operations_left_1a_m29_weasal_us",
+         "special_operations_left_1b_m29_weasal_with_pack_howitzer"
+        ]
+       ],
+       "cp_total": 4
       },
       {
        "id": "special_operations_sherman_whizbang_production_unlock_us",
        "name_en": null,
        "name_zh": null,
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "special_operations_left_2a_mark_target_vehicle_us",
+         "special_operations_left_2b_strafing_support_us"
+        ]
+       ],
+       "cp_total": 4
       }
      ]
     },
@@ -1055,31 +1715,54 @@
        "id": "special_operations_right_1a_raiding_flares_us",
        "name_en": "Raiding Flares",
        "name_zh": "突襲照明彈",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "special_operations_right_1b_smoke_screen_us",
        "name_en": "Smoke Screen",
        "name_zh": "煙幕",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "special_operations_right_2_devils_brigade_us",
        "name_en": "SSF Commando Squad",
        "name_zh": "SSF突擊隊",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "special_operations_right_1a_raiding_flares_us",
+         "special_operations_right_1b_smoke_screen_us"
+        ]
+       ],
+       "cp_total": 3
       },
       {
        "id": "special_operations_right_3a_assault_operation_us",
        "name_en": "Assault Operation",
        "name_zh": "突擊行動",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "special_operations_right_2_devils_brigade_us"
+        ]
+       ],
+       "cp_total": 5
       },
       {
        "id": "special_operations_right_3b_air_resupply_operation_us",
        "name_en": "Air Re-supply Operation",
        "name_zh": "空中再補給行動",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "special_operations_right_2_devils_brigade_us"
+        ]
+       ],
+       "cp_total": 6
       }
      ]
     }
@@ -1100,31 +1783,59 @@
        "id": "special_weapons_gallant_stand_us",
        "name_en": "Gallant Stand",
        "name_zh": "英勇挺身",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "special_weapons_50cal_mg_us"
+        ]
+       ],
+       "cp_total": 2
       },
       {
        "id": "special_weapons_50cal_mg_us",
        "name_en": "M2HB .50cal Heavy Machine Gun",
        "name_zh": "M2HB型.50口徑重機槍",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "special_weapons_bolstered_fire_teams_us",
        "name_en": "Bolstered Team Weapons",
        "name_zh": "增強的小隊武器",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "special_weapons_gallant_stand_us",
+         "special_weapons_rapid_reposition_us"
+        ]
+       ],
+       "cp_total": 5
       },
       {
        "id": "special_weapons_240mm_heavy_barrage_us",
        "name_en": "Black Dragon Artillery Barrage",
        "name_zh": "黑龍火炮彈幕",
-       "cp": 4
+       "cp": 4,
+       "requires": [
+        [
+         "special_weapons_gallant_stand_us",
+         "special_weapons_rapid_reposition_us"
+        ]
+       ],
+       "cp_total": 6
       },
       {
        "id": "special_weapons_rapid_reposition_us",
        "name_en": "Rapid Reposition",
        "name_zh": "急速重新部署",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "special_weapons_50cal_mg_us"
+        ]
+       ],
+       "cp_total": 3
       }
      ]
     },
@@ -1136,31 +1847,59 @@
        "id": "special_weapons_assault_halftrack_m3_us",
        "name_en": "Assault Carriers",
        "name_zh": "突擊運兵車",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "special_weapons_exchangeable_parts_us",
        "name_en": "Exchangeable Parts",
        "name_zh": "可交換零件",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "special_weapons_assault_halftrack_m3_us"
+        ]
+       ],
+       "cp_total": 2
       },
       {
        "id": "special_weapons_strongpoint_us",
        "name_en": "Halftrack Strongpoints",
        "name_zh": "半履帶據點",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "special_weapons_assault_halftrack_m3_us"
+        ]
+       ],
+       "cp_total": 2
       },
       {
        "id": "special_weapons_pershing_us",
        "name_en": "M26 Pershing Heavy Tank",
        "name_zh": "M26潘興重型坦克",
-       "cp": 9
+       "cp": 9,
+       "requires": [
+        [
+         "special_weapons_strongpoint_us",
+         "special_weapons_exchangeable_parts_us"
+        ]
+       ],
+       "cp_total": 11
       },
       {
        "id": "special_weapons_at_gun_3in_m5_us",
        "name_en": "Towed M5 3-inch Anti-tank Gun",
        "name_zh": "牽引式M5 3吋反坦克炮",
-       "cp": 4
+       "cp": 4,
+       "requires": [
+        [
+         "special_weapons_exchangeable_parts_us",
+         "special_weapons_strongpoint_us"
+        ]
+       ],
+       "cp_total": 6
       }
      ]
     }
@@ -1181,31 +1920,54 @@
        "id": "australian_defense_cwt_supply_truck_route_uk",
        "name_en": "CMP 15cwt Supply Run",
        "name_zh": "CMP 15cwt補給行動",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "australian_defense_tripwire_flares_uk",
+         "australian_defense_strengthen_economy_uk"
+        ]
+       ],
+       "cp_total": 3
       },
       {
        "id": "australian_defense_strengthen_economy_uk",
        "name_en": "Reinforced Resource Caches",
        "name_zh": "增援資源貯藏",
-       "cp": 2
+       "cp": 2,
+       "requires": [],
+       "cp_total": 2
       },
       {
        "id": "australian_defense_tripwire_flares_uk",
        "name_en": "Artillery Trip Wire Flares",
        "name_zh": "火炮絆索照明彈",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "australian_defense_charged_creeping_barrage_off_map_uk",
        "name_en": "Charged Creeping Barrage",
        "name_zh": "充能徐進式彈幕",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "australian_defense_cwt_supply_truck_route_uk"
+        ]
+       ],
+       "cp_total": 6
       },
       {
        "id": "australian_defense_archer_tank_destroyer_call_in_uk",
        "name_en": "Archer Tank Destroyer",
        "name_zh": "「弓箭手」坦克殲擊車",
-       "cp": 6
+       "cp": 6,
+       "requires": [
+        [
+         "australian_defense_cwt_supply_truck_route_uk"
+        ]
+       ],
+       "cp_total": 9
       }
      ]
     },
@@ -1217,31 +1979,59 @@
        "id": "australian_defense_australian_light_infantry_uk",
        "name_en": "Australian Light Infantry Section",
        "name_zh": "澳大利亞輕步兵班",
-       "cp": null
+       "cp": 0,
+       "requires": [],
+       "cp_total": 0
       },
       {
        "id": "australian_defense_2pdr_at_gun_uk",
        "name_en": "2-pounder Anti-tank Gun Team",
        "name_zh": "2磅反坦克炮小隊",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "australian_defense_australian_light_infantry_uk"
+        ]
+       ],
+       "cp_total": 1
       },
       {
        "id": "australian_defense_defensive_tactics_uk",
        "name_en": "Defensive Tactics",
        "name_zh": "防禦戰術",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "australian_defense_australian_light_infantry_uk"
+        ]
+       ],
+       "cp_total": 1
       },
       {
        "id": "australian_defense_vehicles_over_repair_uk",
        "name_en": "Vehicle Over Repair",
        "name_zh": "載具過度修理",
-       "cp": 4
+       "cp": 4,
+       "requires": [
+        [
+         "australian_defense_2pdr_at_gun_uk",
+         "australian_defense_defensive_tactics_uk"
+        ]
+       ],
+       "cp_total": 5
       },
       {
        "id": "australian_defense_bolster_defenses_uk",
        "name_en": "Hold the Line!",
        "name_zh": "守住陣線！",
-       "cp": 4
+       "cp": 4,
+       "requires": [
+        [
+         "australian_defense_2pdr_at_gun_uk",
+         "australian_defense_defensive_tactics_uk"
+        ]
+       ],
+       "cp_total": 5
       }
      ]
     }
@@ -1262,31 +2052,54 @@
        "id": "british_air_and_sea_left_1a_naval_blockade_uk",
        "name_en": "Naval Blockade",
        "name_zh": "海軍封鎖",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "british_air_and_sea_left_1b_supply_surplus_uk",
        "name_en": "Supply Surplus",
        "name_zh": "補給充沛",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "british_air_and_sea_left_2a_centaur_cs_uk",
        "name_en": null,
        "name_zh": null,
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "british_air_and_sea_left_1a_naval_blockade_uk",
+         "british_air_and_sea_left_1b_supply_surplus_uk"
+        ]
+       ],
+       "cp_total": 2
       },
       {
        "id": "british_air_and_sea_left_3a_assault_flares_uk",
        "name_en": "Assault Flares",
        "name_zh": "突擊照明彈",
-       "cp": 5
+       "cp": 5,
+       "requires": [
+        [
+         "british_air_and_sea_left_2a_centaur_cs_uk"
+        ]
+       ],
+       "cp_total": 7
       },
       {
        "id": "british_air_and_sea_left_3b_naval_bombardment_uk",
        "name_en": "Naval Bombardment",
        "name_zh": "海軍轟炸",
-       "cp": 7
+       "cp": 7,
+       "requires": [
+        [
+         "british_air_and_sea_left_2a_centaur_cs_uk"
+        ]
+       ],
+       "cp_total": 9
       }
      ]
     },
@@ -1298,31 +2111,59 @@
        "id": "british_air_and_sea_right_1_commandos_uk",
        "name_en": "Commando Section Paradrop",
        "name_zh": "突擊隊傘降",
-       "cp": 2
+       "cp": 2,
+       "requires": [],
+       "cp_total": 2
       },
       {
        "id": "british_air_and_sea_right_2a_pack_howitzer_team_uk",
        "name_en": "M1 Pack Howitzer Paradrop",
        "name_zh": "M1組合榴彈炮傘降",
-       "cp": null
+       "cp": 0,
+       "requires": [
+        [
+         "british_air_and_sea_right_1_commandos_uk"
+        ]
+       ],
+       "cp_total": 2
       },
       {
        "id": "british_air_and_sea_right_2b_commando_lmg_team_uk",
        "name_en": "Commando Support Section Paradrop",
        "name_zh": "突擊隊支援隊傘降",
-       "cp": null
+       "cp": 0,
+       "requires": [
+        [
+         "british_air_and_sea_right_1_commandos_uk"
+        ]
+       ],
+       "cp_total": 2
       },
       {
        "id": "british_air_and_sea_right_3a_incendiary_bombing_run_uk",
        "name_en": "Incendiary Bombing Run",
        "name_zh": "燃燒彈轟炸巡航",
-       "cp": 5
+       "cp": 5,
+       "requires": [
+        [
+         "british_air_and_sea_right_2a_pack_howitzer_team_uk",
+         "british_air_and_sea_right_2b_commando_lmg_team_uk"
+        ]
+       ],
+       "cp_total": 7
       },
       {
        "id": "british_air_and_sea_right_3b_anti_tank_loiter_uk",
        "name_en": "Anti-tank Rocket Loiter",
        "name_zh": "反坦克火箭巡航",
-       "cp": 6
+       "cp": 6,
+       "requires": [
+        [
+         "british_air_and_sea_right_2a_pack_howitzer_team_uk",
+         "british_air_and_sea_right_2b_commando_lmg_team_uk"
+        ]
+       ],
+       "cp_total": 8
       }
      ]
     }
@@ -1343,31 +2184,54 @@
        "id": "british_armored_churchill_production_unlock_uk",
        "name_en": null,
        "name_zh": null,
-       "cp": null
+       "cp": 0,
+       "requires": [
+        [
+         "british_armored_right_1b_forward_repair_assembly_uk"
+        ]
+       ],
+       "cp_total": 2
       },
       {
        "id": "british_armored_left_3b_churchill_black_prince_uk",
        "name_en": "Churchill Black Prince Heavy Tank",
        "name_zh": "邱吉爾「黑王子」重型坦克",
-       "cp": 9
+       "cp": 9,
+       "requires": [
+        [
+         "british_armored_right_1b_forward_repair_assembly_uk"
+        ]
+       ],
+       "cp_total": 11
       },
       {
        "id": "british_armored_left_1a_rigorous_vehicle_training_uk",
        "name_en": "Rigorous Vehicle Training",
        "name_zh": "嚴格載具訓練",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "british_armored_right_1b_forward_repair_assembly_uk",
        "name_en": "Forward Repair Assembly",
        "name_zh": "前線修理廠",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "british_armored_right_1_on_hand_sappers",
+         "british_armored_left_1a_rigorous_vehicle_training_uk"
+        ]
+       ],
+       "cp_total": 2
       },
       {
        "id": "british_armored_right_1_on_hand_sappers",
        "name_en": "Engineer Detachments",
        "name_zh": "工兵分遣隊",
-       "cp": 2
+       "cp": 2,
+       "requires": [],
+       "cp_total": 2
       }
      ]
     },
@@ -1379,31 +2243,59 @@
        "id": "british_armored_right_1a_light_withdraw_and_refit_uk",
        "name_en": "Light Vehicle Withdraw and Refit",
        "name_zh": "輕型載具撤離和整修",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "british_armored_right_2_crusader_aa_uk",
        "name_en": null,
        "name_zh": null,
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "british_armored_right_1a_light_withdraw_and_refit_uk"
+        ]
+       ],
+       "cp_total": 2
       },
       {
        "id": "british_armored_right_3a_recon_artillery_uk",
        "name_en": "Recon Artillery",
        "name_zh": "偵察火炮",
-       "cp": 4
+       "cp": 4,
+       "requires": [
+        [
+         "british_armored_right_2_crusader_aa_uk",
+         "british_armored_left_1b_radio_net_uk"
+        ]
+       ],
+       "cp_total": 6
       },
       {
        "id": "british_armored_right_3b_designate_targets_uk",
        "name_en": "Designate Targets",
        "name_zh": "指定目標",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "british_armored_right_2_crusader_aa_uk",
+         "british_armored_left_1b_radio_net_uk"
+        ]
+       ],
+       "cp_total": 4
       },
       {
        "id": "british_armored_left_1b_radio_net_uk",
        "name_en": "Radio Net",
        "name_zh": "無線電網",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "british_armored_right_1a_light_withdraw_and_refit_uk"
+        ]
+       ],
+       "cp_total": 2
       }
      ]
     }
@@ -1424,31 +2316,54 @@
        "id": "canadian_shock_canadian_shock_troops_uk",
        "name_en": "Canadian Shock Section",
        "name_zh": "加拿大突擊小隊",
-       "cp": null
+       "cp": 0,
+       "requires": [
+        [
+         "canadian_shock_attacking_spirit_uk",
+         "canadian_shock_offensive_resupply_uk"
+        ]
+       ],
+       "cp_total": 1
       },
       {
        "id": "canadian_shock_point_assault_uk",
        "name_en": "Point Assault",
        "name_zh": "定點突擊",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "canadian_shock_canadian_shock_troops_uk"
+        ]
+       ],
+       "cp_total": 3
       },
       {
        "id": "canadian_shock_attacking_spirit_uk",
        "name_en": "Attacking Spirit",
        "name_zh": "進攻精神",
-       "cp": 2
+       "cp": 2,
+       "requires": [],
+       "cp_total": 2
       },
       {
        "id": "canadian_shock_offensive_resupply_uk",
        "name_en": "Offensive Resupply",
        "name_zh": "進攻再補給",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "canadian_shock_smoke_operation_uk",
        "name_en": "Smoke Operation",
        "name_zh": "煙霧行動",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "canadian_shock_canadian_shock_troops_uk"
+        ]
+       ],
+       "cp_total": 3
       }
      ]
     },
@@ -1460,31 +2375,54 @@
        "id": "canadian_shock_pyrotechnics_uk",
        "name_en": "Pyrotechnics",
        "name_zh": "火煙",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "canadian_shock_burnout_uk",
+         "canadian_shock_incendiary_munitions_uk"
+        ]
+       ],
+       "cp_total": 3
       },
       {
        "id": "canadian_shock_churchill_crocodile_uk",
        "name_en": "Churchill Crocodile Heavy Tank",
        "name_zh": "邱吉爾「鱷魚」重型坦克",
-       "cp": 6
+       "cp": 6,
+       "requires": [
+        [
+         "canadian_shock_pyrotechnics_uk"
+        ]
+       ],
+       "cp_total": 9
       },
       {
        "id": "canadian_shock_demolition_engineering_uk",
        "name_en": "Demolition Engineering",
        "name_zh": "爆破工兵",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "canadian_shock_pyrotechnics_uk"
+        ]
+       ],
+       "cp_total": 5
       },
       {
        "id": "canadian_shock_incendiary_munitions_uk",
        "name_en": "Incendiary Munitions",
        "name_zh": "燃燒彈藥",
-       "cp": 2
+       "cp": 2,
+       "requires": [],
+       "cp_total": 2
       },
       {
        "id": "canadian_shock_burnout_uk",
        "name_en": "Burnout",
        "name_zh": "燃燒殆盡",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       }
      ]
     }
@@ -1505,31 +2443,54 @@
        "id": "artillery_gurkhas_uk",
        "name_en": "Gurkha Rifles Section",
        "name_zh": "廓爾喀步槍隊",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "artillery_war_cry_uk",
+         "artillery_valour_uk"
+        ]
+       ],
+       "cp_total": 2
       },
       {
        "id": "artillery_pillage_uk",
        "name_en": "Pillage",
        "name_zh": "劫掠",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "artillery_gurkhas_uk"
+        ]
+       ],
+       "cp_total": 5
       },
       {
        "id": "artillery_war_cry_uk",
        "name_en": "War Cry",
        "name_zh": "戰吼",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "artillery_valour_uk",
        "name_en": "Valour",
        "name_zh": "勇猛",
-       "cp": 2
+       "cp": 2,
+       "requires": [],
+       "cp_total": 2
       },
       {
        "id": "artillery_volunteer_infantry_uk",
        "name_en": "Volunteer Infantry",
        "name_zh": "志願步兵",
-       "cp": 4
+       "cp": 4,
+       "requires": [
+        [
+         "artillery_gurkhas_uk"
+        ]
+       ],
+       "cp_total": 6
       }
      ]
     },
@@ -1541,31 +2502,54 @@
        "id": "artillery_airburst_uk",
        "name_en": "Off-map Airburst Barrage",
        "name_zh": "地圖外空爆彈幕",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "artillery_4_2_inch_heavy_mortar_uk",
+         "artillery_artillery_saturation_uk"
+        ]
+       ],
+       "cp_total": 3
       },
       {
        "id": "artillery_bl_5_5_heavy_artillery_uk",
        "name_en": "BL5.5 Artillery Emplacement",
        "name_zh": "5.5英寸BL火炮炮位",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "artillery_airburst_uk"
+        ]
+       ],
+       "cp_total": 4
       },
       {
        "id": "artillery_perimeter_monitor_uk",
        "name_en": "Perimeter Monitor",
        "name_zh": "周邊監控",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "artillery_airburst_uk"
+        ]
+       ],
+       "cp_total": 6
       },
       {
        "id": "artillery_artillery_saturation_uk",
        "name_en": "Artillery Saturation",
        "name_zh": "火炮飽和",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "artillery_4_2_inch_heavy_mortar_uk",
        "name_en": "Towed ML 4.2-inch Heavy Mortar",
        "name_zh": "牽引式ML 4.2英寸重型迫擊炮",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       }
      ]
     }
@@ -1586,31 +2570,54 @@
        "id": "polish_cavalry_recon_mission_uk",
        "name_en": "Recon Mission",
        "name_zh": "偵察任務",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "polish_cavalry_lancers_uk"
+        ]
+       ],
+       "cp_total": 4
       },
       {
        "id": "polish_cavalry_strategic_targets_uk",
        "name_en": "Strategic Targets",
        "name_zh": "戰略目標",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "polish_cavalry_vengeance_uk",
        "name_en": "Vengeance",
        "name_zh": "復仇",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "polish_cavalry_lancers_uk",
        "name_en": "Polish Lancer Section",
        "name_zh": "波蘭槍騎兵分隊",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "polish_cavalry_vengeance_uk",
+         "polish_cavalry_strategic_targets_uk"
+        ]
+       ],
+       "cp_total": 3
       },
       {
        "id": "polish_cavalry_no_man_left_behind_uk",
        "name_en": "No Man Left Behind",
        "name_zh": "不丟下任何戰友,",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "polish_cavalry_lancers_uk"
+        ]
+       ],
+       "cp_total": 5
       }
      ]
     },
@@ -1622,31 +2629,59 @@
        "id": "polish_cavalry_tulip_rockets_uk",
        "name_en": "Tulip Rocket Launchers",
        "name_zh": "鬱金香火箭發射器",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "polish_cavalry_land_mattress_uk",
        "name_en": "Land Mattress Team",
        "name_zh": "地墊式多管火箭",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "polish_cavalry_tulip_rockets_uk"
+        ]
+       ],
+       "cp_total": 4
       },
       {
        "id": "polish_cavalry_panzerbane_uk",
        "name_en": "Panzerbane Rockets",
        "name_zh": "裝甲災星火箭",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "polish_cavalry_tulip_rockets_uk"
+        ]
+       ],
+       "cp_total": 3
       },
       {
        "id": "polish_cavalry_decapitation_strike_uk",
        "name_en": "Decapitation Strike",
        "name_zh": "斬首打擊",
-       "cp": 4
+       "cp": 4,
+       "requires": [
+        [
+         "polish_cavalry_panzerbane_uk",
+         "polish_cavalry_land_mattress_uk"
+        ]
+       ],
+       "cp_total": 7
       },
       {
        "id": "polish_cavalry_sherman_firefly_uk",
        "name_en": null,
        "name_zh": null,
-       "cp": 4
+       "cp": 4,
+       "requires": [
+        [
+         "polish_cavalry_panzerbane_uk",
+         "polish_cavalry_land_mattress_uk"
+        ]
+       ],
+       "cp_total": 7
       }
      ]
     }
@@ -1667,31 +2702,59 @@
        "id": "special_services_commando_section_callin_uk",
        "name_en": "SSB Commando Section",
        "name_zh": "SSB突擊隊",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "special_services_operation_thunderclap_uk",
        "name_en": "Operation Thunderclap",
        "name_zh": "雷霆行動",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "special_services_commando_section_callin_uk"
+        ]
+       ],
+       "cp_total": 3
       },
       {
        "id": "special_services_directed_air_support_uk",
        "name_en": "Directed Air Support",
        "name_zh": "定向空中支援",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "special_services_operation_thunderclap_uk",
+         "special_services_rear_havoc_uk"
+        ]
+       ],
+       "cp_total": 6
       },
       {
        "id": "special_services_best_of_the_worst_uk",
        "name_en": "Best of the Worst",
        "name_zh": "劣中選優",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "special_services_operation_thunderclap_uk",
+         "special_services_rear_havoc_uk"
+        ]
+       ],
+       "cp_total": 6
       },
       {
        "id": "special_services_rear_havoc_uk",
        "name_en": "Havoc",
        "name_zh": "浩劫",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "special_services_commando_section_callin_uk"
+        ]
+       ],
+       "cp_total": 3
       }
      ]
     },
@@ -1703,31 +2766,59 @@
        "id": "special_services_30cwt_truck_callin_uk",
        "name_en": "30cwt LRDG Truck",
        "name_zh": "30cwt LRDG卡車",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "special_services_ultra_uk",
        "name_en": "Ultra",
        "name_zh": "極高",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "special_services_30cwt_truck_callin_uk"
+        ]
+       ],
+       "cp_total": 2
       },
       {
        "id": "special_services_sniper_callin_uk",
        "name_en": "SSB Sniper",
        "name_zh": "SSB狙擊手",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "special_services_30cwt_truck_callin_uk"
+        ]
+       ],
+       "cp_total": 2
       },
       {
        "id": "special_services_desert_raiders_uk",
        "name_en": "Desert Raiders",
        "name_zh": "沙漠掠襲者",
-       "cp": 4
+       "cp": 4,
+       "requires": [
+        [
+         "special_services_sniper_callin_uk",
+         "special_services_ultra_uk"
+        ]
+       ],
+       "cp_total": 6
       },
       {
        "id": "special_services_dead_drop_rendevous_uk",
        "name_en": "Dead Drops",
        "name_zh": "秘密據點",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "special_services_sniper_callin_uk",
+         "special_services_ultra_uk"
+        ]
+       ],
+       "cp_total": 3
       }
      ]
     }
@@ -1748,31 +2839,59 @@
        "id": "breakthrough_right_1_assault_grenadiers_ger",
        "name_en": "Assault Grenadiers",
        "name_zh": "突擊擲彈兵",
-       "cp": null
+       "cp": 0,
+       "requires": [],
+       "cp_total": 0
       },
       {
        "id": "breakthrough_right_2b_smoke_bombing_run_ger",
        "name_en": "Smoke Bombing Run",
        "name_zh": "煙霧轟炸巡航",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "breakthrough_right_1_assault_grenadiers_ger"
+        ]
+       ],
+       "cp_total": 1
       },
       {
        "id": "breakthrough_right_3a_assault_group_ger",
        "name_en": "Mechanized Assault Group",
        "name_zh": "機械化突擊群",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "breakthrough_right_2a_breakthrough_ger",
+         "breakthrough_right_2b_smoke_bombing_run_ger"
+        ]
+       ],
+       "cp_total": 3
       },
       {
        "id": "breakthrough_right_3b_incendiary_bombing_run_ger",
        "name_en": "Incendiary Bombing Run",
        "name_zh": "燃燒彈轟炸巡航",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "breakthrough_right_2a_breakthrough_ger",
+         "breakthrough_right_2b_smoke_bombing_run_ger"
+        ]
+       ],
+       "cp_total": 3
       },
       {
        "id": "breakthrough_right_2a_breakthrough_ger",
        "name_en": "Breakthrough",
        "name_zh": "突破",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "breakthrough_right_1_assault_grenadiers_ger"
+        ]
+       ],
+       "cp_total": 1
       }
      ]
     },
@@ -1784,31 +2903,56 @@
        "id": "breakthrough_left_1a_rapid_production_ger",
        "name_en": "Rapid Production",
        "name_zh": "急速生產",
-       "cp": 2
+       "cp": 2,
+       "requires": [],
+       "cp_total": 2
       },
       {
        "id": "breakthrough_left_1b_truck_2_5_ger",
        "name_en": "2.5-tonne Cargo Truck",
        "name_zh": "2.5噸貨運卡車",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "breakthrough_left_3_tiger_ger",
        "name_en": "Tiger Heavy Tank",
        "name_zh": "虎式重型坦克",
-       "cp": 7
+       "cp": 7,
+       "requires": [
+        [
+         "breakthrough_left_2b_panzer_iv_cmd_ger",
+         "breakthrough_left_2a_blitzkrieg_ger"
+        ]
+       ],
+       "cp_total": 11
       },
       {
        "id": "breakthrough_left_2b_panzer_iv_cmd_ger",
        "name_en": "Panzer IV Command Tank",
        "name_zh": "裝甲四號指揮坦克",
-       "cp": 4
+       "cp": 4,
+       "requires": [
+        [
+         "breakthrough_left_1a_rapid_production_ger",
+         "breakthrough_left_1b_truck_2_5_ger"
+        ]
+       ],
+       "cp_total": 5
       },
       {
        "id": "breakthrough_left_2a_blitzkrieg_ger",
        "name_en": "Blitzkrieg",
        "name_zh": "閃電戰",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "breakthrough_left_1a_rapid_production_ger",
+         "breakthrough_left_1b_truck_2_5_ger"
+        ]
+       ],
+       "cp_total": 4
       }
      ]
     }
@@ -1829,37 +2973,69 @@
        "id": "coastal_call_the_reserves_ger",
        "name_en": "Call the Reserves!",
        "name_zh": "呼叫預備隊！",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "coastal_right_3a_rapid_fortification_ger",
+         "coastal_right_3b_coastal_batteries_ger"
+        ]
+       ],
+       "cp_total": 3
       },
       {
        "id": "coastal_bulwark_ger",
        "name_en": "Bulwark",
        "name_zh": "堡壘",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "coastal_right_3a_rapid_fortification_ger",
+         "coastal_right_3b_coastal_batteries_ger"
+        ]
+       ],
+       "cp_total": 5
       },
       {
        "id": "coastal_right_3a_rapid_fortification_ger",
        "name_en": "Rapid Fortifications",
        "name_zh": "快速防禦工事",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "coastal_support_bunkers_ger",
+         "coastal_early_warning_ger"
+        ]
+       ],
+       "cp_total": 2
       },
       {
        "id": "coastal_early_warning_ger",
        "name_en": "Designate Defensive Line",
        "name_zh": "指定防線",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "coastal_support_bunkers_ger",
        "name_en": "Support Bunkers",
        "name_zh": "支援地堡",
-       "cp": 2
+       "cp": 2,
+       "requires": [],
+       "cp_total": 2
       },
       {
        "id": "coastal_right_3b_coastal_batteries_ger",
        "name_en": "Designated Artillery Overwatch",
        "name_zh": "指定火炮守望",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "coastal_support_bunkers_ger",
+         "coastal_early_warning_ger"
+        ]
+       ],
+       "cp_total": 2
       }
      ]
     },
@@ -1871,25 +3047,45 @@
        "id": "coastal_artillery_officer_ger",
        "name_en": "Artillery Officer",
        "name_zh": "火炮軍官",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "coastal_left_1_coastal_reserves_ger"
+        ]
+       ],
+       "cp_total": 1
       },
       {
        "id": "coastal_obice_ger",
        "name_en": "Obice da 210/22 Artillery Emplacement",
        "name_zh": "210毫米/22倍徑榴彈炮位",
-       "cp": 4
+       "cp": 4,
+       "requires": [
+        [
+         "coastal_artillery_officer_ger"
+        ]
+       ],
+       "cp_total": 5
       },
       {
        "id": "coastal_left_1_coastal_reserves_ger",
        "name_en": "Coastal Reserves",
        "name_zh": "海岸預備隊",
-       "cp": null
+       "cp": 0,
+       "requires": [],
+       "cp_total": 0
       },
       {
        "id": "coastal_bunker_supplies",
        "name_en": "Coastal Wall",
        "name_zh": "海岸圍牆",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "coastal_artillery_officer_ger"
+        ]
+       ],
+       "cp_total": 4
       }
      ]
     }
@@ -1910,31 +3106,59 @@
        "id": "last_stand_borgward_iv_ger",
        "name_en": "Borgward IV Wanze Demolition Vehicle",
        "name_zh": "博格瓦德四型遙控炸彈爆破載具",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "last_stand_final_battle_ger"
+        ]
+       ],
+       "cp_total": 3
       },
       {
        "id": "last_stand_final_battle_ger",
        "name_en": "Final Battle",
        "name_zh": "最終決戰",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "last_stand_scavenge_ger",
        "name_en": "Scavenge Doctrine",
        "name_zh": "回收學說",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "last_stand_borgward_iv_ger",
+         "last_stand_panzerfaust_rollout_ger"
+        ]
+       ],
+       "cp_total": 5
       },
       {
        "id": "last_stand_nebelwerfer_overwatch_ger",
        "name_en": "Nebelwerfer Overwatch",
        "name_zh": "六管火箭發射器守望",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "last_stand_borgward_iv_ger",
+         "last_stand_panzerfaust_rollout_ger"
+        ]
+       ],
+       "cp_total": 6
       },
       {
        "id": "last_stand_panzerfaust_rollout_ger",
        "name_en": "Panzerfaust Rollout",
        "name_zh": "鐵拳登場",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "last_stand_final_battle_ger"
+        ]
+       ],
+       "cp_total": 4
       }
      ]
     },
@@ -1946,31 +3170,59 @@
        "id": "last_stand_sturmpioneers_ger",
        "name_en": "Sturmpioneer Squad",
        "name_zh": "風暴突擊隊小隊",
-       "cp": null
+       "cp": 0,
+       "requires": [],
+       "cp_total": 0
       },
       {
        "id": "last_stand_last_ditch_defenses_ger",
        "name_en": "Last Ditch Defenses",
        "name_zh": "最後拚搏防禦",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "last_stand_sturmpioneers_ger"
+        ]
+       ],
+       "cp_total": 1
       },
       {
        "id": "last_stand_improvised_barrage_ger",
        "name_en": "Improvised Barrage",
        "name_zh": "改進彈幕",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "last_stand_sturmpioneers_ger"
+        ]
+       ],
+       "cp_total": 1
       },
       {
        "id": "last_stand_recovery_efforts_ger",
        "name_en": "Recovery Efforts",
        "name_zh": "復原努力",
-       "cp": 5
+       "cp": 5,
+       "requires": [
+        [
+         "last_stand_improvised_barrage_ger",
+         "last_stand_last_ditch_defenses_ger"
+        ]
+       ],
+       "cp_total": 6
       },
       {
        "id": "last_stand_immobilize_and_fortify_ger",
        "name_en": "Immobilize and Fortify",
        "name_zh": "限制行動並加固",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "last_stand_last_ditch_defenses_ger",
+         "last_stand_improvised_barrage_ger"
+        ]
+       ],
+       "cp_total": 4
       }
      ]
     }
@@ -1991,31 +3243,54 @@
        "id": "luftwaffe_right_1a_recon_run",
        "name_en": "Reconnaissance Run",
        "name_zh": "偵察巡航",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "luftwaffe_right_1b_strafing_run_ger",
        "name_en": "Stuka Strafing Run",
        "name_zh": "斯圖卡掃射行動",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "luftwaffe_right_2_fallschirmjagers",
        "name_en": "Fallschirmjäger Squad Paradrop",
        "name_zh": "德國空降獵兵小隊傘降",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "luftwaffe_right_1a_recon_run",
+         "luftwaffe_right_1b_strafing_run_ger"
+        ]
+       ],
+       "cp_total": 2
       },
       {
        "id": "luftwaffe_right_3a_fragmentation_bombs",
        "name_en": "Fragmentation Bombs",
        "name_zh": "破片炸彈",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "luftwaffe_right_2_fallschirmjagers"
+        ]
+       ],
+       "cp_total": 4
       },
       {
        "id": "luftwaffe_right_3b_attack_loiter",
        "name_en": "Stuka Loiter",
        "name_zh": "斯圖卡巡航",
-       "cp": 4
+       "cp": 4,
+       "requires": [
+        [
+         "luftwaffe_right_2_fallschirmjagers"
+        ]
+       ],
+       "cp_total": 6
       }
      ]
     },
@@ -2027,31 +3302,59 @@
        "id": "luftwaffe_left_2a_lg40_weapon_drop",
        "name_en": "LG40 Recoilless Gun Paradrop",
        "name_zh": "LG40無後座力發射器傘降",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "luftwaffe_left_1b_fallschirmpioneers"
+        ]
+       ],
+       "cp_total": 1
       },
       {
        "id": "luftwaffe_left_1b_fallschirmpioneers",
        "name_en": "Luftwaffe Pioneer Support",
        "name_zh": "德國空軍先遣兵支援",
-       "cp": null
+       "cp": 0,
+       "requires": [],
+       "cp_total": 0
       },
       {
        "id": "luftwaffe_left_1a_infantry_reserves",
        "name_en": "Infantry Reserves",
        "name_zh": "步兵儲備",
-       "cp": 5
+       "cp": 5,
+       "requires": [
+        [
+         "luftwaffe_left_2a_lg40_weapon_drop",
+         "luftwaffe_relay_point_ger"
+        ]
+       ],
+       "cp_total": 6
       },
       {
        "id": "luftwaffe_relay_point_ger",
        "name_en": "Flak 38 Anti-Air Emplacement",
        "name_zh": "38年式防空高射炮炮位",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "luftwaffe_left_1b_fallschirmpioneers"
+        ]
+       ],
+       "cp_total": 1
       },
       {
        "id": "luftwaffe_left_3_flak36_88mm",
        "name_en": "Flak 36 Anti-tank Gun Emplacement",
        "name_zh": "36年式反坦克高射炮炮位",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "luftwaffe_left_2a_lg40_weapon_drop",
+         "luftwaffe_relay_point_ger"
+        ]
+       ],
+       "cp_total": 4
       }
      ]
     }
@@ -2072,25 +3375,46 @@
        "id": "mechanized_left_1a_raid_package",
        "name_en": "Raid Package",
        "name_zh": "突襲裝備包",
-       "cp": 2
+       "cp": 2,
+       "requires": [],
+       "cp_total": 2
       },
       {
        "id": "mechanized_left_2a_stug_assault_group",
        "name_en": "StuG Assault Group",
        "name_zh": "三號突擊炮群",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "mechanized_left_1a_raid_package"
+        ]
+       ],
+       "cp_total": 4
       },
       {
        "id": "mechanized_left_2b_8_rad",
        "name_en": "8 Rad Armored Car",
        "name_zh": "八輪式裝甲車",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "mechanized_left_1a_raid_package"
+        ]
+       ],
+       "cp_total": 4
       },
       {
        "id": "mechanized_left_panther_production_unlock_ger",
        "name_en": null,
        "name_zh": null,
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "mechanized_left_2b_8_rad",
+         "mechanized_left_2a_stug_assault_group"
+        ]
+       ],
+       "cp_total": 6
       }
      ]
     },
@@ -2102,37 +3426,69 @@
        "id": "mechanized_right_1a_mobile_repair_ger",
        "name_en": "Mobile Repair Stations",
        "name_zh": "機動修理站",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "mechanized_right_1b_spotting_scopes",
        "name_en": "Spotting Scopes",
        "name_zh": "觀測鏡",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "mechanized_right_2a_mechanized_assault",
        "name_en": "Mechanized Assault",
        "name_zh": "機械化突擊",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "mechanized_right_1b_spotting_scopes",
+         "mechanized_right_1a_mobile_repair_ger"
+        ]
+       ],
+       "cp_total": 3
       },
       {
        "id": "mechanized_right_2b_encirclement_barrage",
        "name_en": "Zeroing Artillery Barrage",
        "name_zh": "火炮彈幕校準",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "mechanized_right_2a_mechanized_assault",
+         "mechanized_right_3a_stosstruppen_package"
+        ]
+       ],
+       "cp_total": 5
       },
       {
        "id": "mechanized_right_3a_stosstruppen_package",
        "name_en": "Stoßtruppen Assault Package",
        "name_zh": "風暴突擊隊突擊裝備包",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "mechanized_right_1b_spotting_scopes",
+         "mechanized_right_1a_mobile_repair_ger"
+        ]
+       ],
+       "cp_total": 2
       },
       {
        "id": "mechanized_right_3b_wespe",
        "name_en": "Wespe Self-propelled Artillery",
        "name_zh": "「黃蜂」自走炮",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "mechanized_right_2a_mechanized_assault",
+         "mechanized_right_3a_stosstruppen_package"
+        ]
+       ],
+       "cp_total": 4
       }
      ]
     }
@@ -2153,31 +3509,59 @@
        "id": "siegebreakers_grinding_advance_ger",
        "name_en": "Grinding Advance",
        "name_zh": "碾壓推進",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "siegebreakers_siege_specialists_ger"
+        ]
+       ],
+       "cp_total": 2
       },
       {
        "id": "siegebreakers_designate_siege_leader_ger",
        "name_en": "Designate Siege leader",
        "name_zh": "指定攻城領袖",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "siegebreakers_grinding_advance_ger",
+         "siegebreakers_siege_camp_ger"
+        ]
+       ],
+       "cp_total": 4
       },
       {
        "id": "siegebreakers_siege_camp_ger",
        "name_en": "Siege Camp",
        "name_zh": "攻城營地",
-       "cp": 2
+       "cp": 2,
+       "requires": [
+        [
+         "siegebreakers_siege_specialists_ger"
+        ]
+       ],
+       "cp_total": 3
       },
       {
        "id": "siegebreakers_sturmtiger_ger",
        "name_en": "Sturmtiger Heavy Tank",
        "name_zh": "突擊虎重型坦克",
-       "cp": 5
+       "cp": 5,
+       "requires": [
+        [
+         "siegebreakers_grinding_advance_ger",
+         "siegebreakers_siege_camp_ger"
+        ]
+       ],
+       "cp_total": 7
       },
       {
        "id": "siegebreakers_siege_specialists_ger",
        "name_en": "Siege Specialists",
        "name_zh": "攻城專家",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       }
      ]
     },
@@ -2189,31 +3573,59 @@
        "id": "siegebreakers_clearing_gear_ger",
        "name_en": "Clearing Gear",
        "name_zh": "清障裝備",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "siegebreakers_probing_barrage_ger",
        "name_en": "Probing Barrage",
        "name_zh": "試探彈幕",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "siegebreakers_firestorm_doctrine_ger",
+         "siegebreakers_into_the_breach_ger"
+        ]
+       ],
+       "cp_total": 5
       },
       {
        "id": "siegebreakers_firestorm_doctrine_ger",
        "name_en": "Firestorm Doctrine",
        "name_zh": "火焰風暴學說",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "siegebreakers_clearing_gear_ger"
+        ]
+       ],
+       "cp_total": 2
       },
       {
        "id": "siegebreakers_critical_location_ger",
        "name_en": "Critical Location",
        "name_zh": "關鍵地點",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "siegebreakers_into_the_breach_ger",
+         "siegebreakers_firestorm_doctrine_ger"
+        ]
+       ],
+       "cp_total": 5
       },
       {
        "id": "siegebreakers_into_the_breach_ger",
        "name_en": "Into The Breach",
        "name_zh": "深入突破口",
-       "cp": 1
+       "cp": 1,
+       "requires": [
+        [
+         "siegebreakers_clearing_gear_ger"
+        ]
+       ],
+       "cp_total": 2
       }
      ]
     }
@@ -2234,31 +3646,56 @@
        "id": "terror_interrogate_ger",
        "name_en": "Interrogate",
        "name_zh": "審問",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "terror_contempt_for_the_weak_ger",
        "name_en": "Contempt for the Weak",
        "name_zh": "藐視弱者",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "terror_jericho_trumpet_ger",
        "name_en": "Jericho Trumpet",
        "name_zh": "耶利哥小號",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "terror_contempt_for_the_weak_ger",
+         "terror_interrogate_ger"
+        ]
+       ],
+       "cp_total": 4
       },
       {
        "id": "terror_propaganda_war_ger",
        "name_en": "Propaganda Leaflet Drop",
        "name_zh": "投放宣傳單",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "terror_contempt_for_the_weak_ger",
+         "terror_interrogate_ger"
+        ]
+       ],
+       "cp_total": 4
       },
       {
        "id": "terror_off_map_rocket_v1_ger",
        "name_en": "V1 Rocket Strike",
        "name_zh": "V1火箭攻擊",
-       "cp": 4
+       "cp": 4,
+       "requires": [
+        [
+         "terror_jericho_trumpet_ger",
+         "terror_propaganda_war_ger"
+        ]
+       ],
+       "cp_total": 8
       }
      ]
     },
@@ -2270,31 +3707,56 @@
        "id": "terror_ambush_camouflage_ger",
        "name_en": "Machine Gun Camouflage",
        "name_zh": "機槍偽裝",
-       "cp": 1
+       "cp": 1,
+       "requires": [],
+       "cp_total": 1
       },
       {
        "id": "terror_heavy_gunnery_ger",
        "name_en": "Heavy Gunnery",
        "name_zh": "重型槍械",
-       "cp": null
+       "cp": 0,
+       "requires": [],
+       "cp_total": 0
       },
       {
        "id": "terror_defend_the_fatherland_ger",
        "name_en": "Defend the Fatherland",
        "name_zh": "保衛祖國",
-       "cp": 3
+       "cp": 3,
+       "requires": [
+        [
+         "terror_heavy_gunnery_ger",
+         "terror_ambush_camouflage_ger"
+        ]
+       ],
+       "cp_total": 3
       },
       {
        "id": "terror_no_quarter_ger",
        "name_en": "No Quarter",
        "name_zh": "毫不留情",
-       "cp": 4
+       "cp": 4,
+       "requires": [
+        [
+         "terror_heavy_gunnery_ger",
+         "terror_ambush_camouflage_ger"
+        ]
+       ],
+       "cp_total": 4
       },
       {
        "id": "terror_king_tiger_ger",
        "name_en": "King Tiger Heavy Tank",
        "name_zh": "虎王重型坦克",
-       "cp": 8
+       "cp": 8,
+       "requires": [
+        [
+         "terror_no_quarter_ger",
+         "terror_defend_the_fatherland_ger"
+        ]
+       ],
+       "cp_total": 11
       }
      ]
     }
