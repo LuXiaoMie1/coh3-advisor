@@ -1,7 +1,7 @@
 {
  "meta": {
   "source": "cohstats/coh3-data zh-hant locstring + 本站 i18n-overrides.json",
-  "retrieved_at": "2026-12-03T09:19:11Z",
+  "retrieved_at": "2026-12-03T16:35:47Z",
   "importer_version": "1"
  },
  "names": {
@@ -103,6 +103,7 @@
   "Breakthrough": "突破",
   "Breakthrough Battlegroup": "突破戰鬥群",
   "Bulwark": "堡壘",
+  "Burnout": "燃燒殆盡",
   "Butcher & Bolt": "屠殺後撤退",
   "Butterfly Bomb Drop": "蝴蝶炸彈空投",
   "CMP 15cwt Supply Run": "CMP 15cwt補給行動",
@@ -220,6 +221,7 @@
   "Frontline Medical Station": "前線醫療站",
   "Gabès Gap": "加貝斯隘口",
   "Gallant Stand": "英勇挺身",
+  "Gazala Landing Ground": "加查拉著陸點",
   "GrB 39 Grenade Launcher Requisition": "GRB-39榴彈發射器徵調",
   "GrW 34 Mortar Team": "GrW34型迫擊炮班",
   "Grants": "M3「格蘭特」中型坦克",
@@ -575,10 +577,13 @@
   "Égletons": "埃格勒通"
  },
  "missing": [
+  "UNKNOWN ((2) Ansaldo Genova)",
   "UNKNOWN ((2) Cervaro Crossroads)",
   "UNKNOWN ((2) Flooded Plains)",
+  "UNKNOWN ((2) Nexus)",
   "UNKNOWN ((2) Piani Falliti)",
   "UNKNOWN ((8) General Mud)",
+  "UNKNOWN (San Marino Hills)",
   "UNKNOWN (c6ede32c4a1d4a4c818550c0a8915bc5:2)",
   "Zone Rouge"
  ]
