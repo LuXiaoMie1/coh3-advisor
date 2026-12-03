@@ -143,6 +143,15 @@ export function sampleBattlegroups(replays, { faction, mode }) {
   return [...by.values()].sort((a, b) => b.games - a.games);
 }
 
+// 抽樣戰鬥群（sampleBattlegroups 的結果）依勝率排序：分出勝負 ≥ minDecided 場的進排名，其餘另列。
+export function rankSampleWinrates(rows, minDecided = 5) {
+  const withRate = rows.map((r) => ({ ...r, winrate: r.decided ? r.wins / r.decided : null, confidence: confidenceOf(r.decided) }));
+  return {
+    ranked: withRate.filter((r) => r.decided >= minDecided).sort((a, b) => b.winrate - a.winrate || b.decided - a.decided),
+    few: withRate.filter((r) => r.decided < minDecided),
+  };
+}
+
 // 一串開局步驟各自「在抽樣對局裡幾秒做到」：同名步驟第 k 次出現對第 k 次（第三班步兵看第三班的時間）。
 // 回傳與 steps 等長：{fastest, median, games}（秒；games＝有做到這一步的玩家場數），少於 minGames 場為 null。
 export function stepTimings(replays, { faction, mode }, steps, minGames = 3) {

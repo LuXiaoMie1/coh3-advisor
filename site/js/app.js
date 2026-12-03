@@ -1,4 +1,4 @@
-import { scoreArchetypes, rankBattlegroups, bgUnitIndex, requiredBattlegroups, sampleGames, sampleBattlegroups, stepTimings, bgCpIndex, MIN_SAMPLE } from "./advisor.js";
+import { scoreArchetypes, rankBattlegroups, bgUnitIndex, requiredBattlegroups, sampleGames, sampleBattlegroups, stepTimings, bgCpIndex, rankSampleWinrates, MIN_SAMPLE } from "./advisor.js";
 
 const FACTIONS = { usf: "美軍", british: "英軍", wehrmacht: "國防軍", dak: "非洲軍團" };
 const MODES = { all: "全部模式", "1v1": "1v1", "2v2": "2v2", "3v3": "3v3", "4v4": "4v4" };
@@ -214,13 +214,28 @@ function viewBg() {
   if (!D.cohdb) return `<p class="empty">尚無戰鬥群統計資料。</p>`;
   const list = rankBattlegroups(D.cohdb, S.faction);
   const maxG = Math.max(1, ...list.map((b) => b.games));
-  return `<p class="meta">cohdb 戰鬥群頁預設檢視（版本 ${esc(D.cohdb.meta?.patch)}、全模式、全 ELO）。分數為向陣營平均收縮後的勝率差（百分點）。樣本不足 ${MIN_SAMPLE} 場排最後且不計分。</p>
+  return proBgCard() + `<h3 style="margin:18px 0 8px">全部對局（cohdb，全模式、全 ELO）</h3><p class="meta">cohdb 戰鬥群頁預設檢視（版本 ${esc(D.cohdb.meta?.patch)}、全模式、全 ELO）。分數為向陣營平均收縮後的勝率差（百分點）。樣本不足 ${MIN_SAMPLE} 場排最後且不計分。</p>
     ${list.map((b, i) => `<div class="card"><div class="row"><h3><span class="rank">#${i + 1}</span><span title="${esc(b.name)}">${esc(bgZh(b.name))}</span></h3>
       ${signed(b.score)} ${confChip(b.confidence)}</div>
       <div class="row meta"><span>戰績 ${num(b.wins)}–${num(b.losses)}</span><span>勝率 ${pct(b.winrate)}</span>
       <span>選用 ${num(b.selections ?? b.games)} 次</span>${b.adjusted != null ? `<span>cohdb 調整值 ${b.adjusted}</span>` : ""}</div>
       <div class="bar" title="選用量"><span style="width:${(100 * b.games / maxG).toFixed(1)}%"></span></div>
       ${bgTree(b.name)}</div>`).join("")}`;
+}
+
+// 高手對局（實戰範例抽樣）裡各戰鬥群的勝率，依目前陣營＋模式
+function proBgCard() {
+  if (!D.replays) return "";
+  const all = sampleGames(D.replays.replays, sampleFilter());
+  const { ranked, few } = rankSampleWinrates(sampleBattlegroups(D.replays.replays, sampleFilter()), 5);
+  const link = (bg) => bg ? `<button class="link" data-goto="replays" data-bg="${esc(bg)}">${esc(bgName(bg, S.faction))}</button>` : esc(bgName(bg, S.faction));
+  return `<div class="card"><h3>${FACTIONS[S.faction]}・${MODES[S.mode]}：高手對局裡哪個戰鬥群贏比較多</h3>
+    <p class="meta">用「實戰範例」的高分對局抽樣算的，不是全站統計。${sampleNote(all)}點戰鬥群名稱看高手帶它時怎麼出兵。</p>
+    ${ranked.length ? `<table><tr><th>#</th><th>戰鬥群</th><th class="num">勝率</th><th class="num">勝–敗</th><th></th></tr>
+      ${ranked.map((x, i) => `<tr><td>${i + 1}</td><td>${link(x.bg)}</td><td class="num">${pct(x.winrate)}</td><td class="num">${x.wins}–${x.decided - x.wins}</td><td>${confChip(x.confidence)}</td></tr>`).join("")}</table>`
+      : `<p class="empty">這個條件下分出勝負 5 場以上的戰鬥群還沒有。</p>`}
+    ${few.length ? `<p class="meta">5 場以下不排名：${few.map((x) => `${link(x.bg)}（${x.wins}–${x.decided - x.wins}）`).join("、")}</p>` : ""}
+    <p class="meta">信心標籤看的是分出勝負的場數（≥30 弱證據、≥100 中、≥300 高）。樣本少時名次會大幅變動。</p></div>`;
 }
 
 function viewCreators() {

@@ -35,7 +35,7 @@ body[data-tab="replays"] .filters .only-replays { display: flex; }
 body[data-tab="replays"] .filters .no-replays { display: none; }
 body[data-tab="match"] .filters .only-match { display: flex; }
 body[data-tab="method"] .filters, body[data-tab="creators"] .filters { display: none; }
-body[data-tab="bg"] .filters .scoped, body[data-tab="builds"] .filters .band-only { display: none; }
+body[data-tab="bg"] .filters .no-replays, body[data-tab="builds"] .filters .band-only { display: none; }
 main { max-width: 1100px; margin: 0 auto; padding: 16px; }
 .warn { max-width: 1068px; margin: 12px auto 0; padding: 10px 14px; border-radius: 8px;
   background: var(--accent-soft); border: 1px solid var(--accent); font-size: 14px; }

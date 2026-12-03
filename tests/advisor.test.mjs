@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   pickEvidence, confidenceOf, scoreArchetypes, rankBattlegroups,
-  bgUnitIndex, requiredBattlegroups, sampleGames, sampleBattlegroups, stepTimings, bgCpIndex,
+  bgUnitIndex, requiredBattlegroups, sampleGames, sampleBattlegroups, stepTimings, bgCpIndex, rankSampleWinrates,
 } from "../site/js/advisor.js";
 
 const rec = (wins, losses) => ({ wins, losses, games: wins + losses, winrate: wins / (wins + losses) });
@@ -192,4 +192,18 @@ test("bgCpIndex gives own and cumulative command points (prerequisite tiers incl
   // 八輪式裝甲車本身 2 點，但要先解鎖上一層 2 點 → 累計 4
   assert.deepEqual(bgCpIndex(gamedata, "wehrmacht").get("8 rad armored car"), { cp: 2, total: 4 });
   assert.equal(idx.has("8 rad armored car"), false);
+});
+
+test("rankSampleWinrates sorts battlegroups with enough decided games by win rate, rest listed separately", () => {
+  const rows = [
+    { bg: "A", games: 40, wins: 20, decided: 40 },
+    { bg: "B", games: 12, wins: 9, decided: 12 },
+    { bg: "C", games: 4, wins: 4, decided: 4 },
+    { bg: "D", games: 30, wins: 21, decided: 30 },
+  ];
+  const { ranked, few } = rankSampleWinrates(rows, 5);
+  assert.deepEqual(ranked.map((r) => [r.bg, r.winrate]), [["B", 0.75], ["D", 0.7], ["A", 0.5]]);
+  assert.equal(ranked[0].confidence, "none"); // 12 decided < MIN_SAMPLE
+  assert.equal(ranked[1].confidence, "low");
+  assert.deepEqual(few.map((r) => r.bg), ["C"]);
 });

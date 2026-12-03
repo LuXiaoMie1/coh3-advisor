@@ -40,6 +40,12 @@ jobs:
         id: gamedata
         continue-on-error: true
         run: python scripts/import_gamedata.py --output site/data/gamedata.json --latest
+      # 實戰範例：cohdb 無參數頁、間隔 3 秒；只抓還沒存的對局，保留 30 天（約數百個請求）
+      - name: Sample high-ELO replays
+        id: replays
+        continue-on-error: true
+        timeout-minutes: 45
+        run: python scripts/sample_replays.py --output site/data/replays.json
       - name: Build zh-Hant name table
         id: i18n
         continue-on-error: true
@@ -48,13 +54,13 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/data
+          git add site/data site/img
           git diff --cached --quiet || git commit -m "data: daily update $(date -u +%F)"
           git push
       - name: Report importer failures
-        if: steps.cohdb.outcome == 'failure' || steps.matchstats.outcome == 'failure' || steps.gamedata.outcome == 'failure' || steps.i18n.outcome == 'failure'
+        if: steps.cohdb.outcome == 'failure' || steps.matchstats.outcome == 'failure' || steps.gamedata.outcome == 'failure' || steps.replays.outcome == 'failure' || steps.i18n.outcome == 'failure'
         run: |
-          echo "::warning::importer failed: cohdb=${{ steps.cohdb.outcome }} matchstats=${{ steps.matchstats.outcome }} gamedata=${{ steps.gamedata.outcome }} i18n=${{ steps.i18n.outcome }}"
+          echo "::warning::importer failed: cohdb=${{ steps.cohdb.outcome }} matchstats=${{ steps.matchstats.outcome }} gamedata=${{ steps.gamedata.outcome }} replays=${{ steps.replays.outcome }} i18n=${{ steps.i18n.outcome }}"
 
   deploy:
     needs: [update]

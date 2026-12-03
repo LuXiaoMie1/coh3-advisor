@@ -92,6 +92,7 @@
     - 換電腦接續：`git clone`／`git pull` 後 `python -m http.server 8765`（在 `site/` 下）即可本機看；`.cache/` 與抽樣的 1,111 頁快取只在公司電腦的暫存資料夾，不在 repo，重跑抽樣會重新抓
     - 環境：本機 8765 預覽伺服器已停
   - 現有資料下「戰鬥群→開局」的對應很薄：只有步驟含專屬單位的類型對得上（USF：自由法國→WSC 系、特種作戰→WSC Barracks；國防軍：機械化→8rads；英軍：印度砲兵→Company Command 的一個變體；DAK 沒有），其餘開局都是通用
+- ✓ 2026-12-03（家用機，使用者選「每天」＋「要加」）：①每日排程加 `sample_replays.py`（continue-on-error、45 分鐘上限，commit 一併加 site/img）②戰鬥群排名最上面加「高手對局裡哪個戰鬥群贏比較多」（advisor.js `rankSampleWinrates`，分出勝負 ≥5 場才排名，紅→綠；戰鬥群排名頁改顯示模式篩選），點名稱跳實戰範例。本機截圖美軍 1v1、國防軍 2v2 正常。`backup/home-highelo-wip` 已無需要，可刪
 - □ 小事：actions 版本升級（Node 20 deprecation 警告，目前仍可跑）
 - □ curated.json 內容：archetype 註記與實況主 build 目前為空（不可無來源捏造）
 - 已知限制：BG 統計只有全模式；英／德／DAK 的 archetype 只有 2–3 個（variant 頁被 robots 禁，只有索引頁數字）
