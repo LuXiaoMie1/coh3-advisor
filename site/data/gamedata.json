@@ -3,15 +3,15 @@
   "source": "github.com/cohstats/coh3-data",
   "license": "MIT",
   "source_urls": [
-   "https://raw.githubusercontent.com/cohstats/coh3-data/v3.0.4-1/data/battlegroup.json",
-   "https://raw.githubusercontent.com/cohstats/coh3-data/v3.0.4-1/data/locstring.json",
-   "https://raw.githubusercontent.com/cohstats/coh3-data/v3.0.4-1/data/locales/zh-hant-locstring.json",
-   "https://raw.githubusercontent.com/cohstats/coh3-data/v3.0.4-1/data/mp-maps.json"
+   "https://raw.githubusercontent.com/cohstats/coh3-data/v3.0.5-1/data/battlegroup.json",
+   "https://raw.githubusercontent.com/cohstats/coh3-data/v3.0.5-1/data/locstring.json",
+   "https://raw.githubusercontent.com/cohstats/coh3-data/v3.0.5-1/data/locales/zh-hant-locstring.json",
+   "https://raw.githubusercontent.com/cohstats/coh3-data/v3.0.5-1/data/mp-maps.json"
   ],
-  "retrieved_at": "2026-12-03T16:00:59Z",
-  "patch": "3.0.4",
+  "retrieved_at": "2026-12-04T15:02:33Z",
+  "patch": "3.0.5",
   "importer_version": "1",
-  "tag": "v3.0.4-1"
+  "tag": "v3.0.5-1"
  },
  "factions": {
   "usf": {
