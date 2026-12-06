@@ -1,7 +1,7 @@
 {
  "meta": {
   "source": "cohstats/coh3-data zh-hant locstring + 本站 i18n-overrides.json",
-  "retrieved_at": "2026-12-05T17:02:22Z",
+  "retrieved_at": "2026-12-06T17:01:32Z",
   "importer_version": "1"
  },
  "names": {
@@ -580,6 +580,7 @@
  "missing": [
   "UNKNOWN ((2) Ansaldo Genova)",
   "UNKNOWN ((2) Cervaro Crossroads)",
+  "UNKNOWN ((2) Crossroads)",
   "UNKNOWN ((2) Flooded Plains)",
   "UNKNOWN ((2) Nexus)",
   "UNKNOWN ((2) Piani Falliti)",
