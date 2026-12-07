@@ -1,7 +1,7 @@
 {
  "meta": {
   "source": "cohstats/coh3-data zh-hant locstring + 本站 i18n-overrides.json",
-  "retrieved_at": "2026-12-06T17:01:32Z",
+  "retrieved_at": "2026-12-07T21:24:41Z",
   "importer_version": "1"
  },
  "names": {
@@ -183,7 +183,6 @@
   "Elefant Tank Destroyer": "象式驅逐戰車",
   "Elite Forces Battlegroup": "精英部隊戰鬥群",
   "Elst Outskirts": "埃爾斯特郊區",
-  "Emergency Repair Kits": "緊急修理包",
   "Engineer Detachments": "工兵分遣隊",
   "Engineer Squad": "工兵隊",
   "Exchangeable Parts": "可交換零件",
@@ -214,6 +213,7 @@
   "Foot Guards Section": "近衛步兵分隊",
   "Forward Headquarters": "前線總部",
   "Forward Repair Assembly": "前線修理廠",
+  "Forward Retreat Point": "前線撤退點",
   "Fragmentation Bombs": "破片炸彈",
   "Free Fire Drills": "自由射擊演習",
   "Free French Battlegroup": "自由法國戰鬥群",
@@ -281,6 +281,7 @@
   "Last Ditch Defenses": "最後拚搏防禦",
   "Last Stand Battlegroup": "背水一戰戰鬥群",
   "Light Support Kompanie": "輕型支援連",
+  "Light Vehicle Training": "輕型載具訓練",
   "Light Vehicle Withdraw and Refit": "輕型載具撤離和整修",
   "Long War Veterans": "長期戰爭老兵",
   "Longstop Hill": "隆斯塔普山",
@@ -473,6 +474,7 @@
   "Sector Subterfuge Beacon": "區域詭計信標",
   "Sedjenane Marshes": "塞傑納沼澤",
   "Seek and Destroy": "搜索並摧毀",
+  "Semois": "瑟穆瓦河",
   "Semovente da 75/18 Assault Gun": "塞莫凡提75/18突擊炮",
   "Sherman VC Firefly Tank Destroyer": "謝爾曼VC螢火蟲驅逐戰車",
   "Siege Breaker Battlegroup": "破城者戰鬥群",
@@ -544,6 +546,7 @@
   "Unlock Char B1 Heavy Tank Production": "解鎖Char B1重型坦克生產",
   "Unlock Churchill IV Heavy Tank Production": "解鎖→邱吉爾IV重型坦克→生產",
   "Unlock M3 Grant Medium Tanks": "解鎖M3「格蘭特」中型坦克",
+  "Unlock M3 Stuart Light Tanks": "解鎖M3斯圖亞特輕型坦克",
   "Unlock M4A1 Sherman Whizbang Production": "解鎖→M4A1謝爾曼「自動導彈」→生產",
   "Unlock M4A3E8 Sherman Easy Eight Production": "解鎖→M4A3E8謝爾曼→生產",
   "Unlock Panther Heavy Tank Production": "解鎖→豹式重型坦克→生產",
