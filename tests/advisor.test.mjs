@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   pickEvidence, confidenceOf, scoreArchetypes, rankBattlegroups,
   bgUnitIndex, requiredBattlegroups, sampleGames, sampleBattlegroups, stepTimings, bgCpIndex, rankSampleWinrates,
+  playerBuildOrder,
 } from "../site/js/advisor.js";
 
 const rec = (wins, losses) => ({ wins, losses, games: wins + losses, winrate: wins / (wins + losses) });
@@ -214,4 +215,24 @@ test("rankSampleWinrates sorts battlegroups with enough decided games by win rat
   assert.equal(ranked[0].confidence, "none"); // 12 decided < MIN_SAMPLE
   assert.equal(ranked[1].confidence, "low");
   assert.deepEqual(few.map((r) => r.bg), ["C"]);
+});
+
+test("playerBuildOrder merges units, structures and building-type upgrades by time, keeps one of each unique tech building", () => {
+  const p = {
+    units: [{ t: 4, name: "Pioneer Squad" }, { t: 31, name: "Grenadier Squad" }],
+    structures: [{ t: 5, name: "Construct Infanterie Kompanie" }, { t: 301, name: "Construct Panzergrenadier Kompanie" },
+      { t: 307, name: "Construct Panzergrenadier Kompanie" }, { t: 400, name: "Rapid Fortifications" }, { t: 420, name: "Rapid Fortifications" }],
+    upgrades: [{ t: 144, name: "Infanterie Officer Quarters" }, { t: 593, name: "Medical Bunker" }, { t: 600, name: "Construct Resource Cache" }],
+  };
+  assert.deepEqual(playerBuildOrder(p).map((e) => [e.t, e.name, e.label]), [
+    [4, "Pioneer Squad", undefined],
+    [5, "Construct Infanterie Kompanie", "Infanterie Kompanie"],
+    [31, "Grenadier Squad", undefined],
+    [301, "Construct Panzergrenadier Kompanie", "Panzergrenadier Kompanie"],
+    [400, "Rapid Fortifications", undefined],
+    [420, "Rapid Fortifications", undefined],
+    [593, "Medical Bunker", undefined],
+    [600, "Construct Resource Cache", "Resource Cache"],
+  ]);
+  assert.deepEqual(playerBuildOrder({}), []);
 });

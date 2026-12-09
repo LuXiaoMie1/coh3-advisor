@@ -151,6 +151,26 @@ export function rankSampleWinrates(rows, minDecided = 5) {
   };
 }
 
+// cohdb 把一部分建築放在「升級」列（國防軍各種碉堡、英軍野戰醫院／資源補給站）
+const BUILDING_UPGRADE = /^Construct |Bunker$/;
+// 每個陣營只能有一座的科技建築：cohdb 會把取消後重新放置記成第二筆，只留第一次
+const UNIQUE_BUILDINGS = new Set([
+  "Construct Barracks", "Construct Weapon Support Center", "Construct Motor Pool", "Construct Tank Depot",
+  "Construct Section Command Post", "Construct Platoon Command Post", "Construct Company Command Post",
+  "Construct Infanterie Kompanie", "Construct Panzergrenadier Kompanie", "Construct Luftwaffe Kompanie", "Construct Panzer Kompanie",
+  "Construct Light Support Kompanie", "Construct Mechanized Kompanie", "Construct Panzerarmee Kommand",
+]);
+
+// 實戰範例一位玩家的出兵與建築順序：單位＋建築＋升級列裡的建築，依時間排；label＝去掉 "Construct " 的顯示名
+export function playerBuildOrder(p) {
+  const seen = new Set();
+  const builds = [...(p.structures || []), ...(p.upgrades || []).filter((e) => BUILDING_UPGRADE.test(e.name))]
+    .sort((a, b) => a.t - b.t)
+    .filter((e) => !UNIQUE_BUILDINGS.has(e.name) || (!seen.has(e.name) && seen.add(e.name)))
+    .map((e) => (e.name.startsWith("Construct ") ? { ...e, label: e.name.slice(10) } : e));
+  return [...(p.units || []), ...builds].sort((a, b) => a.t - b.t);
+}
+
 // 一串開局步驟各自「在抽樣對局裡幾秒做到」：同名步驟第 k 次出現對第 k 次（第三班步兵看第三班的時間）。
 // 回傳與 steps 等長：{fastest, median, games}（秒；games＝有做到這一步的玩家場數），少於 minGames 場為 null。
 export function stepTimings(replays, { faction, mode }, steps, minGames = 3) {

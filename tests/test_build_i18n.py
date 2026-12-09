@@ -50,11 +50,12 @@ class TranslateTest(unittest.TestCase):
             "battlegroup": "Heavy Armor", "archetype": "Barracks",
             "units": [{"t": 1, "name": "Riflemen Squad"}],
             "structures": [{"t": 2, "name": "Construct Tank Depot"}],
-            "upgrades": [{"t": 3, "name": "Not Shown"}],
+            "upgrades": [{"t": 3, "name": "Not Shown"}, {"t": 3, "name": "Medical Bunker"},
+                         {"t": 3, "name": "Construct Resource Cache"}],
             "bg_picks": [{"t": 4, "name": "Selects Radio Net"}, {"t": 5, "name": "Recon Loiter"}]},
             {"battlegroup": None}]}]}
         self.assertEqual(B.collect_replay_strings(replays), {
-            "Twin Beaches", "Barracks", "Riflemen Squad", "Tank Depot", "Radio Net"})
+            "Twin Beaches", "Barracks", "Riflemen Squad", "Tank Depot", "Radio Net", "Medical Bunker", "Resource Cache"})
 
     def test_map_names_match_official_rows_that_carry_a_player_count_prefix(self):
         d = B.official_dict({"1": "(2) Villa Fiore", "2": "(4) Day 101", "3": "Day 101"},

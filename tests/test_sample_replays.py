@@ -161,7 +161,8 @@ class IconsTest(unittest.TestCase):
         + row("Units", tip(2, "0:31 &amp;mdash; Dingo Light Scout Car&lt;br&gt;0:40 &amp;mdash; Infantry Section",
                            "races/british/vehicles/dingo_uk"))
         + row("Structures", tip(1, "0:08 &amp;mdash; Construct Section Command Post", "races/british/buildings/hq_uk"))
-        + row("Upgrades", tip(5, "2:00 &amp;mdash; Grenade Package", "races/british/abilities/grenade"))
+        + row("Upgrades", tip(5, "2:00 &amp;mdash; Grenade Package", "races/british/abilities/grenade"),
+              tip(6, "2:30 &amp;mdash; Construct Resource Cache", "races/british/buildings/cache_uk"))
         + row("Battlegroup", tip(1, "0:14 &amp;mdash; Selects Radio Net", "common/battlegroups/radio_net"),
               tip(9, "3:00 &amp;mdash; Recon Loiter", "common/abilities/recon")))
 
@@ -169,6 +170,7 @@ class IconsTest(unittest.TestCase):
         self.assertEqual(s.parse_builds(self.PAGE)[0]["icons"], {
             "Dingo Light Scout Car": f"/assets/races/british/vehicles/dingo_uk-{H}.webp",
             "Construct Section Command Post": f"/assets/races/british/buildings/hq_uk-{H}.webp",
+            "Construct Resource Cache": f"/assets/races/british/buildings/cache_uk-{H}.webp",
             "Selects Radio Net": f"/assets/common/battlegroups/radio_net-{H}.webp"})
 
     def test_merge_collects_icons_per_faction(self):

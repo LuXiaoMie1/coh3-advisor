@@ -95,7 +95,7 @@ def collect_strings(cohdb):
 
 
 def collect_replay_strings(replays):
-    """replays.json 裡畫面會顯示的名稱：地圖、分類、單位、建築、戰鬥群能力（去掉動作前綴）。
+    """replays.json 裡畫面會顯示的名稱：地圖、分類、單位、建築（含升級列裡的建築）、戰鬥群能力（去掉動作前綴）。
     戰鬥群名稱不收：前端用 gamedata.json 的譯名。"""
     s = set()
     for r in replays.get("replays", []):
@@ -104,6 +104,9 @@ def collect_replay_strings(replays):
             s.add(p.get("archetype"))
             s.update(e["name"] for e in p.get("units", []))
             s.update(re.sub(r"^Construct ", "", e["name"]) for e in p.get("structures", []))
+            # 升級列裡的建築（碉堡、補給站）也顯示在出兵與建築順序，規則同 advisor.js playerBuildOrder
+            s.update(re.sub(r"^Construct ", "", e["name"]) for e in p.get("upgrades", [])
+                     if re.search(r"^Construct |Bunker$", e["name"]))
             s.update(e["name"][8:] for e in p.get("bg_picks", []) if e["name"].startswith("Selects "))
     return {x for x in s if x}
 

@@ -1,7 +1,7 @@
 {
  "meta": {
   "source": "cohstats/coh3-data zh-hant locstring + 本站 i18n-overrides.json",
-  "retrieved_at": "2026-12-08T20:03:11Z",
+  "retrieved_at": "2026-12-09T13:08:15Z",
   "importer_version": "1"
  },
  "names": {
@@ -54,6 +54,7 @@
   "Ancona Railyard": "安科納鐵路調車場",
   "Angoville Farms": "安哥維爾農場",
   "Anti-Tank Incendiary Munitions": "反坦克燃燒彈藥",
+  "Anti-tank Bunker": "反坦克地堡",
   "Anti-tank Gun Team Paradrop": "反坦克炮小隊傘降",
   "Anti-tank Overwatch": "反坦克守望",
   "Anti-tank Rocket Loiter": "反坦克火箭巡航",
@@ -324,6 +325,7 @@
   "M4A3E8 Sherman Easy Eight": "M4A3E8謝爾曼",
   "M8 Greyhound Armored Car": "M8「灰狗」裝甲車",
   "M8 Scott SPG": "M8斯科特自走炮",
+  "MG 42 Bunker": "MG42地堡",
   "MG 42 Machine Gun Team": "MG42機槍班",
   "MG34 Team": "MG34小隊",
   "ML 3-inch Mortar Team": "ML 3英寸迫擊炮班",
@@ -345,6 +347,7 @@
   "Mechanized · Support Followup": "機械化・後續轉支援",
   "Mechanized — Panzer Followup": "機械化・後續轉裝甲",
   "Mechanized — Support Followup": "機械化・後續轉支援",
+  "Medical Bunker": "醫療地堡",
   "Medical Caches": "醫療貯藏",
   "Medical Station": "醫療站",
   "Medical Supplements": "醫療補給",
@@ -454,7 +457,9 @@
   "Red Ball Express": "紅球快遞計劃",
   "Registered Artillery": "精準火炮",
   "Reinforced Resource Caches": "增援資源貯藏",
+  "Repair Bunker": "修理地堡",
   "Resistance Fighter Infiltration": "反抗軍戰士滲透",
+  "Resource Cache": "資源貯藏",
   "Riflemen Squad": "步槍兵隊",
   "Rigorous Vehicle Training": "嚴格載具訓練",
   "Road to Primosole": "邁向普利摩索爾",

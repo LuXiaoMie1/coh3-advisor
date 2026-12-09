@@ -1,4 +1,4 @@
-import { scoreArchetypes, rankBattlegroups, bgUnitIndex, requiredBattlegroups, sampleGames, sampleBattlegroups, stepTimings, bgCpIndex, rankSampleWinrates, MIN_SAMPLE } from "./advisor.js";
+import { scoreArchetypes, rankBattlegroups, bgUnitIndex, requiredBattlegroups, sampleGames, sampleBattlegroups, stepTimings, bgCpIndex, rankSampleWinrates, playerBuildOrder, MIN_SAMPLE } from "./advisor.js";
 
 const FACTIONS = { usf: "美軍", british: "英軍", wehrmacht: "國防軍", dak: "非洲軍團" };
 const ALLY = new Set(["usf", "british"]);
@@ -291,8 +291,7 @@ function timedSteps(events, faction, tagOf) {
 function gameCard(g) {
   const { replay: r, player: p } = g;
   const rank = D.replays.leaderboard?.find((x) => x.player_id === p.player_id);
-  const build = [...(p.units || []), ...(p.structures || []).map((e) => ({ ...e, label: e.name.replace(/^Construct /, "") }))]
-    .sort((a, b) => a.t - b.t);
+  const build = playerBuildOrder(p);
   const bg = bgData(p.battlegroup, p.faction);
   const branchOf = (name) => bg?.branches?.find((br) => br.upgrades.some((u) => u.name_en?.toLowerCase() === name.toLowerCase()));
   const picks = (p.bg_picks || []).filter((e) => e.name.startsWith("Selects ")).map((e) => ({ ...e, label: e.name.slice(8) }));
@@ -305,7 +304,7 @@ function gameCard(g) {
     <div class="meta">對手：${g.opponents.map((o) => `${FACTIONS[o.faction]} ${esc(o.name)}（${esc(bgName(o.battlegroup, o.faction))}）`).join("、")}</div>
     <p>戰鬥群：<b>${esc(bgName(p.battlegroup, p.faction))}</b>${chosenAt ? `（${clock(chosenAt.t)} 選定）` : ""}${p.archetype ? `・cohdb 把這場歸為 ${tz(p.archetype)}` : ""}</p>
     ${build.length ? `<div class="meta">出兵與建築順序（前 ${Math.min(build.length, 18)} 步，共 ${build.length} 步；前面是遊戲時間）</div>${timedSteps(build.slice(0, 18), p.faction)}` : `<p class="meta">這場沒有出兵紀錄。</p>`}
-    ${abilities.length ? `<div class="meta" style="margin-top:8px">戰鬥群能力點選順序（標籤是科技樹的哪一邊與這一步本身花的指揮點；上層要先點，會出現在前面）</div>${timedSteps(abilities, p.faction, (e) => {
+    ${abilities.length ? `<div class="meta" style="margin-top:8px">戰鬥群科技樹解鎖順序（時間是在科技樹點選解鎖的時間；陣地、建築這類解鎖後還要另外蓋的，cohdb 不記實際蓋下去的時間。標籤是科技樹的哪一邊與這一步本身花的指揮點；上層要先點，會出現在前面）</div>${timedSteps(abilities, p.faction, (e) => {
       const br = branchOf(e.label);
       if (!br) return "";
       const cp = br.upgrades.find((u) => u.name_en?.toLowerCase() === e.label.toLowerCase())?.cp;

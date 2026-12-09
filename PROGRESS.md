@@ -97,6 +97,7 @@
 - ✓ 2026-12-09（家用機）連字號圖示：`fetch_icons.py` 的 `SAFE_KEY_RE` 與 `app.js` 的 `iconHtml` 放行 `-`（點號仍擋，防路徑穿越），紅→綠（Python 84、前端 19）。補抓 3 張（155mm_off-map、stuka_anti-tank_loiter、anti-tank_barrage，4 個請求）；`afrika_corps/abilities/ambush-tactics` 這次的頁面沒帶到，等每日抽樣遇到再自動下載。本機確認非洲軍團 1v1 裝甲支援的實戰範例有載到圖
   - 已推上線：`0cb3eb2`，部署 run 48302564435 成功，線上 app.js 含新 regex、155mm_off-map.webp 回 200
 - ✓ 2026-12-09 智慧推薦頁敵方陣營篩選：原本該頁根本不顯示選單（CSS 只在對戰模式頁顯示），唯一用途是空的 curated `vs`。現在：選單在智慧推薦頁也顯示、只列對面陣營＋「不指定」（預設），換陣營不合法就清掉；`sampleGames`／`sampleBattlegroups` 加 `enemy`（對手裡有該陣營才留，紅→綠，前端 20 項）；推薦結論加 1v1 陣營對陣勝率（matchstats），「先決定戰鬥群」改只算對上該陣營的抽樣，並註明開局分數不分對手。本機截圖美軍 1v1 對國防軍、國防軍 2v2 對英軍正常。實戰範例頁未加敵方篩選
+- ✓ 2026-12-09 實戰範例出兵順序（使用者回報：點了 210 砲位卻沒看到蓋）：查證 cohdb 時間軸只有單位／建築／升級／戰鬥群四列，砲位只有「Selects」解鎖、**沒有建造紀錄**（來源限制，不是解析漏抓；replay 7614805）。修正：①戰鬥群列改稱「科技樹解鎖順序」並註明 cohdb 不記陣地實際蓋的時間 ②`advisor.js` `playerBuildOrder`：升級列裡的建築（`^Construct |Bunker$`：國防軍 4 種碉堡、英軍野戰醫院／資源補給站）併入出兵與建築順序；每陣營限一座的 14 種科技建築同名只留第一次（地道藏身處、快速工事等可多座的不合併）③`sample_replays.py` 之後也收這些建築的圖、`build_i18n.py` 收其名稱。現有資料圖示對照本來就有，未回補請求。測試 Python 84、前端 21；本機截圖該場正常
 - □ 小事：actions 版本升級（Node 20 deprecation 警告，目前仍可跑）
 - □ curated.json 內容：archetype 註記與實況主 build 目前為空（不可無來源捏造）
 - 已知限制：BG 統計只有全模式；英／德／DAK 的 archetype 只有 2–3 個（variant 頁被 robots 禁，只有索引頁數字）
