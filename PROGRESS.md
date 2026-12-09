@@ -110,6 +110,7 @@
   - 測試 Python 86、前端 24；本機截圖美軍 1v1 空中戰鬥群正常
   - 已推上線 `1d96c7a`：部署 run 48315162004 第一次失敗（找不到 github-pages 檔案包，同 12/02 的 GitHub 問題），刪掉該次的檔案包再 `gh run rerun --failed` 後成功；線上 advisor.js 含 bgAbilityUses
 - ✓ 2026-12-09 actions 升級的 update job 已驗：手動觸發 run 48320515662（workflow_dispatch），update 與 deploy 每一步皆成功、無 Node 20 警告；資料 commit `78fc5e2` 回 main，線上 replays.json generated_at 2026-12-09T14:21:38Z，共 1,982 場（11/10～12/09），i18n 0 遺漏
+- **收工狀態（2026-12-10，使用者：先存起來、明天繼續）**：本機 `main`＝origin/main、工作區乾淨；線上已是最新（含 12/09 全部功能與資料）。測試 Python 86、前端 24 全過。本機 8765 預覽伺服器已停。12/09 列的待辦全部做完，沒有進行到一半的工作；明天接續＝`git pull`（會有每日排程的資料 commit）後等使用者指定新工作，或處理下面「仍未做」
 - 仍未做：`afrika_corps/abilities/ambush-tactics` 圖示（等每日抽樣遇到自動補）；curated.json（無來源不可捏造）；手工 build 層
 - □ curated.json 內容：archetype 註記與實況主 build 目前為空（不可無來源捏造）
 - 已知限制：BG 統計只有全模式；英／德／DAK 的 archetype 只有 2–3 個（variant 頁被 robots 禁，只有索引頁數字）
