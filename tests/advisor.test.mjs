@@ -149,6 +149,14 @@ test("sampleBattlegroups counts appearances and decided wins per battlegroup, mo
   assert.deepEqual(sampleBattlegroups(sample, { faction: "dak", mode: "1v1" }), [{ bg: null, games: 1, wins: 0, decided: 1 }]);
 });
 
+test("sampleGames/sampleBattlegroups: enemy keeps only games where an opponent plays that faction", () => {
+  assert.deepEqual(sampleGames(sample, { faction: "usf", mode: "1v1", enemy: "wehrmacht" }).map((x) => x.replay.replay_id), [4, 1]);
+  assert.deepEqual(sampleBattlegroups(sample, { faction: "usf", mode: "all", enemy: "dak" }), [
+    { bg: "Airborne", games: 1, wins: 1, decided: 1 },
+  ]);
+  assert.equal(sampleGames(sample, { faction: "usf", mode: "1v1", enemy: "" }).length, 3);
+});
+
 test("scoreArchetypes returns empty list for faction without data", () => {
   assert.deepEqual(scoreArchetypes({ archetypes: [] }, null, { faction: "dak", mode: "all", band: "all" }), []);
 });

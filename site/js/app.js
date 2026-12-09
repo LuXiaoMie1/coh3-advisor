@@ -1,6 +1,7 @@
 import { scoreArchetypes, rankBattlegroups, bgUnitIndex, requiredBattlegroups, sampleGames, sampleBattlegroups, stepTimings, bgCpIndex, rankSampleWinrates, MIN_SAMPLE } from "./advisor.js";
 
 const FACTIONS = { usf: "美軍", british: "英軍", wehrmacht: "國防軍", dak: "非洲軍團" };
+const ALLY = new Set(["usf", "british"]);
 const MODES = { all: "全部模式", "1v1": "1v1", "2v2": "2v2", "3v3": "3v3", "4v4": "4v4" };
 const BANDS = { all: "全部 ELO", lt1000: "1000 以下", "1000-1200": "1000–1200", "1200-1400": "1200–1400",
   "1400-1600": "1400–1600", "1600-1800": "1600–1800", "1800+": "1800 以上" };
@@ -8,7 +9,7 @@ const CONF = { high: "信心高", medium: "信心中", low: "弱證據", none: "
 const TABS = ["advisor", "replays", "match", "builds", "bg", "creators", "method"];
 
 const D = { cohdb: null, gamedata: null, matchstats: null, curated: null, i18n: null, replays: null };
-const S = { tab: "advisor", faction: "usf", mode: "1v1", band: "all", enemy: "wehrmacht", map: "", bg: "" };
+const S = { tab: "advisor", faction: "usf", mode: "1v1", band: "all", enemy: "", map: "", bg: "" };
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -61,7 +62,10 @@ function setupFilters() {
   fillSelect("#f-faction", Object.entries(FACTIONS), S.faction);
   fillSelect("#f-mode", Object.entries(MODES), S.mode);
   fillSelect("#f-band", Object.entries(BANDS), S.band);
-  fillSelect("#f-enemy", Object.entries(FACTIONS), S.enemy);
+  // 敵方只能是對面陣營（盟軍對軸心）；換陣營後原本的選擇不合法就清成不指定
+  const enemies = Object.keys(FACTIONS).filter((f) => ALLY.has(f) !== ALLY.has(S.faction));
+  if (!enemies.includes(S.enemy)) S.enemy = "";
+  fillSelect("#f-enemy", [["", "（不指定）"], ...enemies.map((f) => [f, FACTIONS[f]])], S.enemy);
   const maps = Object.keys(D.matchstats?.maps?.[S.mode === "all" ? "1v1" : S.mode] || {}).sort((a, b) => mapName(a).localeCompare(mapName(b)));
   fillSelect("#f-map", [["", "（不指定）"], ...maps.map((m) => [m, mapName(m)])], maps.includes(S.map) ? S.map : "");
   const bgRows = D.replays ? sampleBattlegroups(D.replays.replays, sampleFilter()).filter((x) => x.bg) : [];
@@ -139,6 +143,7 @@ function viewAdvisor() {
   const need = requiredBattlegroups(bgIdx(S.faction), ranked[0].archetype.openers?.[0]?.steps);
   return `<div class="card"><div class="row"><h3>推薦結論</h3>
       <span class="meta">${FACTIONS[S.faction]}・${MODES[S.mode]}・${BANDS[S.band]}</span></div>
+      ${matchupLine()}
       ${sampleBgLine()}
       <p>首選開局：<b>${tz(ranked[0].name)}</b> ${confChip(ranked[0].confidence)}</p>
       <p>${need.length
@@ -337,12 +342,21 @@ function viewReplays() {
     ${games.slice(0, SHOW).map(gameCard).join("") || `<p class="empty">沒有符合的對局。</p>`}`;
 }
 
+// 選了敵方陣營時：1v1 的陣營對陣勝率（全站統計）；其他模式沒有對陣統計
+function matchupLine() {
+  if (!S.enemy) return "";
+  const r = S.mode === "1v1" ? D.matchstats?.matchups_1v1?.[S.band]?.[S.faction]?.[S.enemy] : null;
+  const note = `下面的開局分數不分對手（cohdb 沒有分對手的開局統計），只有「先決定戰鬥群」那句是只算對上${FACTIONS[S.enemy]}的對局。`;
+  return `<p class="meta">${r ? `${FACTIONS[S.faction]}對${FACTIONS[S.enemy]}（1v1、${BANDS[S.band]}）：勝率 ${pct(r.winrate)}，${num(r.games)} 場。` : ""}${note}</p>`;
+}
+
 function sampleBgLine() {
   if (!D.replays) return "";
-  const rows = sampleBattlegroups(D.replays.replays, sampleFilter()).filter((x) => x.bg);
+  const rows = sampleBattlegroups(D.replays.replays, { ...sampleFilter(), enemy: S.enemy }).filter((x) => x.bg);
   const n = rows.reduce((s, x) => s + x.games, 0);
-  if (!n) return "";
-  return `<p>先決定戰鬥群：${MODES[S.mode]}的高分對局抽樣（${num(n)} 人次）裡，${FACTIONS[S.faction]}最常帶
+  const vs = S.enemy ? (S.mode === "1v1" ? "對" : "對手有") + FACTIONS[S.enemy] + "的" : "";
+  if (!n) return S.enemy ? `<p>先決定戰鬥群：${MODES[S.mode]}的高分對局抽樣裡沒有${FACTIONS[S.faction]}${vs}對局。</p>` : "";
+  return `<p>先決定戰鬥群：${MODES[S.mode]}${vs}高分對局抽樣（${num(n)} 人次）裡，${FACTIONS[S.faction]}最常帶
     ${rows.slice(0, 3).map((x) => `<button class="link" data-goto="replays" data-bg="${esc(x.bg)}"><b>${esc(bgName(x.bg, S.faction))}</b></button>（${x.games} 次，${x.wins} 勝 ${x.decided - x.wins} 敗）`).join("、")}。
     點名字看這些玩家帶它時實際怎麼出兵、戰鬥群先點哪一邊。<span class="meta">抽樣不是全站統計，場數少時勝敗只能當參考。</span></p>`;
 }

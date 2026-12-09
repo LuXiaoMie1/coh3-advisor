@@ -111,9 +111,9 @@ export function requiredBattlegroups(index, steps) {
 const ALLIES = new Set(["usf", "british"]);
 const sideOf = (faction) => (ALLIES.has(faction) ? "allies" : "axis");
 
-// 某陣營在某模式的每一個「玩家×對局」：[{replay, player, won(true|false|null), opponents}]，ELO 高的在前。
+// 某陣營在某模式的每一個「玩家×對局」（enemy：只留對手裡有該陣營的對局）：[{replay, player, won(true|false|null), opponents}]，ELO 高的在前。
 // bg 傳戰鬥群名（與 replay 內 players[].battlegroup 同一套）時只留帶那個戰鬥群的。
-export function sampleGames(replays, { faction, mode, bg }) {
+export function sampleGames(replays, { faction, mode, bg, enemy }) {
   const out = [];
   for (const r of replays || []) {
     if (mode && mode !== "all" && r.mode !== mode) continue;
@@ -121,19 +121,18 @@ export function sampleGames(replays, { faction, mode, bg }) {
       if (p.faction !== faction) continue;
       if (bg !== undefined && bg !== "" && p.battlegroup !== bg) continue;
       const side = sideOf(p.faction);
-      out.push({
-        replay: r, player: p, won: r.victor ? r.victor === side : null,
-        opponents: r.players.filter((q) => sideOf(q.faction) !== side),
-      });
+      const opponents = r.players.filter((q) => sideOf(q.faction) !== side);
+      if (enemy && !opponents.some((q) => q.faction === enemy)) continue;
+      out.push({ replay: r, player: p, won: r.victor ? r.victor === side : null, opponents });
     }
   }
   return out.sort((a, b) => (b.player.elo || 0) - (a.player.elo || 0) || String(b.replay.date).localeCompare(String(a.replay.date)));
 }
 
 // 抽樣內各戰鬥群的出場數；wins／decided 只算有勝負紀錄的對局。出場多的在前。
-export function sampleBattlegroups(replays, { faction, mode }) {
+export function sampleBattlegroups(replays, { faction, mode, enemy }) {
   const by = new Map();
-  for (const g of sampleGames(replays, { faction, mode })) {
+  for (const g of sampleGames(replays, { faction, mode, enemy })) {
     const k = g.player.battlegroup ?? null;
     if (!by.has(k)) by.set(k, { bg: k, games: 0, wins: 0, decided: 0 });
     const row = by.get(k);
