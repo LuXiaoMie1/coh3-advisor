@@ -194,6 +194,20 @@ test("stepTimings hides steps seen in fewer games than the minimum, and mode 'al
   assert.deepEqual(stepTimings(replays, { faction: "usf", mode: "all" }, steps, 2), [{ fastest: 10, median: 10, games: 2 }]);
 });
 
+test("stepTimings with archetype only counts players cohdb filed under that opener (any follow-up)", () => {
+  const replays = [
+    timed("usf", "1v1", [[20, "Riflemen Squad"]], { archetype: "WSC" }),
+    timed("usf", "1v1", [[30, "Riflemen Squad"]], { archetype: "WSC — Tank Followup" }),
+    timed("usf", "1v1", [[5, "Riflemen Squad"]], { archetype: "WSC Barracks" }),   // a different opener
+    timed("usf", "1v1", [[1, "Riflemen Squad"]], { archetype: "Barracks WSC" }),
+    timed("usf", "1v1", [[2, "Riflemen Squad"]]),                                  // unclassified
+  ];
+  const steps = [{ name: "Riflemen Squad" }];
+  assert.deepEqual(stepTimings(replays, { faction: "usf", mode: "1v1", archetype: "WSC" }, steps, 1),
+    [{ fastest: 20, median: 20, games: 2 }]);
+  assert.deepEqual(stepTimings(replays, { faction: "usf", mode: "1v1" }, steps, 1), [{ fastest: 1, median: 5, games: 5 }]);
+});
+
 test("bgCpIndex gives own and cumulative command points (prerequisite tiers included), skipping unknown costs", () => {
   const idx = bgCpIndex(gamedata, "usf");
   assert.deepEqual(idx.get("paratrooper squad paradrop"), { cp: 1, total: null }); // 沒有 cp_total → 累計未知，不可假設等於本身

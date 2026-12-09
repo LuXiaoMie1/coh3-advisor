@@ -33,7 +33,8 @@ h1 { margin: 0; font-size: 22px; letter-spacing: .04em; }
 .filters .only-match, .filters .only-replays { display: none; }
 body[data-tab="replays"] .filters .only-replays { display: flex; }
 body[data-tab="replays"] .filters .no-replays { display: none; }
-body[data-tab="match"] .filters .only-match, body[data-tab="advisor"] .filters .only-advisor { display: flex; }
+body[data-tab="match"] .filters .only-match, body[data-tab="advisor"] .filters .only-advisor,
+body[data-tab="replays"] .filters .only-advisor { display: flex; }
 body[data-tab="method"] .filters, body[data-tab="creators"] .filters { display: none; }
 body[data-tab="bg"] .filters .no-replays, body[data-tab="builds"] .filters .band-only { display: none; }
 main { max-width: 1100px; margin: 0 auto; padding: 16px; }

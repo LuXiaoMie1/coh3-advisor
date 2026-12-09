@@ -173,8 +173,10 @@ export function playerBuildOrder(p) {
 
 // 一串開局步驟各自「在抽樣對局裡幾秒做到」：同名步驟第 k 次出現對第 k 次（第三班步兵看第三班的時間）。
 // 回傳與 steps 等長：{fastest, median, games}（秒；games＝有做到這一步的玩家場數），少於 minGames 場為 null。
-export function stepTimings(replays, { faction, mode }, steps, minGames = 3) {
-  const games = sampleGames(replays, { faction, mode }).map(({ player: p }) => {
+// archetype：只算 cohdb 歸在這個開局類型的玩家（標籤是「類型」或「類型 — 後續」）；不給就算全部。
+export function stepTimings(replays, { faction, mode, archetype }, steps, minGames = 3) {
+  const ofType = ({ player: p }) => !archetype || p.archetype === archetype || String(p.archetype || "").startsWith(archetype + " — ");
+  const games = sampleGames(replays, { faction, mode }).filter(ofType).map(({ player: p }) => {
     const byName = new Map();
     for (const e of [...(p.units || []), ...(p.structures || []), ...(p.upgrades || [])].sort((a, b) => a.t - b.t)) {
       if (!byName.has(e.name)) byName.set(e.name, []);

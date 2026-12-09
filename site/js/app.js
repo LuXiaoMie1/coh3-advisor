@@ -68,11 +68,11 @@ function setupFilters() {
   fillSelect("#f-enemy", [["", "（不指定）"], ...enemies.map((f) => [f, FACTIONS[f]])], S.enemy);
   const maps = Object.keys(D.matchstats?.maps?.[S.mode === "all" ? "1v1" : S.mode] || {}).sort((a, b) => mapName(a).localeCompare(mapName(b)));
   fillSelect("#f-map", [["", "（不指定）"], ...maps.map((m) => [m, mapName(m)])], maps.includes(S.map) ? S.map : "");
-  const bgRows = D.replays ? sampleBattlegroups(D.replays.replays, sampleFilter()).filter((x) => x.bg) : [];
+  const bgRows = D.replays ? sampleBattlegroups(D.replays.replays, replayFilter()).filter((x) => x.bg) : [];
   if (!bgRows.some((x) => x.bg === S.bg)) S.bg = "";
   fillSelect("#f-bg", [["", "（全部）"], ...bgRows.map((x) => [x.bg, `${bgName(x.bg, S.faction)}（${x.games}）`])], S.bg);
   for (const k of ["faction", "mode", "band", "enemy", "map", "bg"]) {
-    $("#f-" + k).onchange = (e) => { S[k] = e.target.value; if (k === "mode" || k === "faction") setupFilters(); render(); };
+    $("#f-" + k).onchange = (e) => { S[k] = e.target.value; if (k === "mode" || k === "faction" || k === "enemy") setupFilters(); render(); };
   }
 }
 
@@ -87,11 +87,11 @@ const cpLabel = (c) => !c ? "" : c.total != null ? `・累計 ${c.total} 指揮�
 const cpTitle = (c) => !c ? "" : c.total != null && c.total > c.cp
   ? `；本身 ${c.cp} 點，要先解鎖上層（最便宜的路 ${c.total - c.cp} 點），累計 ${c.total} 點才點得到`
   : `；解鎖要 ${c.cp} 指揮點`;
-// timed：在每一步後面標「實戰範例」抽樣裡高分玩家做到這一步的最快與常見（中位數）遊戲時間
-function stepsHtml(steps, faction, timed = false) {
+// timedFor（開局類型原名）：在每一步後面標「實戰範例」抽樣裡、打這個開局的高分玩家做到這一步的最快與常見（中位數）遊戲時間
+function stepsHtml(steps, faction, timedFor = "") {
   const idx = bgIdx(faction);
   const cps = bgCpIndex(D.gamedata, faction);
-  const times = timed && D.replays ? stepTimings(D.replays.replays, sampleFilter(), steps) : [];
+  const times = timedFor && D.replays ? stepTimings(D.replays.replays, { ...sampleFilter(), archetype: timedFor }, steps) : [];
   return `<ol class="steps">${(steps || []).map((s, i) => {
     const bg = idx.get(String(s.name).toLowerCase());
     const tm = times[i];
@@ -100,7 +100,7 @@ function stepsHtml(steps, faction, timed = false) {
     return bg ? `<li class="bgu">${iconHtml(s.icon)}${tz(s.name)}${when}<span class="bgtag" title="戰鬥群專屬：${esc(bgZh(bg))}${cpTitle(c)}">${esc(bgShort(bg))}${cpLabel(c)}</span></li>` : `<li>${iconHtml(s.icon)}${tz(s.name)}${when}</li>`;
   }).join("")}</ol>`;
 }
-const TIMING_NOTE = "步驟後面的時間＝實戰範例抽樣裡高分玩家做到這一步的遊戲時間（最快／常見），不足 3 人次不標";
+const TIMING_NOTE = "步驟後面的時間＝實戰範例抽樣裡、同模式打這個開局的高分玩家做到這一步的遊戲時間（最快／常見），不足 3 人次不標";
 function bgNeedHtml(steps, faction) {
   const need = requiredBattlegroups(bgIdx(faction), steps);
   return need.length ? `<p class="meta">要照這串步驟，得帶<b>${need.map((n) => esc(bgZh(n.bg))).join("、")}</b>（${need.flatMap((n) => n.units).map(tz).join("、")}是戰鬥群專屬）。</p>` : "";
@@ -119,12 +119,12 @@ function archetypeCard(r, i) {
       ${signed(r.score)} ${confChip(r.confidence)}
       <span class="meta">依 ${num(r.evidence.games)} 場・收縮後勝率 ${pct(r.shrunk)}（陣營平均 ${pct(r.prior)}）</span></div>
     ${cur?.note_zh ? `<p>${esc(cur.note_zh)}</p>` : ""}
-    ${opener ? `<div class="meta">最常見的一種步驟順序（cohdb 開局頁列 ${num(opener.games)} 場；統計範圍與上面分數用的場數不同，不能互相比較。${TIMING_NOTE}）</div>${stepsHtml(opener.steps, a.faction, true)}${bgNeedHtml(opener.steps, a.faction)}` : ""}
+    ${opener ? `<div class="meta">最常見的一種步驟順序（cohdb 開局頁列 ${num(opener.games)} 場；統計範圍與上面分數用的場數不同，不能互相比較。${TIMING_NOTE}）</div>${stepsHtml(opener.steps, a.faction, a.name)}${bgNeedHtml(opener.steps, a.faction)}` : ""}
     <ul class="reasons">${r.reasons.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
     ${cur?.bgs?.length ? `<p class="meta">建議搭配戰鬥群：${cur.bgs.map((b) => esc(bgZh(b))).join("、")}</p>` : ""}
     ${S.mode === "1v1" && cur?.vs?.[S.enemy] ? `<p class="meta">對${FACTIONS[S.enemy]}：${esc(cur.vs[S.enemy])}</p>` : ""}
     <details><summary>變體、後續發展、科技路線、ELO 分層</summary>
-      ${(a.openers || []).slice(1).map((o) => `<div class="meta" style="margin-top:8px">${esc(OPENER_LABEL(o.label))}（${num(o.games)} 場）</div>${stepsHtml(o.steps, a.faction, true)}`).join("")}
+      ${(a.openers || []).slice(1).map((o) => `<div class="meta" style="margin-top:8px">${esc(OPENER_LABEL(o.label))}（${num(o.games)} 場）</div>${stepsHtml(o.steps, a.faction, a.name)}`).join("")}
       ${(a.followups || []).length ? `<div class="meta" style="margin-top:10px">常見後續（開局之後）</div>` + a.followups.map((f) => `${stepsHtml(f.steps, a.faction)}<div class="meta">${num(f.games)} 場</div>`).join("") : ""}
       ${(a.tech_paths || []).length ? `<table style="margin-top:10px"><tr><th>科技路線</th><th class="num">場數</th><th class="num">占比</th></tr>
         ${a.tech_paths.map((t) => `<tr><td>${t.path.map(tz).join(" → ")}</td><td class="num">${num(t.games)}</td><td class="num">${pct(t.share)}</td></tr>`).join("")}</table>` : ""}
@@ -278,6 +278,8 @@ const bgName = (short, faction) => (short ? bgData(short, faction)?.name_zh || T
 const clock = (t) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
 const SIDE_ZH = { true: "勝", false: "敗", null: "勝負不明" };
 const sampleFilter = () => ({ faction: S.faction, mode: S.mode });
+// 實戰範例頁另外依敵方陣營篩（對手裡有該陣營的對局）
+const replayFilter = () => ({ ...sampleFilter(), enemy: S.enemy });
 
 // 圖示對照在 replays.json 的 icons[陣營][事件原名]（同名單位各陣營圖不同）
 function timedSteps(events, faction, tagOf) {
@@ -324,13 +326,13 @@ function sampleNote(games) {
 
 function viewReplays() {
   if (!D.replays) return `<p class="empty">尚無實戰範例資料（site/data/replays.json）。</p>`;
-  const all = sampleGames(D.replays.replays, sampleFilter());
-  const rows = sampleBattlegroups(D.replays.replays, sampleFilter());
-  const games = sampleGames(D.replays.replays, { ...sampleFilter(), bg: S.bg || undefined }).filter((g) => !S.bg || g.player.battlegroup === S.bg);
+  const all = sampleGames(D.replays.replays, replayFilter());
+  const rows = sampleBattlegroups(D.replays.replays, replayFilter());
+  const games = sampleGames(D.replays.replays, { ...replayFilter(), bg: S.bg || undefined }).filter((g) => !S.bg || g.player.battlegroup === S.bg);
   const SHOW = 40;
   const known = (D.gamedata?.battlegroups || []).filter((b) => b.faction === S.faction).map((b) => stripBg(b.cohdb_name || b.name_en));
   const unseen = known.filter((k) => !rows.some((x) => stripBg(x.bg) === k));
-  return `<div class="card"><div class="row"><h3>${FACTIONS[S.faction]}・${MODES[S.mode]}：高分對局裡帶了哪些戰鬥群</h3></div>
+  return `<div class="card"><div class="row"><h3>${FACTIONS[S.faction]}・${MODES[S.mode]}${S.enemy ? `・對手有${FACTIONS[S.enemy]}` : ""}：高分對局裡帶了哪些戰鬥群</h3></div>
       <p class="meta">這是<b>抽樣</b>，不是全站統計：從 cohdb 排行榜前段玩家與他們團戰隊友、對手的最近對局抓來的。${sampleNote(all)}場數少的戰鬥群，勝敗只能當參考。</p>
       ${rows.length ? `<table><tr><th>戰鬥群</th><th class="num">出場</th><th class="num">勝–敗</th><th></th></tr>
         ${rows.map((x) => `<tr${(x.bg || "") === S.bg && S.bg ? ' style="font-weight:600"' : ""}><td>${esc(bgName(x.bg, S.faction))}</td><td class="num">${x.games}</td><td class="num">${x.wins}–${x.decided - x.wins}</td>
