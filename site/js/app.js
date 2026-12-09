@@ -76,7 +76,7 @@ function setupFilters() {
 const bgIdx = (faction) => bgUnitIndex(D.gamedata, faction);
 const bgShort = (name) => bgZh(name).replace(/戰鬥群$/, "");
 // 步驟圖示：site/img/<icon>.webp（scripts/fetch_icons.py 下載）；沒有檔案時圖會自己移除，只剩文字
-const iconHtml = (icon) => /^[a-z0-9_]+(\/[a-z0-9_]+)*$/.test(icon || "")
+const iconHtml = (icon) => /^[a-z0-9_-]+(\/[a-z0-9_-]+)*$/.test(icon || "")
   ? `<img class="ico" src="img/${icon}.webp" alt="" loading="lazy" onerror="this.remove()">` : "";
 // 指揮點標籤：科技樹要從上層一路點下來，所以標「累計」（連同必須先解鎖的上層、走最便宜的路）
 const cpLabel = (c) => !c ? "" : c.total != null ? `・累計 ${c.total} 指揮點` : `・本身 ${c.cp} 指揮點`;

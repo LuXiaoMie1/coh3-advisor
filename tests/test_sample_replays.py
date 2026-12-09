@@ -193,6 +193,14 @@ class IconsTest(unittest.TestCase):
             self.assertTrue((Path(d) / "x" / "new.webp").exists())
             self.assertFalse(any("have" in u for u in asked))
 
+    def test_save_icons_keeps_hyphenated_names(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            saved, failed = s.save_icons({f"/assets/races/afrika_corps/abilities/anti-tank_barrage-{H}.webp"},
+                                         Path(d), lambda url: RIFF_WEBP)
+            self.assertEqual((saved, failed), (1, []))
+            self.assertTrue((Path(d) / "afrika_corps" / "abilities" / "anti-tank_barrage.webp").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

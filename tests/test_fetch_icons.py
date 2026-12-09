@@ -34,6 +34,13 @@ class IconUrlsTest(unittest.TestCase):
         html = '<img src="/assets/races/../../evil-0123456789abcdef0123.webp">'
         self.assertEqual(fetch_icons.icon_urls(html), {})
 
+    def test_keeps_icon_names_with_hyphens(self):
+        html = '<img src="/assets/races/american/abilities/155mm_off-map-0123456789abcdef0123.webp">'
+        self.assertEqual(fetch_icons.icon_urls(html), {
+            "american/abilities/155mm_off-map":
+                "https://cohdb.com/assets/races/american/abilities/155mm_off-map-0123456789abcdef0123.webp",
+        })
+
     def test_is_webp_checks_the_file_signature(self):
         self.assertTrue(fetch_icons.is_webp(b"RIFF\x10\x00\x00\x00WEBPVP8 "))
         self.assertFalse(fetch_icons.is_webp(b"<!DOCTYPE html>"))

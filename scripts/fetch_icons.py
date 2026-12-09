@@ -22,7 +22,7 @@ from pathlib import Path
 from import_cohdb import BASE, DELAY_SECONDS, TIMEOUT_SECONDS, USER_AGENT, icon_key
 
 IMG_SRC_RE = re.compile(r'<img\b[^>]*?\bsrc="(/assets/(?:races|legacy)/[^"?#]+)"')
-SAFE_KEY_RE = re.compile(r"^[a-z0-9_]+(/[a-z0-9_]+)*$")
+SAFE_KEY_RE = re.compile(r"^[a-z0-9_-]+(/[a-z0-9_-]+)*$")
 
 
 def icon_urls(html: str) -> dict[str, str]:
