@@ -109,6 +109,7 @@
 - ✓ 2026-12-09 實戰範例補齊 cohdb 有記的全部（使用者問：發武器的時間有沒有、還漏什麼）：①出兵順序改「出兵、建築與升級順序」，併入 cohdb 整個升級列（全軍研發如手榴彈／BAR、碉堡與小型陣地、載具加裝、部分主動技能；取代先前只收 `^Construct |Bunker$` 的規則），顯示上限 18→30 ②新增「戰鬥群能力使用紀錄」（戰鬥群列的非 Selects 事件，排除 `Player dropped`；`bgAbilityUses`），前 20 次 ③解析器改收所有列的圖示、i18n 收所有升級與能力名。**cohdb 沒記、補不了**：解鎖後才蓋的砲位／陣地建造時間、單位陣亡、佔點、撤退
   - 測試 Python 86、前端 24；本機截圖美軍 1v1 空中戰鬥群正常
   - 已推上線 `1d96c7a`：部署 run 48315162004 第一次失敗（找不到 github-pages 檔案包，同 12/02 的 GitHub 問題），刪掉該次的檔案包再 `gh run rerun --failed` 後成功；線上 advisor.js 含 bgAbilityUses
+- ✓ 2026-12-09 actions 升級的 update job 已驗：手動觸發 run 48320515662（workflow_dispatch），update 與 deploy 每一步皆成功、無 Node 20 警告；資料 commit `78fc5e2` 回 main，線上 replays.json generated_at 2026-12-09T14:21:38Z，共 1,982 場（11/10～12/09），i18n 0 遺漏
 - 仍未做：`afrika_corps/abilities/ambush-tactics` 圖示（等每日抽樣遇到自動補）；curated.json（無來源不可捏造）；手工 build 層
 - □ curated.json 內容：archetype 註記與實況主 build 目前為空（不可無來源捏造）
 - 已知限制：BG 統計只有全模式；英／德／DAK 的 archetype 只有 2–3 個（variant 頁被 robots 禁，只有索引頁數字）
