@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {
   pickEvidence, confidenceOf, scoreArchetypes, rankBattlegroups,
   bgUnitIndex, requiredBattlegroups, sampleGames, sampleBattlegroups, stepTimings, bgCpIndex, rankSampleWinrates,
-  playerBuildOrder,
+  playerBuildOrder, bgAbilityUses,
 } from "../site/js/advisor.js";
 
 const rec = (wins, losses) => ({ wins, losses, games: wins + losses, winrate: wins / (wins + losses) });
@@ -208,6 +208,18 @@ test("stepTimings with archetype only counts players cohdb filed under that open
   assert.deepEqual(stepTimings(replays, { faction: "usf", mode: "1v1" }, steps, 1), [{ fastest: 1, median: 5, games: 5 }]);
 });
 
+test("stepTimings: after only counts what each player did once the earlier step list was finished (follow-ups after the opener)", () => {
+  const replays = [timed("usf", "1v1", [[2, "Engineer Squad"], [10, "Riflemen Squad"], [60, "Riflemen Squad"], [300, "Riflemen Squad"], [400, "M8 Greyhound Armored Car"]])];
+  const opener = [{ name: "Riflemen Squad" }, { name: "Riflemen Squad" }];
+  const followup = [{ name: "M8 Greyhound Armored Car" }, { name: "Riflemen Squad" }, { name: "Riflemen Squad" }, { name: "Engineer Squad" }];
+  assert.deepEqual(stepTimings(replays, { faction: "usf", mode: "1v1", after: opener }, followup, 1), [
+    { fastest: 400, median: 400, games: 1 },
+    { fastest: 300, median: 300, games: 1 },   // the third Riflemen, not the first
+    null,                                        // nobody built a fourth
+    null,                                        // the starting Engineer came before the opener ended
+  ]);
+});
+
 test("bgCpIndex gives own and cumulative command points (prerequisite tiers included), skipping unknown costs", () => {
   const idx = bgCpIndex(gamedata, "usf");
   assert.deepEqual(idx.get("paratrooper squad paradrop"), { cp: 1, total: null }); // 沒有 cp_total → 累計未知，不可假設等於本身
@@ -231,7 +243,7 @@ test("rankSampleWinrates sorts battlegroups with enough decided games by win rat
   assert.deepEqual(few.map((r) => r.bg), ["C"]);
 });
 
-test("playerBuildOrder merges units, structures and building-type upgrades by time, keeps one of each unique tech building", () => {
+test("playerBuildOrder merges units, structures and the whole upgrades row by time, keeps one of each unique tech building", () => {
   const p = {
     units: [{ t: 4, name: "Pioneer Squad" }, { t: 31, name: "Grenadier Squad" }],
     structures: [{ t: 5, name: "Construct Infanterie Kompanie" }, { t: 301, name: "Construct Panzergrenadier Kompanie" },
@@ -242,6 +254,7 @@ test("playerBuildOrder merges units, structures and building-type upgrades by ti
     [4, "Pioneer Squad", undefined],
     [5, "Construct Infanterie Kompanie", "Infanterie Kompanie"],
     [31, "Grenadier Squad", undefined],
+    [144, "Infanterie Officer Quarters", undefined],
     [301, "Construct Panzergrenadier Kompanie", "Panzergrenadier Kompanie"],
     [400, "Rapid Fortifications", undefined],
     [420, "Rapid Fortifications", undefined],
@@ -249,4 +262,11 @@ test("playerBuildOrder merges units, structures and building-type upgrades by ti
     [600, "Construct Resource Cache", "Resource Cache"],
   ]);
   assert.deepEqual(playerBuildOrder({}), []);
+});
+
+test("bgAbilityUses lists battlegroup abilities actually used, without unlocks and disconnect markers", () => {
+  const p = { bg_picks: [{ t: 11, name: "Selects Airborne Battlegroup" }, { t: 300, name: "P-47 Strafing Run" },
+    { t: 250, name: "Supply Drop" }, { t: 400, name: "Player dropped" }, { t: 500, name: "P-47 Strafing Run" }] };
+  assert.deepEqual(bgAbilityUses(p).map((e) => [e.t, e.name]), [[250, "Supply Drop"], [300, "P-47 Strafing Run"], [500, "P-47 Strafing Run"]]);
+  assert.deepEqual(bgAbilityUses({}), []);
 });

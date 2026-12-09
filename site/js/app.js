@@ -1,4 +1,4 @@
-import { scoreArchetypes, rankBattlegroups, bgUnitIndex, requiredBattlegroups, sampleGames, sampleBattlegroups, stepTimings, bgCpIndex, rankSampleWinrates, playerBuildOrder, MIN_SAMPLE } from "./advisor.js";
+import { scoreArchetypes, rankBattlegroups, bgUnitIndex, requiredBattlegroups, sampleGames, sampleBattlegroups, stepTimings, bgCpIndex, rankSampleWinrates, playerBuildOrder, bgAbilityUses, MIN_SAMPLE } from "./advisor.js";
 
 const FACTIONS = { usf: "美軍", british: "英軍", wehrmacht: "國防軍", dak: "非洲軍團" };
 const ALLY = new Set(["usf", "british"]);
@@ -88,10 +88,10 @@ const cpTitle = (c) => !c ? "" : c.total != null && c.total > c.cp
   ? `；本身 ${c.cp} 點，要先解鎖上層（最便宜的路 ${c.total - c.cp} 點），累計 ${c.total} 點才點得到`
   : `；解鎖要 ${c.cp} 指揮點`;
 // timedFor（開局類型原名）：在每一步後面標「實戰範例」抽樣裡、打這個開局的高分玩家做到這一步的最快與常見（中位數）遊戲時間
-function stepsHtml(steps, faction, timedFor = "") {
+function stepsHtml(steps, faction, timedFor = "", after = null) {
   const idx = bgIdx(faction);
   const cps = bgCpIndex(D.gamedata, faction);
-  const times = timedFor && D.replays ? stepTimings(D.replays.replays, { ...sampleFilter(), archetype: timedFor }, steps) : [];
+  const times = timedFor && D.replays ? stepTimings(D.replays.replays, { ...sampleFilter(), archetype: timedFor, after }, steps) : [];
   return `<ol class="steps">${(steps || []).map((s, i) => {
     const bg = idx.get(String(s.name).toLowerCase());
     const tm = times[i];
@@ -125,7 +125,7 @@ function archetypeCard(r, i) {
     ${S.mode === "1v1" && cur?.vs?.[S.enemy] ? `<p class="meta">對${FACTIONS[S.enemy]}：${esc(cur.vs[S.enemy])}</p>` : ""}
     <details><summary>變體、後續發展、科技路線、ELO 分層</summary>
       ${(a.openers || []).slice(1).map((o) => `<div class="meta" style="margin-top:8px">${esc(OPENER_LABEL(o.label))}（${num(o.games)} 場）</div>${stepsHtml(o.steps, a.faction, a.name)}`).join("")}
-      ${(a.followups || []).length ? `<div class="meta" style="margin-top:10px">常見後續（開局之後）</div>` + a.followups.map((f) => `${stepsHtml(f.steps, a.faction)}<div class="meta">${num(f.games)} 場</div>`).join("") : ""}
+      ${(a.followups || []).length ? `<div class="meta" style="margin-top:10px">常見後續（開局之後；時間只算每位玩家做完上面最常見那串步驟之後的出兵）</div>` + a.followups.map((f) => `${stepsHtml(f.steps, a.faction, a.name, opener?.steps)}<div class="meta">${num(f.games)} 場</div>`).join("") : ""}
       ${(a.tech_paths || []).length ? `<table style="margin-top:10px"><tr><th>科技路線</th><th class="num">場數</th><th class="num">占比</th></tr>
         ${a.tech_paths.map((t) => `<tr><td>${t.path.map(tz).join(" → ")}</td><td class="num">${num(t.games)}</td><td class="num">${pct(t.share)}</td></tr>`).join("")}</table>` : ""}
       <table style="margin-top:10px"><tr><th>模式</th><th class="num">整體</th>${Object.entries(BANDS).filter(([b]) => b !== "all").map(([, v]) => `<th class="num">${v}</th>`).join("")}</tr>
@@ -299,19 +299,21 @@ function gameCard(g) {
   const picks = (p.bg_picks || []).filter((e) => e.name.startsWith("Selects ")).map((e) => ({ ...e, label: e.name.slice(8) }));
   const chosenAt = picks.find((e) => / Battlegroup$/.test(e.label));
   const abilities = picks.filter((e) => e !== chosenAt);
+  const uses = bgAbilityUses(p);
   return `<article class="card">
     <div class="row"><h3>${esc(p.name)}</h3>${rank ? `<span class="conf high" title="cohdb 預設排行榜（美軍 1v1）">美軍 1v1 榜第 ${rank.rank} 名</span>` : ""}
       <span class="score ${g.won === false ? "neg" : "pos"}">${SIDE_ZH[g.won]}</span>
       <span class="meta">對局當時 ELO ${num(p.elo)}・${esc(r.date)}・${esc(r.mode)}・${tz(r.map)}・${esc(r.duration)}・版本 ${esc(r.patch)}</span></div>
     <div class="meta">對手：${g.opponents.map((o) => `${FACTIONS[o.faction]} ${esc(o.name)}（${esc(bgName(o.battlegroup, o.faction))}）`).join("、")}</div>
     <p>戰鬥群：<b>${esc(bgName(p.battlegroup, p.faction))}</b>${chosenAt ? `（${clock(chosenAt.t)} 選定）` : ""}${p.archetype ? `・cohdb 把這場歸為 ${tz(p.archetype)}` : ""}</p>
-    ${build.length ? `<div class="meta">出兵與建築順序（前 ${Math.min(build.length, 18)} 步，共 ${build.length} 步；前面是遊戲時間）</div>${timedSteps(build.slice(0, 18), p.faction)}` : `<p class="meta">這場沒有出兵紀錄。</p>`}
+    ${build.length ? `<div class="meta">出兵、建築與升級順序（前 ${Math.min(build.length, 30)} 步，共 ${build.length} 步；前面是遊戲時間。升級含全軍研發、碉堡與小型陣地、載具加裝）</div>${timedSteps(build.slice(0, 30), p.faction)}` : `<p class="meta">這場沒有出兵紀錄。</p>`}
     ${abilities.length ? `<div class="meta" style="margin-top:8px">戰鬥群科技樹解鎖順序（時間是在科技樹點選解鎖的時間；陣地、建築這類解鎖後還要另外蓋的，cohdb 不記實際蓋下去的時間。標籤是科技樹的哪一邊與這一步本身花的指揮點；上層要先點，會出現在前面）</div>${timedSteps(abilities, p.faction, (e) => {
       const br = branchOf(e.label);
       if (!br) return "";
       const cp = br.upgrades.find((u) => u.name_en?.toLowerCase() === e.label.toLowerCase())?.cp;
       return (br.name_zh || br.name_en) + (cp != null ? `・${cp} 指揮點` : "");
     })}` : ""}
+    ${uses.length ? `<div class="meta" style="margin-top:8px">戰鬥群能力使用紀錄（呼叫空襲、偵察、空投等，每用一次一筆；前 ${Math.min(uses.length, 20)} 次，共 ${uses.length} 次）</div>${timedSteps(uses.slice(0, 20), p.faction)}` : ""}
     <p class="meta"><a href="${esc(r.url)}/builds" rel="noopener">在 cohdb 看這場的完整時間軸</a></p>
   </article>`;
 }

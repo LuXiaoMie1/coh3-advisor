@@ -151,8 +151,6 @@ export function rankSampleWinrates(rows, minDecided = 5) {
   };
 }
 
-// cohdb 把一部分建築放在「升級」列（國防軍各種碉堡、英軍野戰醫院／資源補給站）
-const BUILDING_UPGRADE = /^Construct |Bunker$/;
 // 每個陣營只能有一座的科技建築：cohdb 會把取消後重新放置記成第二筆，只留第一次
 const UNIQUE_BUILDINGS = new Set([
   "Construct Barracks", "Construct Weapon Support Center", "Construct Motor Pool", "Construct Tank Depot",
@@ -161,10 +159,11 @@ const UNIQUE_BUILDINGS = new Set([
   "Construct Light Support Kompanie", "Construct Mechanized Kompanie", "Construct Panzerarmee Kommand",
 ]);
 
-// 實戰範例一位玩家的出兵與建築順序：單位＋建築＋升級列裡的建築，依時間排；label＝去掉 "Construct " 的顯示名
+// 實戰範例一位玩家的出兵、建築與升級順序：單位＋建築＋cohdb 的整個「升級」列，依時間排；label＝去掉 "Construct " 的顯示名。
+// 「升級」列是混的：全軍研發（手榴彈、BAR）、碉堡與小型陣地、載具加裝、部分主動技能，全部照列。
 export function playerBuildOrder(p) {
   const seen = new Set();
-  const builds = [...(p.structures || []), ...(p.upgrades || []).filter((e) => BUILDING_UPGRADE.test(e.name))]
+  const builds = [...(p.structures || []), ...(p.upgrades || [])]
     .sort((a, b) => a.t - b.t)
     .filter((e) => !UNIQUE_BUILDINGS.has(e.name) || (!seen.has(e.name) && seen.add(e.name)))
     .map((e) => (e.name.startsWith("Construct ") ? { ...e, label: e.name.slice(10) } : e));
@@ -173,8 +172,14 @@ export function playerBuildOrder(p) {
 
 // 一串開局步驟各自「在抽樣對局裡幾秒做到」：同名步驟第 k 次出現對第 k 次（第三班步兵看第三班的時間）。
 // 回傳與 steps 等長：{fastest, median, games}（秒；games＝有做到這一步的玩家場數），少於 minGames 場為 null。
+// 戰鬥群能力的實際使用（呼叫空襲、空投…每用一次一筆）：戰鬥群列裡不是「Selects」解鎖、也不是斷線標記的事件
+export function bgAbilityUses(p) {
+  return (p.bg_picks || []).filter((e) => !e.name.startsWith("Selects ") && e.name !== "Player dropped").sort((a, b) => a.t - b.t);
+}
+
 // archetype：只算 cohdb 歸在這個開局類型的玩家（標籤是「類型」或「類型 — 後續」）；不給就算全部。
-export function stepTimings(replays, { faction, mode, archetype }, steps, minGames = 3) {
+// after：這串步驟接在哪一串之後（常見後續接在開局之後）：每位玩家只算他做完那一串最後一步之後的事件。
+export function stepTimings(replays, { faction, mode, archetype, after }, steps, minGames = 3) {
   const ofType = ({ player: p }) => !archetype || p.archetype === archetype || String(p.archetype || "").startsWith(archetype + " — ");
   const games = sampleGames(replays, { faction, mode }).filter(ofType).map(({ player: p }) => {
     const byName = new Map();
@@ -184,6 +189,14 @@ export function stepTimings(replays, { faction, mode, archetype }, steps, minGam
     }
     return byName;
   });
+  if (after?.length) {
+    const upto = new Map();
+    const prior = after.map((s) => { const k = upto.get(s.name) || 0; upto.set(s.name, k + 1); return [s.name, k]; });
+    for (const g of games) {
+      const cut = Math.max(-1, ...prior.map(([name, k]) => g.get(name)?.[k] ?? -1));
+      for (const [name, ts] of g) g.set(name, ts.filter((t) => t > cut));
+    }
+  }
   const seen = new Map();
   return (steps || []).map((s) => {
     const k = seen.get(s.name) || 0;

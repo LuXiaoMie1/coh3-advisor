@@ -69,6 +69,18 @@ def translate(text, official, overrides):
     zh = _lookup(text, official, overrides)
     if zh:
         return zh
+    # cohdb 不認得的地圖寫成「UNKNOWN ((2) 名稱)」或「UNKNOWN (雜湊:人數)」
+    m = re.match(r"^UNKNOWN \((?:\(\d\) )?(.+)\)$", text)
+    if m:
+        inner = m.group(1)
+        if re.fullmatch(r"[0-9a-f]{32}:\d", inner):
+            return "cohdb 未收錄的地圖"
+        return translate(inner, official, overrides) or f"{inner}（cohdb 未收錄的地圖）"
+    # 「Unlock X Production」：官方沒有整句時讀成「解鎖X生產」，不要拆成三段用箭頭接
+    m = re.match(r"^Unlock (.+?)( Production)?$", text)
+    if m:
+        inner = translate(m.group(1), official, overrides)
+        return f"解鎖{inner}{'生產' if m.group(2) else ''}" if inner else None
     parts = SEP.split(text)
     if len(parts) > 1:
         zs = [translate(p, official, overrides) for p in parts]
@@ -95,7 +107,7 @@ def collect_strings(cohdb):
 
 
 def collect_replay_strings(replays):
-    """replays.json 裡畫面會顯示的名稱：地圖、分類、單位、建築（含升級列裡的建築）、戰鬥群能力（去掉動作前綴）。
+    """replays.json 裡畫面會顯示的名稱：地圖、分類、單位、建築、升級、戰鬥群能力的解鎖與使用（去掉動作前綴）。
     戰鬥群名稱不收：前端用 gamedata.json 的譯名。"""
     s = set()
     for r in replays.get("replays", []):
@@ -104,10 +116,8 @@ def collect_replay_strings(replays):
             s.add(p.get("archetype"))
             s.update(e["name"] for e in p.get("units", []))
             s.update(re.sub(r"^Construct ", "", e["name"]) for e in p.get("structures", []))
-            # 升級列裡的建築（碉堡、補給站）也顯示在出兵與建築順序，規則同 advisor.js playerBuildOrder
-            s.update(re.sub(r"^Construct ", "", e["name"]) for e in p.get("upgrades", [])
-                     if re.search(r"^Construct |Bunker$", e["name"]))
-            s.update(e["name"][8:] for e in p.get("bg_picks", []) if e["name"].startswith("Selects "))
+            s.update(re.sub(r"^Construct ", "", e["name"]) for e in p.get("upgrades", []))
+            s.update(re.sub(r"^Selects ", "", e["name"]) for e in p.get("bg_picks", []) if e["name"] != "Player dropped")
     return {x for x in s if x}
 
 

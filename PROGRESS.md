@@ -102,6 +102,13 @@
 - ✓ 2026-12-09 步驟時間只算打這個開局的玩家：`stepTimings` 加 `archetype`（玩家的 cohdb 標籤＝「類型」或「類型 — 後續」才算），智慧推薦主開局與變體都帶類型名；仍依陣營＋模式、不足 3 人次不標。前端 22 項（紅→綠）。本機截圖國防軍 1v1 八輪開局時間已遞增（0:03→10:12）。「常見後續」仍沒有時間
 - ✓ 2026-12-09 實戰範例頁加敵方陣營篩選（`replayFilter`；戰鬥群出場表、對局清單、戰鬥群選單的場數都跟著篩）。本機截圖美軍 1v1 對非洲軍團正常
 - → 2026-12-09 actions 升級：checkout v4→v7、setup-python v5→v7、setup-node v4→v7、configure-pages v5→v6、upload-pages-artifact v3→v5、deploy-pages v4→v5（版本用 gh api 查 latest release 確認）。deploy job 由 push 驗證；**update job（每日排程）要等當晚 07:30 UTC 那次才驗得到**，失敗就 revert 該 commit
+  - 已推上線 `e8f23fc`，部署 run 48314326925 成功、無 Node 20 警告（deploy job 已驗；update job 待 12/10 排程驗）
+- ✓ 2026-12-09（使用者：不用問、做到完）舊分支清掉：遠端 `feature/bg-unit-tags`／`replay-samples`／`step-timings`（皆已併入 main）刪除；本機 `backup/home-highelo-wip` 刪除（未合併的 WIP `33daecf`，已被正式版取代；要救從 reflog）
+- ✓ 2026-12-09「常見後續」標時間：`stepTimings` 加 `after`——每位玩家只算他做完最常見開局最後一步之後的事件（先試過「次數接續」，會把開場工兵 0:02 算成後續，改成時間切點）
+- ✓ 2026-12-09 譯名：`Unlock X Production` 讀成「解鎖X生產」（原本拼成「解鎖→X→生產」）；cohdb 不認得的地圖 `UNKNOWN ((2) 名稱)` 顯示「名稱（cohdb 未收錄的地圖）」；`Zone Rouge`→紅區（overrides）。i18n 638 條、0 遺漏
+- ✓ 2026-12-09 實戰範例補齊 cohdb 有記的全部（使用者問：發武器的時間有沒有、還漏什麼）：①出兵順序改「出兵、建築與升級順序」，併入 cohdb 整個升級列（全軍研發如手榴彈／BAR、碉堡與小型陣地、載具加裝、部分主動技能；取代先前只收 `^Construct |Bunker$` 的規則），顯示上限 18→30 ②新增「戰鬥群能力使用紀錄」（戰鬥群列的非 Selects 事件，排除 `Player dropped`；`bgAbilityUses`），前 20 次 ③解析器改收所有列的圖示、i18n 收所有升級與能力名。**cohdb 沒記、補不了**：解鎖後才蓋的砲位／陣地建造時間、單位陣亡、佔點、撤退
+  - 測試 Python 86、前端 24；本機截圖美軍 1v1 空中戰鬥群正常
+- 仍未做：`afrika_corps/abilities/ambush-tactics` 圖示（等每日抽樣遇到自動補）；curated.json（無來源不可捏造）；手工 build 層
 - □ curated.json 內容：archetype 註記與實況主 build 目前為空（不可無來源捏造）
 - 已知限制：BG 統計只有全模式；英／德／DAK 的 archetype 只有 2–3 個（variant 頁被 robots 禁，只有索引頁數字）
 - □ 手工 build 層（從統計起草＋信心等級）

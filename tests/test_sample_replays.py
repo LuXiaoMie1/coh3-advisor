@@ -170,8 +170,10 @@ class IconsTest(unittest.TestCase):
         self.assertEqual(s.parse_builds(self.PAGE)[0]["icons"], {
             "Dingo Light Scout Car": f"/assets/races/british/vehicles/dingo_uk-{H}.webp",
             "Construct Section Command Post": f"/assets/races/british/buildings/hq_uk-{H}.webp",
+            "Grenade Package": f"/assets/races/british/abilities/grenade-{H}.webp",
             "Construct Resource Cache": f"/assets/races/british/buildings/cache_uk-{H}.webp",
-            "Selects Radio Net": f"/assets/common/battlegroups/radio_net-{H}.webp"})
+            "Selects Radio Net": f"/assets/common/battlegroups/radio_net-{H}.webp",
+            "Recon Loiter": f"/assets/common/abilities/recon-{H}.webp"})
 
     def test_merge_collects_icons_per_faction(self):
         icons = {}

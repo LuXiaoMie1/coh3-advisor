@@ -139,8 +139,6 @@ _SECTION_RE = re.compile(
 _ROW_RE = re.compile(r'tracking-wide">\s*(Units|Structures|Upgrades|Battlegroup)\s*</span>')
 _TIP_RE = re.compile(r'data-tooltip-content-value="([^"]*)"')
 _EVENT_RE = re.compile(r"^(\d+):(\d\d)\s*(?:—|&mdash;)\s*(.+)$")
-# Buildings that cohdb lists in the Upgrades row (same rule as playerBuildOrder in site/js/advisor.js)
-BUILDING_UPGRADE_RE = re.compile(r"^Construct |Bunker$")
 _ICON_SRC_RE = re.compile(r'<img\b[^>]*?\bsrc="(/assets/[^"?#]+)"')
 
 
@@ -179,10 +177,7 @@ def parse_builds(page: str) -> list[dict]:
         for j, r in enumerate(rows):
             chunk = sec[r.end(): rows[j + 1].start() if j + 1 < len(rows) else len(sec)]
             entry[ROWS[r.group(1)]] = _events(chunk)
-            # icons only for what the site lists: units, structures, buildings cohdb files under
-            # Upgrades (bunkers, caches) and battlegroup selections
-            keep = {"Upgrades": BUILDING_UPGRADE_RE.search, "Battlegroup": lambda n: n.startswith("Selects ")}
-            entry["icons"].update((n, src) for n, src in _icons(chunk).items() if keep.get(r.group(1), bool)(n))
+            entry["icons"].update(_icons(chunk))  # the site lists every row
         out.append(entry)
     return out
 

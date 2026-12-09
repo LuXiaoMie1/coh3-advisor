@@ -55,7 +55,22 @@ class TranslateTest(unittest.TestCase):
             "bg_picks": [{"t": 4, "name": "Selects Radio Net"}, {"t": 5, "name": "Recon Loiter"}]},
             {"battlegroup": None}]}]}
         self.assertEqual(B.collect_replay_strings(replays), {
-            "Twin Beaches", "Barracks", "Riflemen Squad", "Tank Depot", "Radio Net", "Medical Bunker", "Resource Cache"})
+            "Twin Beaches", "Barracks", "Riflemen Squad", "Tank Depot", "Radio Net", "Medical Bunker", "Resource Cache",
+            "Not Shown", "Recon Loiter"})
+
+    def test_unlock_production_names_read_as_one_phrase(self):
+        d = B.official_dict({"1": "Panther Heavy Tank", "2": "Unlock", "3": "Production"},
+                            {"1": "豹式重型坦克", "2": "解鎖", "3": "生產"})
+        self.assertEqual(B.translate("Unlock Panther Heavy Tank Production", d, {}), "解鎖豹式重型坦克生產")
+        self.assertEqual(B.translate("Unlock Panther Heavy Tank", d, {}), "解鎖豹式重型坦克")
+        self.assertIsNone(B.translate("Unlock Nothing Known Production", d, {}))
+
+    def test_maps_cohdb_does_not_know_keep_their_name_without_the_unknown_wrapper(self):
+        d = B.official_dict({"1": "Day 101"}, {"1": "一零一"})
+        self.assertEqual(B.translate("UNKNOWN ((2) Ansaldo Genova)", d, {}), "Ansaldo Genova（cohdb 未收錄的地圖）")
+        self.assertEqual(B.translate("UNKNOWN (San Marino Hills)", d, {}), "San Marino Hills（cohdb 未收錄的地圖）")
+        self.assertEqual(B.translate("UNKNOWN (Day 101)", d, {}), "一零一")
+        self.assertEqual(B.translate("UNKNOWN (c6ede32c4a1d4a4c818550c0a8915bc5:2)", d, {}), "cohdb 未收錄的地圖")
 
     def test_map_names_match_official_rows_that_carry_a_player_count_prefix(self):
         d = B.official_dict({"1": "(2) Villa Fiore", "2": "(4) Day 101", "3": "Day 101"},
