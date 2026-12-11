@@ -93,6 +93,12 @@ class TeamSeedsTest(unittest.TestCase):
         self.assertEqual(s.team_seeds(replays, visited={9}, limit=3), [4, 6, 3])
 
 
+class BudgetTest(unittest.TestCase):
+    def test_stops_handing_out_work_once_the_deadline_has_passed(self):
+        ticks = iter([0, 10, 20, 30, 40])
+        self.assertEqual(list(s.within_budget(["a", "b", "c", "d"], deadline=25, clock=lambda: next(ticks))), ["a", "b", "c"])
+
+
 class PruneTest(unittest.TestCase):
     def test_keeps_only_recent_matches_newest_first(self):
         replays = [{"replay_id": 1, "date": "2026-11-01"}, {"replay_id": 2, "date": "2026-12-01"},

@@ -129,10 +129,16 @@ const sample = [
     players: [P(7, "usf", 2200, "Special Operations"), P(2, "wehrmacht", 2000, "Terror")] },
 ];
 
-test("sampleGames lists one entry per player of the faction in that mode, highest ELO first", () => {
+test("sampleGames lists one entry per player of the faction in that mode, newest patch then highest ELO first", () => {
   const g = sampleGames(sample, { faction: "usf", mode: "1v1" });
   assert.deepEqual(g.map((x) => [x.replay.replay_id, x.player.player_id, x.won]), [[4, 7, null], [1, 1, false], [2, 1, true]]);
   assert.deepEqual(g[1].opponents.map((p) => p.player_id), [2]);
+});
+
+test("sampleGames puts the newest patch first, then highest ELO within a patch", () => {
+  const g = (id, patch, elo) => ({ replay_id: id, mode: "1v1", date: "2026-12-01", patch, victor: null, players: [P(id, "usf", elo, null)] });
+  const got = sampleGames([g(1, "3.0.2", 2400), g(2, "3.0.6", 1500), g(3, "3.0.10", 1400), g(4, "3.0.6", 1900), g(5, undefined, 2600)], { faction: "usf", mode: "1v1" });
+  assert.deepEqual(got.map((x) => x.replay.replay_id), [3, 4, 2, 1, 5]);
 });
 
 test("sampleGames: mode 'all' keeps every mode, bg narrows to one battlegroup, opponents exclude allies", () => {

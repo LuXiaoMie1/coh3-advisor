@@ -112,6 +112,11 @@
 - ✓ 2026-12-09 actions 升級的 update job 已驗：手動觸發 run 48320515662（workflow_dispatch），update 與 deploy 每一步皆成功、無 Node 20 警告；資料 commit `78fc5e2` 回 main，線上 replays.json generated_at 2026-12-09T14:21:38Z，共 1,982 場（11/10～12/09），i18n 0 遺漏
 - **收工狀態（2026-12-10，使用者：先存起來、明天繼續）**：本機 `main`＝origin/main、工作區乾淨；線上已是最新（含 12/09 全部功能與資料）。測試 Python 86、前端 24 全過。本機 8765 預覽伺服器已停。12/09 列的待辦全部做完，沒有進行到一半的工作；明天接續＝`git pull`（會有每日排程的資料 commit）後等使用者指定新工作，或處理下面「仍未做」
 - 仍未做：`afrika_corps/abilities/ambush-tactics` 圖示（等每日抽樣遇到自動補）；curated.json（無來源不可捏造）；手工 build 層
+- ✓ 2026-12-11（家用機，使用者問：為什麼 ELO 高的在前、看到的是 3.0.2，現在已 3.0.6）已 push（使用者同意），測試 Python 87、前端 25
+  - 實戰範例排序改「新版本在前，同版本 ELO 高的在前」（`advisor.js` `sampleGames`＋`cmpPatch`，標題同步改）。原本純 ELO 排序，舊版本的高分場會排最前
+  - `sample_replays.py` 加 `--budget-minutes`（預設 35）：超時就停止抓、把已抓的存檔。原因：12/11 排程 run 48682061668 cohdb 每個請求約 15 秒，78 場抓了 39 分鐘，45 分鐘上限砍掉後整批沒存（replays.json 停在 12/09）
+  - cohdb 12/11 起「最新版本」變 3.0.6，建築順序頁與戰鬥群頁都顯示「此版本尚無資料」→ `import_cohdb` 報 `index: no archetype links found`，fail-closed 沒覆寫，cohdb.json 留在 3.0.5（12/09）。帶 `?patch=` 的舊版本頁被 robots 禁，不能抓；等 cohdb 累積 3.0.6 資料後會自己恢復。頁首「遊戲版本」讀的是 cohdb.json，所以這段期間仍顯示 3.0.5
+  - 注意：排程整體顯示 success 不代表每個匯入器都成功（continue-on-error），要看 run 的 warning 行 `importer failed: …`
 - □ curated.json 內容：archetype 註記與實況主 build 目前為空（不可無來源捏造）
 - 已知限制：BG 統計只有全模式；英／德／DAK 的 archetype 只有 2–3 個（variant 頁被 robots 禁，只有索引頁數字）
 - □ 手工 build 層（從統計起草＋信心等級）

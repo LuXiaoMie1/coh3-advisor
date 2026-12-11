@@ -341,7 +341,7 @@ function viewReplays() {
           <td>${x.bg ? `<button class="link" data-bg="${esc(x.bg)}">看這個戰鬥群怎麼開</button>` : ""}</td></tr>`).join("")}</table>` : `<p class="empty">這個條件下抽樣裡沒有對局。</p>`}
       ${unseen.length ? `<p class="meta">抽樣裡還沒出現：${unseen.map((k) => esc(bgName(k, S.faction))).join("、")}。</p>` : ""}
       ${S.bg ? `<p><button class="link" data-bg="">← 取消戰鬥群篩選，看全部</button></p>` : ""}</div>
-    <h3 style="margin:18px 0 8px">${S.bg ? esc(bgName(S.bg, S.faction)) + "：" : ""}實際對局（ELO 高的在前${games.length > SHOW ? `，顯示前 ${SHOW} 場，共 ${games.length} 場` : `，共 ${games.length} 場`}）</h3>
+    <h3 style="margin:18px 0 8px">${S.bg ? esc(bgName(S.bg, S.faction)) + "：" : ""}實際對局（新版本在前，同版本 ELO 高的在前${games.length > SHOW ? `，顯示前 ${SHOW} 場，共 ${games.length} 場` : `，共 ${games.length} 場`}）</h3>
     ${games.slice(0, SHOW).map(gameCard).join("") || `<p class="empty">沒有符合的對局。</p>`}`;
 }
 

@@ -15,6 +15,7 @@ import html as htmllib
 import json
 import re
 import sys
+import time
 import urllib.error
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -83,6 +84,14 @@ def team_seeds(replays: list[dict], visited: set[int], limit: int) -> list[int]:
             if p.get("elo") and p["player_id"] not in visited:
                 best[p["player_id"]] = max(best.get(p["player_id"], 0), p["elo"])
     return sorted(best, key=lambda pid: -best[pid])[:limit]
+
+
+def within_budget(items, deadline: float, clock=time.monotonic):
+    """Hand out items until the deadline passes, so a slow source still leaves time to save."""
+    for item in items:
+        if clock() >= deadline:
+            return
+        yield item
 
 
 def prune(replays: list[dict], today: str, days: int) -> list[dict]:
@@ -245,6 +254,8 @@ def main(argv=None) -> int:
     ap.add_argument("--team-players", type=int, default=30, help="extra players walked for 3v3/4v4")
     ap.add_argument("--team-replays", type=int, default=150, help="max 3v3/4v4 replays added per run")
     ap.add_argument("--keep-days", type=int, default=30)
+    ap.add_argument("--budget-minutes", type=float, default=35,
+                    help="stop fetching after this long and save what was fetched (job limit is 45)")
     ap.add_argument("--cache", default=None, help="directory for fetched HTML (optional)")
     ap.add_argument("--img", default="site/img", help="where step icons are saved")
     args = ap.parse_args(argv)
@@ -252,6 +263,7 @@ def main(argv=None) -> int:
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
 
+    deadline = time.monotonic() + args.budget_minutes * 60
     out_path = Path(args.output)
     # Accumulate: matches already saved are kept and not fetched again.
     old = json.loads(out_path.read_text(encoding="utf-8")) if out_path.exists() else {}
@@ -272,7 +284,9 @@ def main(argv=None) -> int:
     def fetch(ids: list[int], label: str) -> None:
         todo = [i for i in dict.fromkeys(ids) if i not in known]
         print(f"{label}: {len(todo)} new replays to fetch", flush=True)
-        for n, rid in enumerate(todo, 1):
+        done = 0
+        for n, rid in enumerate(within_budget(todo, deadline), 1):
+            done = n
             try:
                 rec = parse_replay(get(f"/replays/{rid}"))
                 if not rec:
@@ -286,6 +300,8 @@ def main(argv=None) -> int:
             known[rid] = rec
             if n % 20 == 0:
                 print(f"  {label} {n}/{len(todo)}", flush=True)
+        if done < len(todo):
+            print(f"  {label}: time budget used up after {done}/{len(todo)}; the rest waits for the next run", flush=True)
 
     board = parse_leaderboard(get("/leaderboards"))[: args.players]
     print(f"leaderboard players: {len(board)}", flush=True)
@@ -293,7 +309,7 @@ def main(argv=None) -> int:
 
     # 3v3 / 4v4 are rare in top-1v1 players' lists: walk the strongest players met in team games.
     seeds = team_seeds(list(known.values()), {p["player_id"] for p in board}, args.team_players)
-    team_ids = [m["replay_id"] for pid in seeds for m in player_matches(pid) if m["mode"] in TEAM_MODES]
+    team_ids = [m["replay_id"] for pid in within_budget(seeds, deadline) for m in player_matches(pid) if m["mode"] in TEAM_MODES]
     fetch([i for i in dict.fromkeys(team_ids) if i not in known][: args.team_replays], "team round")
 
     today = datetime.now(timezone.utc).date().isoformat()

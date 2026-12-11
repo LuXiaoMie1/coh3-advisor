@@ -111,7 +111,17 @@ export function requiredBattlegroups(index, steps) {
 const ALLIES = new Set(["usf", "british"]);
 const sideOf = (faction) => (ALLIES.has(faction) ? "allies" : "axis");
 
-// 某陣營在某模式的每一個「玩家×對局」（enemy：只留對手裡有該陣營的對局）：[{replay, player, won(true|false|null), opponents}]，ELO 高的在前。
+// 版本號逐段比數字（"3.0.10" 比 "3.0.6" 新）；沒有版本的排最後。
+function cmpPatch(a, b) {
+  const x = String(a || "0").split("."), y = String(b || "0").split(".");
+  for (let i = 0; i < Math.max(x.length, y.length); i++) {
+    const d = (parseInt(x[i], 10) || 0) - (parseInt(y[i], 10) || 0);
+    if (d) return d;
+  }
+  return 0;
+}
+
+// 某陣營在某模式的每一個「玩家×對局」（enemy：只留對手裡有該陣營的對局）：[{replay, player, won(true|false|null), opponents}]，新版本在前，同版本 ELO 高的在前。
 // bg 傳戰鬥群名（與 replay 內 players[].battlegroup 同一套）時只留帶那個戰鬥群的。
 export function sampleGames(replays, { faction, mode, bg, enemy }) {
   const out = [];
@@ -126,7 +136,7 @@ export function sampleGames(replays, { faction, mode, bg, enemy }) {
       out.push({ replay: r, player: p, won: r.victor ? r.victor === side : null, opponents });
     }
   }
-  return out.sort((a, b) => (b.player.elo || 0) - (a.player.elo || 0) || String(b.replay.date).localeCompare(String(a.replay.date)));
+  return out.sort((a, b) => cmpPatch(b.replay.patch, a.replay.patch) || (b.player.elo || 0) - (a.player.elo || 0) || String(b.replay.date).localeCompare(String(a.replay.date)));
 }
 
 // 抽樣內各戰鬥群的出場數；wins／decided 只算有勝負紀錄的對局。出場多的在前。
