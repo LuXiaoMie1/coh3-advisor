@@ -241,3 +241,52 @@ export function rankBattlegroups(cohdb, faction) {
   }).sort((x, y) =>
     (x.confidence === "none") - (y.confidence === "none") || y.score - x.score || y.games - x.games);
 }
+
+// ---- 戰友對照（site/data/squad.json：幾位固定隊友的對戰紀錄） ----
+// 隊友中某項數值「唯一」最低（或最高）的人；並列就不算任何人墊底。
+function extremeMate(mates, key, sign) {
+  const xs = Object.values(mates).map((p) => [p.id, sign * p[key]]).sort((a, b) => a[1] - b[1]);
+  return xs.length > 1 && xs[0][1] < xs[1][1] ? xs[0][0] : null;
+}
+
+// 至少兩位隊友同隊的對局，新的在前：[{match, team(該隊全部玩家，含路人), mates{id: 玩家}, win, bottom{dmg, deaths}}]
+// kind: "pvp"｜"ai"｜"all"；together: "all"（全員同場）｜"any2"；result: ""｜"win"｜"loss"
+export function squadGames(squad, { kind = "pvp", together = "all", result = "" } = {}) {
+  const out = [];
+  for (const match of squad?.matches || []) {
+    if (kind !== "all" && match.kind !== kind) continue;
+    const byTeam = new Map();
+    for (const p of match.players) if (p.id != null) byTeam.set(p.team, [...(byTeam.get(p.team) || []), p]);
+    const mine = [...byTeam.values()].sort((a, b) => b.length - a.length)[0] || [];
+    if (mine.length < 2 || (together === "all" && mine.length < squad.players.length)) continue;
+    const win = mine[0].win;
+    if (result && win !== (result === "win")) continue;
+    const mates = Object.fromEntries(mine.map((p) => [p.id, p]));
+    out.push({
+      match, team: match.players.filter((p) => p.team === mine[0].team), mates, win,
+      bottom: { dmg: extremeMate(mates, "dmg", 1), deaths: extremeMate(mates, "deaths", -1) },
+    });
+  }
+  return out.sort((a, b) => b.match.start - a.match.start);
+}
+
+const SQUAD_AVG = ["dmg", "kills", "deaths", "sqkill", "sqlost", "vkill", "vlost", "pcap", "plost"];
+// 每位隊友一列：場數、勝場、各項每場平均、kd、apm、佔全隊傷害 share 與「平均分攤」fair、傷害墊底與陣亡最多的次數
+export function squadSummary(games, players) {
+  return players.map(({ id, name }) => {
+    const mine = games.filter((g) => g.mates[id]);
+    const sum = (f) => mine.reduce((s, g) => s + f(g), 0);
+    const n = mine.length;
+    const row = { id, name, games: n, wins: mine.filter((g) => g.win).length };
+    for (const k of SQUAD_AVG) row[k] = n ? sum((g) => g.mates[id][k]) / n : null;
+    const deaths = sum((g) => g.mates[id].deaths), minutes = sum((g) => g.match.duration) / 60;
+    const teamDmg = sum((g) => g.team.reduce((s, p) => s + p.dmg, 0));
+    row.kd = deaths ? sum((g) => g.mates[id].kills) / deaths : null;
+    row.apm = minutes ? sum((g) => g.mates[id].cmds) / minutes : null;
+    row.share = teamDmg ? sum((g) => g.mates[id].dmg) / teamDmg : null;
+    row.fair = n ? sum((g) => 1 / g.team.length) / n : null;
+    row.bottomDmg = mine.filter((g) => g.bottom.dmg === id).length;
+    row.bottomDeaths = mine.filter((g) => g.bottom.deaths === id).length;
+    return row;
+  });
+}

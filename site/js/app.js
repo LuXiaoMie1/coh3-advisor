@@ -1,4 +1,4 @@
-import { scoreArchetypes, rankBattlegroups, bgUnitIndex, requiredBattlegroups, sampleGames, sampleBattlegroups, stepTimings, bgCpIndex, rankSampleWinrates, playerBuildOrder, bgAbilityUses, headerLine, MIN_SAMPLE } from "./advisor.js";
+import { scoreArchetypes, rankBattlegroups, bgUnitIndex, requiredBattlegroups, sampleGames, sampleBattlegroups, stepTimings, bgCpIndex, rankSampleWinrates, playerBuildOrder, bgAbilityUses, headerLine, squadGames, squadSummary, MIN_SAMPLE } from "./advisor.js";
 
 const FACTIONS = { usf: "美軍", british: "英軍", wehrmacht: "國防軍", dak: "非洲軍團" };
 const ALLY = new Set(["usf", "british"]);
@@ -6,10 +6,10 @@ const MODES = { all: "全部模式", "1v1": "1v1", "2v2": "2v2", "3v3": "3v3", "
 const BANDS = { all: "全部 ELO", lt1000: "1000 以下", "1000-1200": "1000–1200", "1200-1400": "1200–1400",
   "1400-1600": "1400–1600", "1600-1800": "1600–1800", "1800+": "1800 以上" };
 const CONF = { high: "信心高", medium: "信心中", low: "弱證據", none: "樣本不足" };
-const TABS = ["advisor", "replays", "match", "builds", "bg", "creators", "method"];
+const TABS = ["advisor", "replays", "match", "builds", "bg", "creators", "squad", "method"];
 
 const D = { cohdb: null, gamedata: null, matchstats: null, curated: null, i18n: null, replays: null };
-const S = { tab: "advisor", faction: "usf", mode: "1v1", band: "all", enemy: "", map: "", bg: "" };
+const S = { tab: "advisor", faction: "usf", mode: "1v1", band: "all", enemy: "", map: "", bg: "", sk: "pvp", st: "all", sr: "" };
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -71,6 +71,10 @@ function setupFilters() {
   const bgRows = D.replays ? sampleBattlegroups(D.replays.replays, replayFilter()).filter((x) => x.bg) : [];
   if (!bgRows.some((x) => x.bg === S.bg)) S.bg = "";
   fillSelect("#f-bg", [["", "（全部）"], ...bgRows.map((x) => [x.bg, `${bgName(x.bg, S.faction)}（${x.games}）`])], S.bg);
+  fillSelect("#f-sk", Object.entries(SQUAD_KINDS), S.sk);
+  fillSelect("#f-st", [["all", "全員同場"], ["any2", "至少兩人同場"]], S.st);
+  fillSelect("#f-sr", [["", "全部"], ["win", "只看勝場"], ["loss", "只看敗場"]], S.sr);
+  for (const k of ["sk", "st", "sr"]) $("#f-" + k).onchange = (e) => { S[k] = e.target.value; render(); };
   for (const k of ["faction", "mode", "band", "enemy", "map", "bg"]) {
     $("#f-" + k).onchange = (e) => { S[k] = e.target.value; if (k === "mode" || k === "faction" || k === "enemy") setupFilters(); render(); };
   }
@@ -252,6 +256,69 @@ function viewCreators() {
     <p class="meta"><a href="${esc(c.source_url)}" rel="noopener">原始來源</a>${c.cohdb_slug ? `・對應 cohdb 類型 ${esc(c.cohdb_slug)}` : ""}</p></div>`).join("");
 }
 
+// ---- 戰友對照 ----
+const SQUAD_KINDS = { pvp: "對玩家（快速配對）", ai: "打電腦（合作）", all: "全部（含自訂）" };
+const fix1 = (x) => (x == null ? "—" : x.toFixed(1));
+// [標題, 欄位, 顯示, 越高越好(true)／越低越好(false)]
+const SQUAD_ROWS = [
+  ["平均傷害", "dmg", (x) => num(Math.round(x)), true],
+  ["佔全隊傷害", "share", pct, true],
+  ["擊殺（人）", "kills", fix1, true],
+  ["陣亡（人）", "deaths", fix1, false],
+  ["殺／亡比", "kd", (x) => x.toFixed(2), true],
+  ["殲滅小隊", "sqkill", fix1, true],
+  ["損失小隊", "sqlost", fix1, false],
+  ["擊毀載具", "vkill", fix1, true],
+  ["損失載具", "vlost", fix1, false],
+  ["佔領據點", "pcap", fix1, true],
+  ["失去據點", "plost", fix1, false],
+  ["每分鐘操作數", "apm", (x) => num(Math.round(x)), true],
+  ["傷害墊底場數", "bottomDmg", num, false],
+  ["陣亡最多場數", "bottomDeaths", num, false],
+];
+const SQUAD_SHOW = 60;
+const clockTime = (sec) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
+const dayTime = (ts) => { const d = new Date(ts * 1000), p = (n) => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+
+function viewSquad() {
+  const players = D.squad?.players || [];
+  if (!players.length) return `<p class="empty">尚無戰友資料。</p>`;
+  const games = squadGames(D.squad, { kind: S.sk, together: S.st, result: S.sr });
+  const rows = squadSummary(games, players);
+  const wins = games.filter((g) => g.win).length;
+  const head = `<p class="meta">${esc(SQUAD_KINDS[S.sk])}・${S.st === "all" ? `${players.length} 人同隊` : "至少兩人同隊"}${S.sr ? (S.sr === "win" ? "・只看勝場" : "・只看敗場") : ""}：
+    共 ${num(games.length)} 場，${wins} 勝 ${games.length - wins} 敗${games.length ? `（勝率 ${pct(wins / games.length)}）` : ""}。資料擷取 ${esc(String(D.squad.meta?.retrieved_at || "").slice(0, 10))}。</p>`;
+  if (!games.length) return head + `<p class="empty">這個條件下沒有對局，換個篩選條件看看。</p>`;
+  // 每一列標出最好（綠）與最差（紅）；有人沒資料或全員相同就不標
+  const mark = (key, better) => {
+    const xs = rows.filter((r) => r.games && r[key] != null).map((r) => r[key]);
+    const hi = Math.max(...xs), lo = Math.min(...xs);
+    return (r) => (xs.length < 2 || hi === lo || !r.games || r[key] == null ? "" : r[key] === (better ? hi : lo) ? " best" : r[key] === (better ? lo : hi) ? " worst" : "");
+  };
+  const worstDmg = Math.max(...rows.map((r) => r.bottomDmg));
+  const verdict = worstDmg ? `傷害墊底最多的是 <b>${rows.filter((r) => r.bottomDmg === worstDmg).map((r) => esc(r.name)).join("、")}</b>（${worstDmg} 場）。` : "";
+  const summary = `<div class="card"><h3>總表（每場平均）</h3><p>${verdict}<span class="meta">綠色是該列最好、紅色最差。「墊底」只在同場的戰友之間比，並列不算。</span></p>
+    <div class="scroll"><table><tr><th>項目</th>${rows.map((r) => `<th class="num">${esc(r.name)}</th>`).join("")}</tr>
+    <tr><td>場數（勝）</td>${rows.map((r) => `<td class="num">${num(r.games)}（${num(r.wins)}）</td>`).join("")}</tr>
+    ${SQUAD_ROWS.map(([label, key, fmt, better]) => { const m = mark(key, better); return `<tr><td>${label}${key === "share" ? `<br><span class="meta">平均分攤是 ${pct(rows.find((r) => r.games)?.fair)}</span>` : ""}</td>${rows.map((r) => `<td class="num${m(r)}">${r.games && r[key] != null ? fmt(r[key]) : "—"}</td>`).join("")}</tr>`; }).join("")}
+    </table></div></div>`;
+  const cell = (g, id) => {
+    const p = g.mates[id];
+    if (!p) return `<td class="num meta">不在場</td>`;
+    const teamDmg = g.team.reduce((s, x) => s + x.dmg, 0);
+    return `<td class="num${g.bottom.dmg === id ? " worst" : ""}">${num(p.dmg)}<span class="meta">（${teamDmg ? pct(p.dmg / teamDmg) : "—"}）</span><br><span class="meta">${FACTIONS[p.faction] || "?"}・${num(p.kills)} 殺 ${num(p.deaths)} 亡</span></td>`;
+  };
+  const list = `<div class="card"><h3>逐場明細${games.length > SQUAD_SHOW ? `（最近 ${SQUAD_SHOW} 場，共 ${games.length} 場）` : ""}</h3>
+    <p class="meta">每格：傷害（佔全隊比例）／陣營・擊殺與陣亡人數。紅色是該場戰友裡傷害最低的人。</p>
+    <div class="scroll"><table><tr><th>時間</th><th>地圖</th><th>人數</th><th>結果</th><th class="num">時長</th>${players.map((p) => `<th class="num">${esc(p.name)}</th>`).join("")}</tr>
+    ${games.slice(0, SQUAD_SHOW).map((g) => `<tr><td>${dayTime(g.match.start)}</td><td>${esc(mapName(g.match.map))}</td><td>${g.match.kind === "pvp" ? `${g.match.size}v${g.match.size}` : `${g.match.size} 人`}</td>
+      <td class="${g.win ? "pos" : "neg"}">${g.win ? "勝" : "敗"}</td><td class="num">${clockTime(g.match.duration)}</td>${players.map((p) => cell(g, p.id)).join("")}</tr>`).join("")}
+    </table></div></div>`;
+  const note = `<p class="meta">資料來自 Relic 官方社群 API 的近期對戰紀錄（每種模式只回最近約 30 場，之後每次更新會累積）。數字是遊戲結算的原始計數：
+    傷害 dmgdone、擊殺 ekills、陣亡 edeaths、小隊 sqkill／sqlost、載具 vkill／vlost、據點 pcap／plost、操作數 totalcmds。傷害低不一定等於拖累，佔點、支援、反裝甲都不會反映在傷害上。</p>`;
+  return head + summary + list + note;
+}
+
 function viewMethod() {
   const m = (x) => x?.meta ? `${esc(x.meta.source)}，擷取時間 ${esc(x.meta.retrieved_at)}${x.meta.patch ? `，版本 ${esc(x.meta.patch)}` : ""}` : "未載入";
   return `<div class="card"><h3>資料來源</h3>
@@ -364,7 +431,7 @@ function sampleBgLine() {
     點名字看這些玩家帶它時實際怎麼出兵、戰鬥群先點哪一邊。<span class="meta">抽樣不是全站統計，場數少時勝敗只能當參考。</span></p>`;
 }
 
-const VIEWS = { advisor: viewAdvisor, replays: viewReplays, match: viewMatch, builds: viewBuilds, bg: viewBg, creators: viewCreators, method: viewMethod };
+const VIEWS = { advisor: viewAdvisor, replays: viewReplays, match: viewMatch, builds: viewBuilds, bg: viewBg, creators: viewCreators, squad: viewSquad, method: viewMethod };
 
 function render() {
   document.body.dataset.tab = S.tab;
@@ -381,6 +448,10 @@ async function main() {
   [D.cohdb, D.gamedata, D.matchstats, D.curated, D.i18n, D.replays] = await Promise.all(["cohdb", "gamedata", "matchstats", "curated", "i18n", "replays"].map(loadJson));
   const missing = Object.entries(D).filter(([, v]) => !v).map(([k]) => k);
   if (missing.length) { $("#warn").hidden = false; $("#warn").textContent = `部分資料未載入：${missing.join("、")}。相關分頁會顯示為空。`; }
+  // 戰友對照是選用資料：沒有 squad.json 就不顯示分頁，也不算「資料未載入」
+  D.squad = await loadJson("squad");
+  $('#tabs [data-tab="squad"]').hidden = !D.squad;
+  if (!D.squad && S.tab === "squad") S.tab = "advisor";
   $("#patch-line").textContent = headerLine(D) || "非官方 Company of Heroes 3 分析工具";
   for (const b of document.querySelectorAll("#tabs button")) b.onclick = () => { S.tab = b.dataset.tab; render(); };
   setupFilters();

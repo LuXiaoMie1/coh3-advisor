@@ -46,6 +46,11 @@ jobs:
         continue-on-error: true
         timeout-minutes: 45
         run: python scripts/sample_replays.py --output site/data/replays.json
+      # 戰友對照：Relic 社群 API 一個請求，併進既有檔累積歷史
+      - name: Fetch squad match history
+        id: squad
+        continue-on-error: true
+        run: python scripts/fetch_squad.py --profiles 276669,251957,63495 --output site/data/squad.json
       - name: Build zh-Hant name table
         id: i18n
         continue-on-error: true
@@ -58,9 +63,9 @@ jobs:
           git diff --cached --quiet || git commit -m "data: daily update $(date -u +%F)"
           git push
       - name: Report importer failures
-        if: steps.cohdb.outcome == 'failure' || steps.matchstats.outcome == 'failure' || steps.gamedata.outcome == 'failure' || steps.replays.outcome == 'failure' || steps.i18n.outcome == 'failure'
+        if: steps.cohdb.outcome == 'failure' || steps.matchstats.outcome == 'failure' || steps.gamedata.outcome == 'failure' || steps.replays.outcome == 'failure' || steps.squad.outcome == 'failure' || steps.i18n.outcome == 'failure'
         run: |
-          echo "::warning::importer failed: cohdb=${{ steps.cohdb.outcome }} matchstats=${{ steps.matchstats.outcome }} gamedata=${{ steps.gamedata.outcome }} replays=${{ steps.replays.outcome }} i18n=${{ steps.i18n.outcome }}"
+          echo "::warning::importer failed: cohdb=${{ steps.cohdb.outcome }} matchstats=${{ steps.matchstats.outcome }} gamedata=${{ steps.gamedata.outcome }} replays=${{ steps.replays.outcome }} squad=${{ steps.squad.outcome }} i18n=${{ steps.i18n.outcome }}"
 
   deploy:
     needs: [update]

@@ -103,3 +103,23 @@
 `Event` = `{"t": 31, "name": "Dingo Light Scout Car"}`（t 為遊戲內秒數；建築名帶 `Construct `，選戰鬥群與能力帶 `Selects `，沒有前綴的 bg_picks 是施放能力）。
 `victor` 為 `allies`／`axis`／`null`；`archetype`、`battlegroup`、`elo` 可能是 `null`。
 `icons[陣營][事件原名]` 是圖示鍵，規則同 `Step.icon`，圖檔在 `site/img/<鍵>.webp`；只收單位、建築與 `Selects ` 事件。
+
+## 5. `site/data/squad.json`（scripts/fetch_squad.py，來源 Relic 社群 API；選用，沒有這個檔就不顯示「戰友對照」分頁）
+
+幾位固定隊友的對戰紀錄。API 只回近期對局（每種模式約 30 場），每次執行以對局 id 併進舊檔累積。
+
+```json
+{
+  "meta": {"source": "coh3-api.reliclink.com", "retrieved_at": "2026-12-12T17:55:00Z", "importer_version": "1"},
+  "players": [{"id": 276669, "name": "LuXiaoMie"}],
+  "matches": [{
+    "id": 94597879, "start": 1797096867, "duration": 921, "kind": "pvp", "size": 4, "map": "oliveto_citra_8p",
+    "players": [{"id": 63495, "team": 1, "faction": "wehrmacht", "win": false, "dmg": 2864, "kills": 40, "deaths": 62,
+                 "sqkill": 2, "sqlost": 4, "vkill": 0, "vlost": 0, "pcap": 4, "plost": 2, "cmds": 593}]
+  }]
+}
+```
+
+`matches` 新的在前；`start` 是 Unix 秒、`duration` 是遊戲內秒數（counters 的 `gt`）。`kind`：`pvp`（matchtype_id 1–4、20–23）、`ai`（其他 AUTOMATCH，合作打電腦，只有一隊回報）、`custom`。`size` 是人數最多那一隊的人數。
+`players` 含該場所有玩家；不在名單內的人 `id` 是 `null`（只留數字算全隊合計，不存名字）。`win` 為 `true`／`false`／`null`。
+計數欄位對應 API 的 counters：`dmg`=dmgdone、`kills`=ekills、`deaths`=edeaths、`sqkill`、`sqlost`、`vkill`、`vlost`、`pcap`、`plost`、`cmds`=totalcmds。

@@ -119,6 +119,12 @@
   - ✓ 2026-12-12 修 cohdb 匯入：12/11、12/12 三次排程都 `index: no archetype links found`。實查只有索引頁 `/build_orders` 是空的（`No build order data available for this patch.`），各開局頁與戰鬥群頁已有 3.0.6 資料。`import_cohdb.py`：索引頁是這句空狀態時丟 `IndexEmpty`，改用既有輸出檔的開局 slug 直接抓開局頁、`index_variants` 寫空陣列；版面壞掉（沒這句話）仍照舊 fail-closed。不請求帶 `?patch=` 的網址（robots 禁）。本機實跑寫出 patch 3.0.6、15 開局、32 戰鬥群；Python 91、前端 25 全過。索引頁恢復後變體會自己回來
   - ✓ 2026-12-12 頁首「遊戲版本」不再只看 cohdb：`advisor.js` `headerLine` 取 cohdb／coh3-data／實戰範例對局裡最新的版本，資料更新取各來源最晚的擷取日；開局統計較舊時加註「開局統計仍是 x.y.z」。前端測試 27 全過
   - 注意：排程整體顯示 success 不代表每個匯入器都成功（continue-on-error），要看 run 的 warning 行 `importer failed: …`
+- → 2026-12-13 新分頁「戰友對照」（使用者要看自己與兩位朋友誰在雷；profile id：LuXiaoMie 276669、LuXiaoLe 251957、Jack449 63495）
+  - ✓ `scripts/fetch_squad.py`＋`tests/test_fetch_squad.py`（11 測試）＋fixture `squad_history.json`：抓 Relic 社群 API `getRecentMatchHistory`，併進既有 `site/data/squad.json` 累積歷史。API 沒有 CORS 標頭，瀏覽器不能直接打，所以用腳本
+  - ✓ `advisor.js` `squadGames`／`squadSummary`＋測試；`app.js` `viewSquad`、篩選（對局類型 sk／同場人數 st／勝敗 sr）、`index.html` 分頁按鈕（沒有 squad.json 時隱藏）、CSS `td.best`／`td.worst`。本機 8765 截圖正常，原首頁不受影響。Python 103、前端 29 全過
+  - 踩到：API 會把同一場對局對每個查詢的 profile 各回一次，`normalize` 要以對局 id 去重（已補測試）。去重後 197 場，三人同隊對玩家 14 場
+  - ✓ 文件：`docs/schema.md` 第 5 節、README 指令
+  - ✓ 2026-12-13 使用者決定：上公開網站。已加進每日排程（`squad` 步驟，continue-on-error，失敗會出現在 warning 行）；排程裡這一步要等下一次排程才驗得到
 - □ curated.json 內容：archetype 註記與實況主 build 目前為空（不可無來源捏造）
 - 已知限制：BG 統計只有全模式；英／德／DAK 的 archetype 只有 2–3 個（variant 頁被 robots 禁，只有索引頁數字）
 - □ 手工 build 層（從統計起草＋信心等級）

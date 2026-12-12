@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {
   pickEvidence, confidenceOf, scoreArchetypes, rankBattlegroups,
   bgUnitIndex, requiredBattlegroups, sampleGames, sampleBattlegroups, stepTimings, bgCpIndex, rankSampleWinrates,
-  playerBuildOrder, bgAbilityUses, headerLine,
+  playerBuildOrder, bgAbilityUses, headerLine, squadGames, squadSummary,
 } from "../site/js/advisor.js";
 
 const rec = (wins, losses) => ({ wins, losses, games: wins + losses, winrate: wins / (wins + losses) });
@@ -293,4 +293,58 @@ test("headerLine：開局資料已是最新版就不加註；沒有任何資料�
     gamedata: { meta: { patch: "3.0.6", retrieved_at: "2026-12-12T00:42:40Z" } },
   }), "遊戲版本 3.0.6・資料更新 2026-12-13");
   assert.equal(headerLine({ cohdb: null, gamedata: null }), "");
+});
+
+// ---- 戰友對照（site/data/squad.json） ----
+const sp = (id, team, win, dmg, kills, deaths, cmds = 0) => ({ id, team, faction: "wehrmacht", win, dmg, kills, deaths, sqkill: 1, sqlost: 2, vkill: 0, vlost: 0, pcap: 4, plost: 1, cmds });
+const SQUAD = {
+  players: [{ id: 1, name: "A" }, { id: 2, name: "B" }, { id: 3, name: "C" }],
+  matches: [
+    // 4v4 敗：三人同隊＋一個路人；A 傷害最低、陣亡最多
+    { id: 10, start: 300, duration: 600, kind: "pvp", size: 4, map: "m", players: [
+      sp(1, 1, false, 1000, 10, 40, 600), sp(2, 1, false, 3000, 30, 20, 300), sp(3, 1, false, 2000, 20, 20, 100), sp(null, 1, false, 4000, 40, 10),
+      sp(null, 0, true, 9000, 90, 10), sp(null, 0, true, 1, 1, 1), sp(null, 0, true, 1, 1, 1), sp(null, 0, true, 1, 1, 1)] },
+    // 3v3 勝：三人同隊；C 傷害最低
+    { id: 11, start: 200, duration: 1200, kind: "pvp", size: 3, map: "m", players: [
+      sp(1, 0, true, 5000, 50, 10, 600), sp(2, 0, true, 3000, 30, 10, 300), sp(3, 0, true, 1000, 10, 10, 100),
+      sp(null, 1, false, 1, 1, 1), sp(null, 1, false, 1, 1, 1), sp(null, 1, false, 1, 1, 1)] },
+    // 2v2 勝：只有 A、B
+    { id: 12, start: 100, duration: 600, kind: "pvp", size: 2, map: "m", players: [
+      sp(1, 0, true, 2000, 20, 10), sp(2, 0, true, 2000, 20, 10), sp(null, 1, false, 1, 1, 1), sp(null, 1, false, 1, 1, 1)] },
+    // 打電腦：三人同隊
+    { id: 13, start: 50, duration: 600, kind: "ai", size: 3, map: "m", players: [sp(1, 0, true, 1, 1, 1), sp(2, 0, true, 1, 1, 1), sp(3, 0, true, 1, 1, 1)] },
+    // 只有 A 一個人：永遠不算
+    { id: 14, start: 40, duration: 600, kind: "pvp", size: 1, map: "m", players: [sp(1, 0, true, 1, 1, 1), sp(null, 1, false, 1, 1, 1)] },
+  ],
+};
+
+test("squadGames：依類型、同場人數、勝敗篩選，單人對局不算", () => {
+  const ids = (f) => squadGames(SQUAD, f).map((g) => g.match.id);
+  assert.deepEqual(ids({ kind: "pvp", together: "all" }), [10, 11]);
+  assert.deepEqual(ids({ kind: "pvp", together: "any2" }), [10, 11, 12]);
+  assert.deepEqual(ids({ kind: "ai", together: "all" }), [13]);
+  assert.deepEqual(ids({ kind: "all", together: "any2" }), [10, 11, 12, 13]);
+  assert.deepEqual(ids({ kind: "pvp", together: "all", result: "loss" }), [10]);
+  assert.deepEqual(ids({ kind: "pvp", together: "any2", result: "win" }), [11, 12]);
+  const g = squadGames(SQUAD, { kind: "pvp", together: "all" })[0];
+  assert.equal(g.win, false);
+  assert.equal(g.team.length, 4);
+  assert.deepEqual(Object.keys(g.mates), ["1", "2", "3"]);
+  assert.equal(g.bottom.dmg, 1);   // 傷害最低的是 A
+  assert.equal(g.bottom.deaths, 1); // 陣亡最多的是 A
+});
+
+test("squadSummary：每人的平均、佔全隊傷害、墊底次數", () => {
+  const rows = squadSummary(squadGames(SQUAD, { kind: "pvp", together: "all" }), SQUAD.players);
+  const [a, b, c] = rows;
+  assert.deepEqual([a.name, a.games, a.wins], ["A", 2, 1]);
+  assert.equal(a.dmg, 3000);                 // (1000+5000)/2
+  assert.equal(c.dmg, 1500);
+  assert.equal(a.kd, 60 / 50);
+  assert.equal(a.apm, 1200 / 30);            // 1200 個指令／30 分鐘
+  assert.equal(a.share, 6000 / 19000);       // 隊伍傷害 10000＋9000
+  assert.equal(a.fair, (1 / 4 + 1 / 3) / 2);
+  assert.deepEqual([a.bottomDmg, b.bottomDmg, c.bottomDmg], [1, 0, 1]);
+  assert.deepEqual([a.bottomDeaths, b.bottomDeaths, c.bottomDeaths], [1, 0, 0]); // 第二場三人陣亡相同，不算誰墊底
+  assert.equal(squadSummary([], SQUAD.players)[0].games, 0);
 });

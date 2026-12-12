@@ -1,0 +1,376 @@
+{
+ "result": {
+  "code": 0,
+  "message": "SUCCESS"
+ },
+ "matchHistoryStats": [
+  {
+   "id": 94597879,
+   "mapname": "oliveto_citra_8p",
+   "matchtype_id": 23,
+   "description": "AUTOMATCH",
+   "startgametime": 1797096867,
+   "completiontime": 1797097846,
+   "matchhistoryreportresults": [
+    {
+     "matchhistory_id": 94597879,
+     "profile_id": 123345,
+     "resulttype": 1,
+     "teamid": 0,
+     "race_id": 203852,
+     "xpgained": 5470,
+     "counters": "{\"abil\":12,\"addonkill\":39,\"blost\":3,\"bprod\":13,\"cabil\":2,\"cflags\":0,\"cpearn\":1,\"dmgdone\":2445,\"edeaths\":33,\"ekills\":42,\"elitekill\":3,\"erein\":18,\"gammaspnt\":0,\"gt\":921,\"inactperiod\":36,\"lowintperiod\":0,\"objdmh\":0,\"pcap\":12,\"plost\":6,\"popmax\":0,\"powearn\":0,\"powmax\":0,\"powspnt\":0,\"precap\":6,\"reqearn\":0,\"reqmax\":0,\"reqspnt\":0,\"sqkill\":3,\"sqlost\":2,\"sqprod\":8,\"structdmg\":0,\"svetrank\":0,\"svetxp\":0,\"totalcmds\":279,\"unitprod\":41,\"upg\":1344,\"vabnd\":0,\"vcap\":0,\"vkill\":0,\"vlost\":0,\"vp0\":0,\"vp1\":0,\"vprod\":0,\"vvetrank\":8,\"vvetxp\":6150,\"wpnpu\":0}",
+     "matchstartdate": 1797096867
+    },
+    {
+     "matchhistory_id": 94597879,
+     "profile_id": 63495,
+     "resulttype": 0,
+     "teamid": 1,
+     "race_id": 137123,
+     "xpgained": 4659,
+     "counters": "{\"abil\":39,\"addonkill\":38,\"blost\":1,\"bprod\":8,\"cabil\":0,\"cflags\":0,\"cpearn\":7,\"dmgdone\":2864,\"edeaths\":62,\"ekills\":40,\"elitekill\":1,\"erein\":30,\"gammaspnt\":0,\"gt\":921,\"inactperiod\":20,\"lowintperiod\":0,\"objdmh\":0,\"pcap\":4,\"plost\":2,\"popmax\":0,\"powearn\":0,\"powmax\":0,\"powspnt\":0,\"precap\":0,\"reqearn\":0,\"reqmax\":0,\"reqspnt\":0,\"sqkill\":2,\"sqlost\":4,\"sqprod\":10,\"structdmg\":0,\"svetrank\":2,\"svetxp\":1500,\"totalcmds\":593,\"unitprod\":49,\"upg\":998,\"vabnd\":0,\"vcap\":0,\"vkill\":0,\"vlost\":0,\"vp0\":0,\"vp1\":0,\"vprod\":1,\"vvetrank\":10,\"vvetxp\":8550,\"wpnpu\":0}",
+     "matchstartdate": 1797096867
+    },
+    {
+     "matchhistory_id": 94597879,
+     "profile_id": 409668,
+     "resulttype": 1,
+     "teamid": 0,
+     "race_id": 129494,
+     "xpgained": 6832,
+     "counters": "{\"abil\":44,\"addonkill\":58,\"blost\":0,\"bprod\":13,\"cabil\":3,\"cflags\":0,\"cpearn\":2,\"dmgdone\":3215,\"edeaths\":44,\"ekills\":55,\"elitekill\":-3,\"erein\":32,\"gammaspnt\":0,\"gt\":921,\"inactperiod\":22,\"lowintperiod\":0,\"objdmh\":0,\"pcap\":4,\"plost\":1,\"popmax\":0,\"powearn\":0,\"powmax\":0,\"powspnt\":0,\"precap\":2,\"reqearn\":0,\"reqmax\":0,\"reqspnt\":0,\"sqkill\":2,\"sqlost\":2,\"sqprod\":7,\"structdmg\":1,\"svetrank\":0,\"svetxp\":0,\"totalcmds\":1533,\"unitprod\":32,\"upg\":1075,\"vabnd\":0,\"vcap\":0,\"vkill\":0,\"vlost\":0,\"vp0\":0,\"vp1\":0,\"vprod\":1,\"vvetrank\":7,\"vvetxp\":7650,\"wpnpu\":0}",
+     "matchstartdate": 1797096867
+    },
+    {
+     "matchhistory_id": 94597879,
+     "profile_id": 276669,
+     "resulttype": 0,
+     "teamid": 1,
+     "race_id": 137123,
+     "xpgained": 4582,
+     "counters": "{\"abil\":37,\"addonkill\":26,\"blost\":0,\"bprod\":9,\"cabil\":0,\"cflags\":0,\"cpearn\":3,\"dmgdone\":1884,\"edeaths\":49,\"ekills\":28,\"elitekill\":2,\"erein\":28,\"gammaspnt\":0,\"gt\":921,\"inactperiod\":24,\"lowintperiod\":0,\"objdmh\":0,\"pcap\":13,\"plost\":10,\"popmax\":0,\"powearn\":0,\"powmax\":0,\"powspnt\":0,\"precap\":10,\"reqearn\":0,\"reqmax\":0,\"reqspnt\":0,\"sqkill\":2,\"sqlost\":3,\"sqprod\":8,\"structdmg\":0,\"svetrank\":0,\"svetxp\":0,\"totalcmds\":1768,\"unitprod\":42,\"upg\":1645,\"vabnd\":0,\"vcap\":0,\"vkill\":0,\"vlost\":0,\"vp0\":0,\"vp1\":0,\"vprod\":0,\"vvetrank\":10,\"vvetxp\":10400,\"wpnpu\":0}",
+     "matchstartdate": 1797096867
+    },
+    {
+     "matchhistory_id": 94597879,
+     "profile_id": 1411054,
+     "resulttype": 1,
+     "teamid": 0,
+     "race_id": 129494,
+     "xpgained": 7482,
+     "counters": "{\"abil\":51,\"addonkill\":63,\"blost\":0,\"bprod\":8,\"cabil\":2,\"cflags\":0,\"cpearn\":5,\"dmgdone\":3556,\"edeaths\":32,\"ekills\":61,\"elitekill\":-2,\"erein\":27,\"gammaspnt\":0,\"gt\":921,\"inactperiod\":27,\"lowintperiod\":0,\"objdmh\":0,\"pcap\":10,\"plost\":7,\"popmax\":0,\"powearn\":0,\"powmax\":0,\"powspnt\":0,\"precap\":6,\"reqearn\":0,\"reqmax\":0,\"reqspnt\":0,\"sqkill\":2,\"sqlost\":2,\"sqprod\":8,\"structdmg\":0,\"svetrank\":1,\"svetxp\":1100,\"totalcmds\":2514,\"unitprod\":37,\"upg\":1237,\"vabnd\":0,\"vcap\":0,\"vkill\":0,\"vlost\":0,\"vp0\":0,\"vp1\":0,\"vprod\":1,\"vvetrank\":7,\"vvetxp\":6400,\"wpnpu\":0}",
+     "matchstartdate": 1797096867
+    },
+    {
+     "matchhistory_id": 94597879,
+     "profile_id": 1307582,
+     "resulttype": 0,
+     "teamid": 1,
+     "race_id": 198437,
+     "xpgained": 3857,
+     "counters": "{\"abil\":28,\"addonkill\":43,\"blost\":0,\"bprod\":6,\"cabil\":5,\"cflags\":0,\"cpearn\":0,\"dmgdone\":2884,\"edeaths\":36,\"ekills\":40,\"elitekill\":-3,\"erein\":38,\"gammaspnt\":0,\"gt\":921,\"inactperiod\":18,\"lowintperiod\":0,\"objdmh\":0,\"pcap\":4,\"plost\":2,\"popmax\":0,\"powearn\":0,\"powmax\":0,\"powspnt\":0,\"precap\":2,\"reqearn\":0,\"reqmax\":0,\"reqspnt\":0,\"sqkill\":2,\"sqlost\":1,\"sqprod\":8,\"structdmg\":6,\"svetrank\":1,\"svetxp\":500,\"totalcmds\":1381,\"unitprod\":29,\"upg\":166,\"vabnd\":0,\"vcap\":0,\"vkill\":0,\"vlost\":1,\"vp0\":0,\"vp1\":0,\"vprod\":3,\"vvetrank\":7,\"vvetxp\":6900,\"wpnpu\":1}",
+     "matchstartdate": 1797096867
+    },
+    {
+     "matchhistory_id": 94597879,
+     "profile_id": 453219,
+     "resulttype": 1,
+     "teamid": 0,
+     "race_id": 129494,
+     "xpgained": 5293,
+     "counters": "{\"abil\":35,\"addonkill\":37,\"blost\":4,\"bprod\":12,\"cabil\":3,\"cflags\":0,\"cpearn\":0,\"dmgdone\":3195,\"edeaths\":39,\"ekills\":42,\"elitekill\":3,\"erein\":27,\"gammaspnt\":0,\"gt\":921,\"inactperiod\":16,\"lowintperiod\":0,\"objdmh\":0,\"pcap\":6,\"plost\":2,\"popmax\":0,\"powearn\":0,\"powmax\":0,\"powspnt\":0,\"precap\":2,\"reqearn\":0,\"reqmax\":0,\"reqspnt\":0,\"sqkill\":1,\"sqlost\":0,\"sqprod\":7,\"structdmg\":4,\"svetrank\":2,\"svetxp\":2100,\"totalcmds\":1367,\"unitprod\":30,\"upg\":963,\"vabnd\":0,\"vcap\":0,\"vkill\":1,\"vlost\":0,\"vp0\":0,\"vp1\":0,\"vprod\":2,\"vvetrank\":5,\"vvetxp\":5700,\"wpnpu\":0}",
+     "matchstartdate": 1797096867
+    },
+    {
+     "matchhistory_id": 94597879,
+     "profile_id": 251957,
+     "resulttype": 0,
+     "teamid": 1,
+     "race_id": 137123,
+     "xpgained": 4156,
+     "counters": "{\"abil\":29,\"addonkill\":33,\"blost\":2,\"bprod\":9,\"cabil\":0,\"cflags\":0,\"cpearn\":4,\"dmgdone\":2540,\"edeaths\":55,\"ekills\":34,\"elitekill\":1,\"erein\":52,\"gammaspnt\":0,\"gt\":921,\"inactperiod\":26,\"lowintperiod\":0,\"objdmh\":0,\"pcap\":4,\"plost\":2,\"popmax\":0,\"powearn\":0,\"powmax\":0,\"powspnt\":0,\"precap\":4,\"reqearn\":0,\"reqmax\":0,\"reqspnt\":0,\"sqkill\":0,\"sqlost\":0,\"sqprod\":6,\"structdmg\":0,\"svetrank\":0,\"svetxp\":0,\"totalcmds\":1540,\"unitprod\":32,\"upg\":1356,\"vabnd\":0,\"vcap\":0,\"vkill\":0,\"vlost\":0,\"vp0\":0,\"vp1\":0,\"vprod\":0,\"vvetrank\":8,\"vvetxp\":7100,\"wpnpu\":0}",
+     "matchstartdate": 1797096867
+    }
+   ]
+  },
+  {
+   "id": 77561818,
+   "mapname": "gothic_line_8p",
+   "matchtype_id": 22,
+   "description": "AUTOMATCH",
+   "startgametime": 1782741540,
+   "completiontime": 1782741880,
+   "matchhistoryreportresults": [
+    {
+     "matchhistory_id": 77561818,
+     "profile_id": 251957,
+     "resulttype": 1,
+     "teamid": 0,
+     "race_id": 198437,
+     "xpgained": 1281,
+     "counters": "{\"abil\":3,\"addonkill\":14,\"blost\":0,\"bprod\":5,\"cabil\":0,\"cflags\":0,\"cpearn\":1,\"dmgdone\":746,\"edeaths\":1,\"ekills\":13,\"elitekill\":-1,\"erein\":0,\"gammaspnt\":0,\"gt\":315,\"inactperiod\":22,\"lowintperiod\":0,\"objdmh\":0,\"pcap\":5,\"plost\":0,\"popmax\":0,\"powearn\":0,\"powmax\":0,\"powspnt\":0,\"precap\":2,\"reqearn\":0,\"reqmax\":0,\"reqspnt\":0,\"sqkill\":0,\"sqlost\":0,\"sqprod\":3,\"structdmg\":0,\"svetrank\":0,\"svetxp\":0,\"totalcmds\":578,\"unitprod\":11,\"upg\":127,\"vabnd\":0,\"vcap\":0,\"vkill\":0,\"vlost\":0,\"vp0\":0,\"vp1\":0,\"vprod\":1,\"vvetrank\":1,\"vvetxp\":900,\"wpnpu\":0}",
+     "matchstartdate": 1782741540
+    },
+    {
+     "matchhistory_id": 77561818,
+     "profile_id": 1084383,
+     "resulttype": 0,
+     "teamid": 1,
+     "race_id": 129494,
+     "xpgained": 1256,
+     "counters": "{\"abil\":6,\"addonkill\":9,\"blost\":0,\"bprod\":4,\"cabil\":0,\"cflags\":0,\"cpearn\":1,\"dmgdone\":512,\"edeaths\":7,\"ekills\":10,\"elitekill\":1,\"erein\":10,\"gammaspnt\":0,\"gt\":315,\"inactperiod\":41,\"lowintperiod\":0,\"objdmh\":0,\"pcap\":5,\"plost\":0,\"popmax\":0,\"powearn\":0,\"powmax\":0,\"powspnt\":0,\"precap\":0,\"reqearn\":0,\"reqmax\":0,\"reqspnt\":0,\"sqkill\":1,\"sqlost\":1,\"sqprod\":4,\"structdmg\":0,\"svetrank\":0,\"svetxp\":0,\"totalcmds\":311,\"unitprod\":21,\"upg\":250,\"vabnd\":0,\"vcap\":0,\"vkill\":0,\"vlost\":0,\"vp0\":0,\"vp1\":0,\"vprod\":0,\"vvetrank\":0,\"vvetxp\":0,\"wpnpu\":0}",
+     "matchstartdate": 1782741540
+    },
+    {
+     "matchhistory_id": 77561818,
+     "profile_id": 276669,
+     "resulttype": 1,
+     "teamid": 0,
+     "race_id": 137123,
+     "xpgained": 980,
+     "counters": "{\"abil\":4,\"addonkill\":6,\"blost\":0,\"bprod\":4,\"cabil\":0,\"cflags\":0,\"cpearn\":1,\"dmgdone\":444,\"edeaths\":11,\"ekills\":6,\"elitekill\":0,\"erein\":5,\"gammaspnt\":0,\"gt\":315,\"inactperiod\":23,\"lowintperiod\":0,\"objdmh\":0,\"pcap\":5,\"plost\":0,\"popmax\":0,\"powearn\":0,\"powmax\":0,\"powspnt\":0,\"precap\":0,\"reqearn\":0,\"reqmax\":0,\"reqspnt\":0,\"sqkill\":0,\"sqlost\":2,\"sqprod\":5,\"structdmg\":0,\"svetrank\":0,\"svetxp\":0,\"totalcmds\":141,\"unitprod\":22,\"upg\":449,\"vabnd\":0,\"vcap\":0,\"vkill\":0,\"vlost\":0,\"vp0\":0,\"vp1\":0,\"vprod\":1,\"vvetrank\":0,\"vvetxp\":0,\"wpnpu\":0}",
+     "matchstartdate": 1782741540
+    },
+    {
+     "matchhistory_id": 77561818,
+     "profile_id": 841512,
+     "resulttype": 0,
+     "teamid": 1,
+     "race_id": 129494,
+     "xpgained": 1264,
+     "counters": "{\"abil\":5,\"addonkill\":10,\"blost\":0,\"bprod\":5,\"cabil\":2,\"cflags\":0,\"cpearn\":1,\"dmgdone\":820,\"edeaths\":12,\"ekills\":10,\"elitekill\":0,\"erein\":6,\"gammaspnt\":0,\"gt\":315,\"inactperiod\":19,\"lowintperiod\":0,\"objdmh\":0,\"pcap\":4,\"plost\":0,\"popmax\":0,\"powearn\":0,\"powmax\":0,\"powspnt\":0,\"precap\":0,\"reqearn\":0,\"reqmax\":0,\"reqspnt\":0,\"sqkill\":0,\"sqlost\":2,\"sqprod\":4,\"structdmg\":0,\"svetrank\":0,\"svetxp\":0,\"totalcmds\":146,\"unitprod\":17,\"upg\":255,\"vabnd\":0,\"vcap\":0,\"vkill\":0,\"vlost\":1,\"vp0\":0,\"vp1\":0,\"vprod\":1,\"vvetrank\":1,\"vvetxp\":600,\"wpnpu\":0}",
+     "matchstartdate": 1782741540
+    },
+    {
+     "matchhistory_id": 77561818,
+     "profile_id": 63495,
+     "resulttype": 1,
+     "teamid": 0,
+     "race_id": 198437,
+     "xpgained": 1344,
+     "counters": "{\"abil\":13,\"addonkill\":8,\"blost\":0,\"bprod\":3,\"cabil\":0,\"cflags\":0,\"cpearn\":1,\"dmgdone\":753,\"edeaths\":10,\"ekills\":10,\"elitekill\":2,\"erein\":10,\"gammaspnt\":0,\"gt\":315,\"inactperiod\":13,\"lowintperiod\":0,\"objdmh\":0,\"pcap\":5,\"plost\":0,\"popmax\":0,\"powearn\":0,\"powmax\":0,\"powspnt\":0,\"precap\":0,\"reqearn\":0,\"reqmax\":0,\"reqspnt\":0,\"sqkill\":1,\"sqlost\":0,\"sqprod\":4,\"structdmg\":0,\"svetrank\":1,\"svetxp\":500,\"totalcmds\":204,\"unitprod\":16,\"upg\":137,\"vabnd\":0,\"vcap\":0,\"vkill\":1,\"vlost\":0,\"vp0\":0,\"vp1\":0,\"vprod\":1,\"vvetrank\":0,\"vvetxp\":0,\"wpnpu\":0}",
+     "matchstartdate": 1782741540
+    },
+    {
+     "matchhistory_id": 77561818,
+     "profile_id": 841000,
+     "resulttype": 0,
+     "teamid": 1,
+     "race_id": 129494,
+     "xpgained": 285,
+     "counters": "{\"abil\":8,\"addonkill\":1,\"blost\":0,\"bprod\":5,\"cabil\":0,\"cflags\":0,\"cpearn\":1,\"dmgdone\":398,\"edeaths\":12,\"ekills\":1,\"elitekill\":0,\"erein\":12,\"gammaspnt\":0,\"gt\":315,\"inactperiod\":35,\"lowintperiod\":0,\"objdmh\":0,\"pcap\":4,\"plost\":2,\"popmax\":0,\"powearn\":0,\"powmax\":0,\"powspnt\":0,\"precap\":0,\"reqearn\":0,\"reqmax\":0,\"reqspnt\":0,\"sqkill\":0,\"sqlost\":0,\"sqprod\":3,\"structdmg\":0,\"svetrank\":0,\"svetxp\":0,\"totalcmds\":295,\"unitprod\":18,\"upg\":128,\"vabnd\":0,\"vcap\":0,\"vkill\":0,\"vlost\":0,\"vp0\":0,\"vp1\":0,\"vprod\":0,\"vvetrank\":0,\"vvetxp\":0,\"wpnpu\":0}",
+     "matchstartdate": 1782741540
+    }
+   ]
+  },
+  {
+   "id": 77857397,
+   "mapname": "red_ball_express_8p",
+   "matchtype_id": 16,
+   "description": "AUTOMATCH",
+   "startgametime": 1782999645,
+   "completiontime": 1783001033,
+   "matchhistoryreportresults": [
+    {
+     "matchhistory_id": 77857397,
+     "profile_id": 276669,
+     "resulttype": 1,
+     "teamid": 0,
+     "race_id": 198437,
+     "xpgained": 24743,
+     "counters": "{\"abil\":72,\"addonkill\":146,\"blost\":1,\"bprod\":5,\"cabil\":4,\"cflags\":0,\"cpearn\":14,\"dmgdone\":13135,\"edeaths\":84,\"ekills\":162,\"elitekill\":15,\"erein\":57,\"gammaspnt\":0,\"gt\":1362,\"inactperiod\":30,\"lowintperiod\":0,\"objdmh\":0,\"pcap\":7,\"plost\":3,\"popmax\":0,\"powearn\":0,\"powmax\":0,\"powspnt\":0,\"precap\":4,\"reqearn\":0,\"reqmax\":0,\"reqspnt\":0,\"sqkill\":29,\"sqlost\":9,\"sqprod\":12,\"structdmg\":1,\"svetrank\":5,\"svetxp\":7940,\"totalcmds\":2434,\"unitprod\":42,\"upg\":1626,\"vabnd\":0,\"vcap\":0,\"vkill\":7,\"vlost\":2,\"vp0\":0,\"vp1\":0,\"vprod\":4,\"vvetrank\":12,\"vvetxp\":22200,\"wpnpu\":0}",
+     "matchstartdate": 1782999645
+    },
+    {
+     "matchhistory_id": 77857397,
+     "profile_id": 251957,
+     "resulttype": 1,
+     "teamid": 0,
+     "race_id": 198437,
+     "xpgained": 25933,
+     "counters": "{\"abil\":196,\"addonkill\":180,\"blost\":1,\"bprod\":6,\"cabil\":1,\"cflags\":0,\"cpearn\":11,\"dmgdone\":13641,\"edeaths\":49,\"ekills\":200,\"elitekill\":20,\"erein\":41,\"gammaspnt\":0,\"gt\":1362,\"inactperiod\":27,\"lowintperiod\":0,\"objdmh\":0,\"pcap\":12,\"plost\":8,\"popmax\":0,\"powearn\":0,\"powmax\":0,\"powspnt\":0,\"precap\":9,\"reqearn\":0,\"reqmax\":0,\"reqspnt\":0,\"sqkill\":28,\"sqlost\":8,\"sqprod\":11,\"structdmg\":19,\"svetrank\":6,\"svetxp\":8550,\"totalcmds\":1993,\"unitprod\":30,\"upg\":2117,\"vabnd\":0,\"vcap\":0,\"vkill\":6,\"vlost\":3,\"vp0\":0,\"vp1\":0,\"vprod\":6,\"vvetrank\":16,\"vvetxp\":25500,\"wpnpu\":2}",
+     "matchstartdate": 1782999645
+    },
+    {
+     "matchhistory_id": 77857397,
+     "profile_id": 1324233,
+     "resulttype": 1,
+     "teamid": 0,
+     "race_id": 137123,
+     "xpgained": 12611,
+     "counters": "{\"abil\":39,\"addonkill\":61,\"blost\":0,\"bprod\":5,\"cabil\":0,\"cflags\":0,\"cpearn\":7,\"dmgdone\":6636,\"edeaths\":30,\"ekills\":68,\"elitekill\":7,\"erein\":20,\"gammaspnt\":0,\"gt\":1362,\"inactperiod\":28,\"lowintperiod\":0,\"objdmh\":0,\"pcap\":9,\"plost\":3,\"popmax\":0,\"powearn\":0,\"powmax\":0,\"powspnt\":0,\"precap\":5,\"reqearn\":0,\"reqmax\":0,\"reqspnt\":0,\"sqkill\":14,\"sqlost\":0,\"sqprod\":12,\"structdmg\":0,\"svetrank\":6,\"svetxp\":9000,\"totalcmds\":1381,\"unitprod\":52,\"upg\":928,\"vabnd\":0,\"vcap\":0,\"vkill\":5,\"vlost\":0,\"vp0\":0,\"vp1\":0,\"vprod\":3,\"vvetrank\":14,\"vvetxp\":19200,\"wpnpu\":0}",
+     "matchstartdate": 1782999645
+    },
+    {
+     "matchhistory_id": 77857397,
+     "profile_id": 63495,
+     "resulttype": 1,
+     "teamid": 0,
+     "race_id": 137123,
+     "xpgained": 16592,
+     "counters": "{\"abil\":61,\"addonkill\":62,\"blost\":3,\"bprod\":13,\"cabil\":2,\"cflags\":0,\"cpearn\":10,\"dmgdone\":6420,\"edeaths\":67,\"ekills\":57,\"elitekill\":-8,\"erein\":46,\"gammaspnt\":0,\"gt\":1362,\"inactperiod\":20,\"lowintperiod\":0,\"objdmh\":0,\"pcap\":6,\"plost\":3,\"popmax\":0,\"powearn\":0,\"powmax\":0,\"powspnt\":0,\"precap\":1,\"reqearn\":0,\"reqmax\":0,\"reqspnt\":0,\"sqkill\":9,\"sqlost\":8,\"sqprod\":10,\"structdmg\":2,\"svetrank\":4,\"svetxp\":4600,\"totalcmds\":715,\"unitprod\":39,\"upg\":3118,\"vabnd\":0,\"vcap\":0,\"vkill\":6,\"vlost\":3,\"vp0\":0,\"vp1\":0,\"vprod\":3,\"vvetrank\":10,\"vvetxp\":10500,\"wpnpu\":0}",
+     "matchstartdate": 1782999645
+    }
+   ]
+  },
+  {
+   "id": 22562344,
+   "mapname": "day_101_4p",
+   "matchtype_id": 21,
+   "description": "AUTOMATCH",
+   "startgametime": 1714655674,
+   "completiontime": 1714657002,
+   "matchhistoryreportresults": [
+    {
+     "matchhistory_id": 22562344,
+     "profile_id": 725618,
+     "resulttype": 0,
+     "teamid": 0,
+     "race_id": 137123,
+     "xpgained": 6367,
+     "counters": "{\"abil\":77,\"addonkill\":60,\"blost\":3,\"bprod\":11,\"cabil\":10,\"cflags\":0,\"cpearn\":2,\"dmgdone\":4042,\"edeaths\":52,\"ekills\":61,\"elitekill\":1,\"erein\":30,\"gammaspnt\":0,\"gt\":1314,\"inactperiod\":14,\"lowintperiod\":0,\"objdmh\":0,\"pcap\":15,\"plost\":10,\"popmax\":0,\"powearn\":0,\"powmax\":0,\"powspnt\":0,\"precap\":6,\"reqearn\":0,\"reqmax\":0,\"reqspnt\":0,\"sqkill\":8,\"sqlost\":5,\"sqprod\":12,\"structdmg\":2,\"svetrank\":2,\"svetxp\":1690,\"totalcmds\":2849,\"unitprod\":45,\"upg\":82,\"vabnd\":0,\"vcap\":0,\"vkill\":0,\"vlost\":1,\"vp0\":0,\"vp1\":0,\"vprod\":2,\"vvetrank\":5,\"vvetxp\":4300,\"wpnpu\":0}",
+     "matchstartdate": 1714655674
+    },
+    {
+     "matchhistory_id": 22562344,
+     "profile_id": 251957,
+     "resulttype": 1,
+     "teamid": 1,
+     "race_id": 129494,
+     "xpgained": 11324,
+     "counters": "{\"abil\":33,\"addonkill\":58,\"blost\":3,\"bprod\":15,\"cabil\":6,\"cflags\":0,\"cpearn\":8,\"dmgdone\":5887,\"edeaths\":88,\"ekills\":60,\"elitekill\":1,\"erein\":54,\"gammaspnt\":0,\"gt\":1314,\"inactperiod\":21,\"lowintperiod\":0,\"objdmh\":0,\"pcap\":17,\"plost\":10,\"popmax\":0,\"powearn\":0,\"powmax\":0,\"powspnt\":0,\"precap\":11,\"reqearn\":0,\"reqmax\":0,\"reqspnt\":0,\"sqkill\":6,\"sqlost\":14,\"sqprod\":7,\"structdmg\":0,\"svetrank\":0,\"svetxp\":0,\"totalcmds\":1422,\"unitprod\":36,\"upg\":53,\"vabnd\":0,\"vcap\":0,\"vkill\":2,\"vlost\":0,\"vp0\":0,\"vp1\":0,\"vprod\":0,\"vvetrank\":7,\"vvetxp\":9350,\"wpnpu\":6}",
+     "matchstartdate": 1714655674
+    },
+    {
+     "matchhistory_id": 22562344,
+     "profile_id": 121839,
+     "resulttype": 0,
+     "teamid": 0,
+     "race_id": 137123,
+     "xpgained": 7254,
+     "counters": "{\"abil\":21,\"addonkill\":58,\"blost\":0,\"bprod\":7,\"cabil\":0,\"cflags\":0,\"cpearn\":1,\"dmgdone\":5238,\"edeaths\":75,\"ekills\":60,\"elitekill\":0,\"erein\":37,\"gammaspnt\":0,\"gt\":1314,\"inactperiod\":19,\"lowintperiod\":0,\"objdmh\":0,\"pcap\":14,\"plost\":10,\"popmax\":0,\"powearn\":0,\"powmax\":0,\"powspnt\":0,\"precap\":13,\"reqearn\":0,\"reqmax\":0,\"reqspnt\":0,\"sqkill\":5,\"sqlost\":10,\"sqprod\":12,\"structdmg\":18,\"svetrank\":4,\"svetxp\":6200,\"totalcmds\":1808,\"unitprod\":48,\"upg\":36,\"vabnd\":0,\"vcap\":0,\"vkill\":2,\"vlost\":3,\"vp0\":0,\"vp1\":0,\"vprod\":3,\"vvetrank\":10,\"vvetxp\":10600,\"wpnpu\":0}",
+     "matchstartdate": 1714655674
+    },
+    {
+     "matchhistory_id": 22562344,
+     "profile_id": 276669,
+     "resulttype": 1,
+     "teamid": 1,
+     "race_id": 203852,
+     "xpgained": 9970,
+     "counters": "{\"abil\":74,\"addonkill\":59,\"blost\":1,\"bprod\":10,\"cabil\":4,\"cflags\":0,\"cpearn\":1,\"dmgdone\":6523,\"edeaths\":39,\"ekills\":66,\"elitekill\":6,\"erein\":34,\"gammaspnt\":0,\"gt\":1314,\"inactperiod\":20,\"lowintperiod\":0,\"objdmh\":0,\"pcap\":19,\"plost\":9,\"popmax\":0,\"powearn\":0,\"powmax\":0,\"powspnt\":0,\"precap\":9,\"reqearn\":0,\"reqmax\":0,\"reqspnt\":0,\"sqkill\":9,\"sqlost\":0,\"sqprod\":11,\"structdmg\":0,\"svetrank\":1,\"svetxp\":1500,\"totalcmds\":1673,\"unitprod\":38,\"upg\":61,\"vabnd\":0,\"vcap\":0,\"vkill\":2,\"vlost\":2,\"vp0\":0,\"vp1\":0,\"vprod\":4,\"vvetrank\":7,\"vvetxp\":7700,\"wpnpu\":1}",
+     "matchstartdate": 1714655674
+    }
+   ]
+  },
+  {
+   "id": 82302423,
+   "mapname": "across_the_rhine_6p",
+   "matchtype_id": 0,
+   "description": "unnamed_session",
+   "startgametime": 1786369674,
+   "completiontime": 1786372188,
+   "matchhistoryreportresults": [
+    {
+     "matchhistory_id": 82302423,
+     "profile_id": 287290,
+     "resulttype": 0,
+     "teamid": 0,
+     "race_id": 137123,
+     "xpgained": 26510,
+     "counters": "{\"abil\":327,\"addonkill\":121,\"blost\":0,\"bprod\":6,\"cabil\":5,\"cflags\":0,\"cpearn\":7,\"dmgdone\":16518,\"edeaths\":126,\"ekills\":133,\"elitekill\":12,\"erein\":81,\"gammaspnt\":0,\"gt\":2481,\"inactperiod\":33,\"lowintperiod\":0,\"objdmh\":0,\"pcap\":11,\"plost\":9,\"popmax\":0,\"powearn\":0,\"powmax\":0,\"powspnt\":0,\"precap\":10,\"reqearn\":0,\"reqmax\":0,\"reqspnt\":0,\"sqkill\":18,\"sqlost\":17,\"sqprod\":20,\"structdmg\":0,\"svetrank\":7,\"svetxp\":17840,\"totalcmds\":3253,\"unitprod\":63,\"upg\":1189,\"vabnd\":0,\"vcap\":0,\"vkill\":5,\"vlost\":3,\"vp0\":0,\"vp1\":0,\"vprod\":7,\"vvetrank\":18,\"vvetxp\":18600,\"wpnpu\":0}",
+     "matchstartdate": 1786369674
+    },
+    {
+     "matchhistory_id": 82302423,
+     "profile_id": 251957,
+     "resulttype": 1,
+     "teamid": 1,
+     "race_id": 137123,
+     "xpgained": 43457,
+     "counters": "{\"abil\":269,\"addonkill\":233,\"blost\":1,\"bprod\":6,\"cabil\":4,\"cflags\":0,\"cpearn\":27,\"dmgdone\":25144,\"edeaths\":89,\"ekills\":269,\"elitekill\":31,\"erein\":76,\"gammaspnt\":0,\"gt\":2481,\"inactperiod\":43,\"lowintperiod\":0,\"objdmh\":0,\"pcap\":10,\"plost\":6,\"popmax\":0,\"powearn\":0,\"powmax\":0,\"powspnt\":0,\"precap\":6,\"reqearn\":0,\"reqmax\":0,\"reqspnt\":0,\"sqkill\":51,\"sqlost\":7,\"sqprod\":14,\"structdmg\":52,\"svetrank\":14,\"svetxp\":33500,\"totalcmds\":1907,\"unitprod\":53,\"upg\":2409,\"vabnd\":0,\"vcap\":0,\"vkill\":13,\"vlost\":3,\"vp0\":0,\"vp1\":0,\"vprod\":5,\"vvetrank\":26,\"vvetxp\":37450,\"wpnpu\":0}",
+     "matchstartdate": 1786369674
+    },
+    {
+     "matchhistory_id": 82302423,
+     "profile_id": 415992,
+     "resulttype": 0,
+     "teamid": 0,
+     "race_id": 137123,
+     "xpgained": 20576,
+     "counters": "{\"abil\":189,\"addonkill\":126,\"blost\":0,\"bprod\":4,\"cabil\":5,\"cflags\":0,\"cpearn\":11,\"dmgdone\":14791,\"edeaths\":193,\"ekills\":125,\"elitekill\":-1,\"erein\":106,\"gammaspnt\":0,\"gt\":2481,\"inactperiod\":51,\"lowintperiod\":0,\"objdmh\":0,\"pcap\":7,\"plost\":5,\"popmax\":0,\"powearn\":0,\"powmax\":0,\"powspnt\":0,\"precap\":2,\"reqearn\":0,\"reqmax\":0,\"reqspnt\":0,\"sqkill\":16,\"sqlost\":38,\"sqprod\":24,\"structdmg\":0,\"svetrank\":17,\"svetxp\":36040,\"totalcmds\":2610,\"unitprod\":68,\"upg\":612,\"vabnd\":0,\"vcap\":0,\"vkill\":4,\"vlost\":10,\"vp0\":0,\"vp1\":0,\"vprod\":10,\"vvetrank\":18,\"vvetxp\":16800,\"wpnpu\":0}",
+     "matchstartdate": 1786369674
+    },
+    {
+     "matchhistory_id": 82302423,
+     "profile_id": 276669,
+     "resulttype": 1,
+     "teamid": 1,
+     "race_id": 137123,
+     "xpgained": 17450,
+     "counters": "{\"abil\":197,\"addonkill\":93,\"blost\":0,\"bprod\":8,\"cabil\":19,\"cflags\":0,\"cpearn\":20,\"dmgdone\":15793,\"edeaths\":117,\"ekills\":104,\"elitekill\":9,\"erein\":63,\"gammaspnt\":0,\"gt\":2481,\"inactperiod\":46,\"lowintperiod\":0,\"objdmh\":0,\"pcap\":17,\"plost\":13,\"popmax\":0,\"powearn\":0,\"powmax\":0,\"powspnt\":0,\"precap\":12,\"reqearn\":0,\"reqmax\":0,\"reqspnt\":0,\"sqkill\":14,\"sqlost\":20,\"sqprod\":19,\"structdmg\":7,\"svetrank\":8,\"svetxp\":14400,\"totalcmds\":2551,\"unitprod\":61,\"upg\":3055,\"vabnd\":0,\"vcap\":0,\"vkill\":4,\"vlost\":4,\"vp0\":0,\"vp1\":0,\"vprod\":6,\"vvetrank\":19,\"vvetxp\":22300,\"wpnpu\":0}",
+     "matchstartdate": 1786369674
+    },
+    {
+     "matchhistory_id": 82302423,
+     "profile_id": 1387946,
+     "resulttype": 0,
+     "teamid": 0,
+     "race_id": 137123,
+     "xpgained": 14065,
+     "counters": "{\"abil\":207,\"addonkill\":46,\"blost\":10,\"bprod\":19,\"cabil\":18,\"cflags\":0,\"cpearn\":15,\"dmgdone\":7204,\"edeaths\":161,\"ekills\":50,\"elitekill\":4,\"erein\":57,\"gammaspnt\":0,\"gt\":2481,\"inactperiod\":48,\"lowintperiod\":60,\"objdmh\":0,\"pcap\":14,\"plost\":12,\"popmax\":0,\"powearn\":0,\"powmax\":0,\"powspnt\":0,\"precap\":13,\"reqearn\":0,\"reqmax\":0,\"reqspnt\":0,\"sqkill\":6,\"sqlost\":27,\"sqprod\":22,\"structdmg\":0,\"svetrank\":2,\"svetxp\":3600,\"totalcmds\":1060,\"unitprod\":95,\"upg\":5755,\"vabnd\":0,\"vcap\":0,\"vkill\":2,\"vlost\":9,\"vp0\":0,\"vp1\":0,\"vprod\":2,\"vvetrank\":7,\"vvetxp\":6400,\"wpnpu\":0}",
+     "matchstartdate": 1786369674
+    },
+    {
+     "matchhistory_id": 82302423,
+     "profile_id": 1324233,
+     "resulttype": 1,
+     "teamid": 1,
+     "race_id": 137123,
+     "xpgained": 15606,
+     "counters": "{\"abil\":142,\"addonkill\":99,\"blost\":0,\"bprod\":6,\"cabil\":8,\"cflags\":0,\"cpearn\":9,\"dmgdone\":11463,\"edeaths\":130,\"ekills\":102,\"elitekill\":1,\"erein\":75,\"gammaspnt\":0,\"gt\":2481,\"inactperiod\":27,\"lowintperiod\":0,\"objdmh\":0,\"pcap\":10,\"plost\":6,\"popmax\":0,\"powearn\":0,\"powmax\":0,\"powspnt\":0,\"precap\":8,\"reqearn\":0,\"reqmax\":0,\"reqspnt\":0,\"sqkill\":16,\"sqlost\":22,\"sqprod\":22,\"structdmg\":6,\"svetrank\":10,\"svetxp\":19640,\"totalcmds\":2515,\"unitprod\":78,\"upg\":1134,\"vabnd\":0,\"vcap\":0,\"vkill\":4,\"vlost\":4,\"vp0\":0,\"vp1\":0,\"vprod\":7,\"vvetrank\":18,\"vvetxp\":23150,\"wpnpu\":0}",
+     "matchstartdate": 1786369674
+    }
+   ]
+  }
+ ],
+ "profiles": [
+  {
+   "profile_id": 276669,
+   "alias": "LuXiaoMie"
+  },
+  {
+   "profile_id": 276669,
+   "alias": "LuXiaoMie"
+  },
+  {
+   "profile_id": 276669,
+   "alias": "LuXiaoMie"
+  },
+  {
+   "profile_id": 63495,
+   "alias": "Jack449"
+  },
+  {
+   "profile_id": 63495,
+   "alias": "Jack449"
+  },
+  {
+   "profile_id": 63495,
+   "alias": "Jack449"
+  },
+  {
+   "profile_id": 251957,
+   "alias": "LuXiaoLe"
+  },
+  {
+   "profile_id": 251957,
+   "alias": "LuXiaoLe"
+  },
+  {
+   "profile_id": 251957,
+   "alias": "LuXiaoLe"
+  }
+ ]
+}
