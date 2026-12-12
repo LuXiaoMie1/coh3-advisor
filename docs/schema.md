@@ -45,7 +45,7 @@
 
 `Step` = `{"name": "Riflemen Squad", "icon": "american/infantry/riflemen_us"}`（icon 為 cohdb 圖片路徑去掉 `/assets/races/` 與雜湊尾碼；前端不直接連 cohdb 圖片）。圖檔由 `scripts/fetch_icons.py` 下載成 `site/img/<icon>.webp`，前端讀本站這份；檔案不存在時只顯示文字。
 
-`index_variants` 來自 `/build_orders` 索引頁（索引頁的連結帶 `?variant=`，**只讀索引頁上的數字，不請求 variant 頁**）。
+`index_variants` 來自 `/build_orders` 索引頁（索引頁的連結帶 `?variant=`，**只讀索引頁上的數字，不請求 variant 頁**）。換新 patch 的頭幾天索引頁會是「No build order data available for this patch.」：這時 `index_variants` 是空陣列，開局清單沿用上一次輸出檔裡的 slug、直接抓各開局頁（開局頁已有新 patch 的資料）。
 
 ## 2. `site/data/gamedata.json`（scripts/import_gamedata.py，來源 cohstats/coh3-data，MIT）
 

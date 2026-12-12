@@ -205,6 +205,48 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(rc, 1)
             self.assertEqual(out.read_text(encoding="utf-8"), '{"old": true}')
 
+    # cohdb 換新 patch 的頭幾天，索引頁是「No build order data available for this patch.」，
+    # 但各開局頁已有資料：用上一次輸出檔裡的開局清單直接抓開局頁。
+    def empty_index_fetch(self, url):
+        if url.endswith("/build_orders"):
+            return read("build_orders_empty.html")
+        return self.fake_fetch(url)
+
+    def test_empty_index_is_its_own_error(self):
+        with self.assertRaises(ic.IndexEmpty):
+            ic.parse_index(read("build_orders_empty.html"))
+        with self.assertRaises(ic.ParseError) as cm:
+            ic.parse_index("<html>broken</html>")
+        self.assertNotIsInstance(cm.exception, ic.IndexEmpty)
+
+    def test_empty_index_falls_back_to_known_slugs(self):
+        slugs = ["americans/barracks_motor_pool", "germans/luftwaffe_kompanie"]
+        data = ic.build_dataset(self.empty_index_fetch, known_slugs=slugs)
+        self.assertEqual([a["slug"] for a in data["archetypes"]], slugs)
+        self.assertEqual([a["faction"] for a in data["archetypes"]], ["usf", "wehrmacht"])
+        self.assertEqual(data["archetypes"][0]["modes"]["all"]["games"], 19987)
+        self.assertEqual(data["index_variants"], [])
+        self.assertEqual(data["meta"]["patch"], "3.0.4")
+
+    def test_empty_index_without_known_slugs_fails(self):
+        with self.assertRaises(ic.IndexEmpty):
+            ic.build_dataset(self.empty_index_fetch)
+
+    def test_main_empty_index_reuses_slugs_of_existing_output(self):
+        with tempfile.TemporaryDirectory() as d:
+            fx = Path(d) / "fx"
+            fx.mkdir()
+            for src, dst in [("build_orders_empty.html", "build_orders.html"), ("battlegroups.html", "battlegroups.html"),
+                             ("build_orders_americans_barracks_motor_pool.html", "build_orders_americans_barracks_motor_pool.html")]:
+                (fx / dst).write_text(read(src), encoding="utf-8")
+            out = Path(d) / "cohdb.json"
+            out.write_text(json.dumps({"archetypes": [{"slug": "americans/barracks_motor_pool"}]}), encoding="utf-8")
+            rc = ic.main(["--output", str(out), "--fixtures-dir", str(fx)])
+            self.assertEqual(rc, 0)
+            data = json.loads(out.read_text(encoding="utf-8"))
+            self.assertEqual([a["slug"] for a in data["archetypes"]], ["americans/barracks_motor_pool"])
+            self.assertEqual(data["index_variants"], [])
+
     def test_fetcher_refuses_query_urls(self):
         f = ic.Fetcher(delay=0)
         with self.assertRaises(ic.ParseError):

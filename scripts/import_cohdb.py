@@ -14,6 +14,10 @@ Fixtures mode (--fixtures-dir) reads local HTML instead of the network. File nam
     build_orders_<slug with / -> _>.html archetype page, e.g.
                                          build_orders_americans_barracks_motor_pool.html
 
+Empty index: for a few days after a patch /build_orders says "No build order data
+available for this patch" while the archetype pages already have data. Then the
+archetype slugs of the existing output file are fetched and index_variants is [].
+
 Fail-closed: any fetch/parse failure, fewer than 10 archetypes or fewer than 20
 battlegroups -> nothing is written (an existing output file is left untouched),
 the reason goes to stderr and the exit code is 1. Output is written to a temp
@@ -45,6 +49,7 @@ TIMEOUT_SECONDS = 30
 IMPORTER_VERSION = "1"
 MIN_ARCHETYPES = 10
 MIN_BATTLEGROUPS = 20
+INDEX_EMPTY_TEXT = "No build order data available for this patch"
 
 SLUG_FACTION = {
     "americans": "usf",
@@ -65,6 +70,10 @@ BANDS = ("lt1000", "1000-1200", "1200-1400", "1400-1600", "1600-1800", "1800+")
 
 class ParseError(Exception):
     """Page fetched but not in the expected shape (or a request was refused)."""
+
+
+class IndexEmpty(ParseError):
+    """Index page is intact but cohdb lists no build orders for the latest patch yet."""
 
 
 # --------------------------------------------------------------------------
@@ -369,6 +378,8 @@ def parse_index(html: str) -> dict:
                 "games": wins + losses,
             })
     if not slugs:
+        if INDEX_EMPTY_TEXT in root.text():
+            raise IndexEmpty("index: cohdb lists no build orders for the latest patch yet")
         raise ParseError("index: no archetype links found")
     return {"archetype_slugs": slugs, "variants": variants}
 
@@ -470,10 +481,17 @@ class FixtureFetcher:
         return f.read_text(encoding="utf-8")
 
 
-def build_dataset(fetch) -> dict:
-    index = parse_index(fetch(f"{BASE}/build_orders"))
+def build_dataset(fetch, known_slugs=None) -> dict:
+    try:
+        index = parse_index(fetch(f"{BASE}/build_orders"))
+    except IndexEmpty:
+        # Right after a patch the index is empty for a while although the archetype pages
+        # already have data: fetch the archetypes of the previous output instead.
+        if not known_slugs:
+            raise
+        index = {"archetype_slugs": list(known_slugs), "variants": [], "from_previous_output": True}
     slugs = index["archetype_slugs"]
-    if len(slugs) < MIN_ARCHETYPES:
+    if not index.get("from_previous_output") and len(slugs) < MIN_ARCHETYPES:
         raise ParseError(f"only {len(slugs)} archetypes found (< {MIN_ARCHETYPES})")
     bg = parse_battlegroups(fetch(f"{BASE}/battlegroups"))
     if len(bg["battlegroups"]) < MIN_BATTLEGROUPS:
@@ -524,6 +542,16 @@ def write_atomic(path: Path, data: dict) -> None:
         raise
 
 
+def slugs_of(path: Path) -> list[str]:
+    """Archetype slugs of an earlier output file; [] when there is none or it is unreadable."""
+    try:
+        old = json.loads(path.read_text(encoding="utf-8"))
+        slugs = [a["slug"] for a in old["archetypes"]]
+    except (OSError, ValueError, KeyError, TypeError):
+        return []
+    return [s for s in slugs if isinstance(s, str) and s.split("/")[0] in SLUG_FACTION and s.count("/") == 1]
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--output", required=True, help="e.g. site/data/cohdb.json")
@@ -531,7 +559,7 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     fetch = FixtureFetcher(args.fixtures_dir) if args.fixtures_dir else Fetcher()
     try:
-        data = build_dataset(fetch)
+        data = build_dataset(fetch, known_slugs=slugs_of(Path(args.output)) or None)
         write_atomic(Path(args.output), data)
     except ParseError as e:
         print(f"import_cohdb: FAILED, nothing written: {e}", file=sys.stderr)

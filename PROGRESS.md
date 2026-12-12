@@ -116,6 +116,7 @@
   - 實戰範例排序改「新版本在前，同版本 ELO 高的在前」（`advisor.js` `sampleGames`＋`cmpPatch`，標題同步改）。原本純 ELO 排序，舊版本的高分場會排最前
   - `sample_replays.py` 加 `--budget-minutes`（預設 35）：超時就停止抓、把已抓的存檔。原因：12/11 排程 run 48682061668 cohdb 每個請求約 15 秒，78 場抓了 39 分鐘，45 分鐘上限砍掉後整批沒存（replays.json 停在 12/09）
   - cohdb 12/11 起「最新版本」變 3.0.6，建築順序頁與戰鬥群頁都顯示「此版本尚無資料」→ `import_cohdb` 報 `index: no archetype links found`，fail-closed 沒覆寫，cohdb.json 留在 3.0.5（12/09）。帶 `?patch=` 的舊版本頁被 robots 禁，不能抓；等 cohdb 累積 3.0.6 資料後會自己恢復。頁首「遊戲版本」讀的是 cohdb.json，所以這段期間仍顯示 3.0.5
+  - ✓ 2026-12-12 修 cohdb 匯入：12/11、12/12 三次排程都 `index: no archetype links found`。實查只有索引頁 `/build_orders` 是空的（`No build order data available for this patch.`），各開局頁與戰鬥群頁已有 3.0.6 資料。`import_cohdb.py`：索引頁是這句空狀態時丟 `IndexEmpty`，改用既有輸出檔的開局 slug 直接抓開局頁、`index_variants` 寫空陣列；版面壞掉（沒這句話）仍照舊 fail-closed。不請求帶 `?patch=` 的網址（robots 禁）。本機實跑寫出 patch 3.0.6、15 開局、32 戰鬥群；Python 91、前端 25 全過。索引頁恢復後變體會自己回來
   - 注意：排程整體顯示 success 不代表每個匯入器都成功（continue-on-error），要看 run 的 warning 行 `importer failed: …`
 - □ curated.json 內容：archetype 註記與實況主 build 目前為空（不可無來源捏造）
 - 已知限制：BG 統計只有全模式；英／德／DAK 的 archetype 只有 2–3 個（variant 頁被 robots 禁，只有索引頁數字）
