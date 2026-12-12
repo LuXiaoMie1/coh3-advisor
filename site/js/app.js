@@ -1,4 +1,4 @@
-import { scoreArchetypes, rankBattlegroups, bgUnitIndex, requiredBattlegroups, sampleGames, sampleBattlegroups, stepTimings, bgCpIndex, rankSampleWinrates, playerBuildOrder, bgAbilityUses, MIN_SAMPLE } from "./advisor.js";
+import { scoreArchetypes, rankBattlegroups, bgUnitIndex, requiredBattlegroups, sampleGames, sampleBattlegroups, stepTimings, bgCpIndex, rankSampleWinrates, playerBuildOrder, bgAbilityUses, headerLine, MIN_SAMPLE } from "./advisor.js";
 
 const FACTIONS = { usf: "美軍", british: "英軍", wehrmacht: "國防軍", dak: "非洲軍團" };
 const ALLY = new Set(["usf", "british"]);
@@ -381,7 +381,7 @@ async function main() {
   [D.cohdb, D.gamedata, D.matchstats, D.curated, D.i18n, D.replays] = await Promise.all(["cohdb", "gamedata", "matchstats", "curated", "i18n", "replays"].map(loadJson));
   const missing = Object.entries(D).filter(([, v]) => !v).map(([k]) => k);
   if (missing.length) { $("#warn").hidden = false; $("#warn").textContent = `部分資料未載入：${missing.join("、")}。相關分頁會顯示為空。`; }
-  $("#patch-line").textContent = D.cohdb?.meta ? `遊戲版本 ${D.cohdb.meta.patch}・資料更新 ${String(D.cohdb.meta.retrieved_at).slice(0, 10)}` : "非官方 Company of Heroes 3 分析工具";
+  $("#patch-line").textContent = headerLine(D) || "非官方 Company of Heroes 3 分析工具";
   for (const b of document.querySelectorAll("#tabs button")) b.onclick = () => { S.tab = b.dataset.tab; render(); };
   setupFilters();
   render();

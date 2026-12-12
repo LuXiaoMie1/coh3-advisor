@@ -121,6 +121,18 @@ function cmpPatch(a, b) {
   return 0;
 }
 
+// 頁首那一行：遊戲版本取各來源裡最新的（cohdb 開局統計、coh3-data、實戰範例的對局），
+// 資料更新取各來源最晚的擷取日；開局統計還停在舊版本時註明。完全沒有資料回傳 ""。
+export function headerLine({ cohdb, gamedata, matchstats, replays } = {}) {
+  const patches = [cohdb?.meta?.patch, gamedata?.meta?.patch, ...(replays?.replays || []).map((r) => r.patch)].filter(Boolean);
+  if (!patches.length) return "";
+  const latest = patches.reduce((a, b) => (cmpPatch(b, a) > 0 ? b : a));
+  const day = [cohdb?.meta?.retrieved_at, gamedata?.meta?.retrieved_at, matchstats?.meta?.retrieved_at, replays?.generated_at]
+    .filter(Boolean).map((t) => String(t).slice(0, 10)).sort().pop();
+  const stale = cohdb?.meta?.patch && cmpPatch(cohdb.meta.patch, latest) < 0 ? `・開局統計仍是 ${cohdb.meta.patch}` : "";
+  return `遊戲版本 ${latest}${day ? `・資料更新 ${day}` : ""}${stale}`;
+}
+
 // 某陣營在某模式的每一個「玩家×對局」（enemy：只留對手裡有該陣營的對局）：[{replay, player, won(true|false|null), opponents}]，新版本在前，同版本 ELO 高的在前。
 // bg 傳戰鬥群名（與 replay 內 players[].battlegroup 同一套）時只留帶那個戰鬥群的。
 export function sampleGames(replays, { faction, mode, bg, enemy }) {

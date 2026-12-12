@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {
   pickEvidence, confidenceOf, scoreArchetypes, rankBattlegroups,
   bgUnitIndex, requiredBattlegroups, sampleGames, sampleBattlegroups, stepTimings, bgCpIndex, rankSampleWinrates,
-  playerBuildOrder, bgAbilityUses,
+  playerBuildOrder, bgAbilityUses, headerLine,
 } from "../site/js/advisor.js";
 
 const rec = (wins, losses) => ({ wins, losses, games: wins + losses, winrate: wins / (wins + losses) });
@@ -275,4 +275,22 @@ test("bgAbilityUses lists battlegroup abilities actually used, without unlocks a
     { t: 250, name: "Supply Drop" }, { t: 400, name: "Player dropped" }, { t: 500, name: "P-47 Strafing Run" }] };
   assert.deepEqual(bgAbilityUses(p).map((e) => [e.t, e.name]), [[250, "Supply Drop"], [300, "P-47 Strafing Run"], [500, "P-47 Strafing Run"]]);
   assert.deepEqual(bgAbilityUses({}), []);
+});
+
+test("headerLine：遊戲版本取各來源最新的，開局資料較舊時註明", () => {
+  const line = headerLine({
+    cohdb: { meta: { patch: "3.0.5", retrieved_at: "2026-12-09T22:41:16Z" } },
+    gamedata: { meta: { patch: "3.0.6", retrieved_at: "2026-12-12T00:42:40Z" } },
+    matchstats: { meta: { retrieved_at: "2026-12-12T00:42:38Z" } },
+    replays: { generated_at: "2026-12-12T00:54:12Z", replays: [{ patch: "3.0.5" }, { patch: "3.0.10" }] },
+  });
+  assert.equal(line, "遊戲版本 3.0.10・資料更新 2026-12-12・開局統計仍是 3.0.5");
+});
+
+test("headerLine：開局資料已是最新版就不加註；沒有任何資料回傳空字串", () => {
+  assert.equal(headerLine({
+    cohdb: { meta: { patch: "3.0.6", retrieved_at: "2026-12-13T00:41:00Z" } },
+    gamedata: { meta: { patch: "3.0.6", retrieved_at: "2026-12-12T00:42:40Z" } },
+  }), "遊戲版本 3.0.6・資料更新 2026-12-13");
+  assert.equal(headerLine({ cohdb: null, gamedata: null }), "");
 });
