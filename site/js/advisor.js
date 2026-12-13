@@ -249,16 +249,17 @@ function extremeMate(mates, key, sign) {
   return xs.length > 1 && xs[0][1] < xs[1][1] ? xs[0][0] : null;
 }
 
-// 至少兩位隊友同隊的對局，新的在前：[{match, team(該隊全部玩家，含路人), mates{id: 玩家}, win, bottom{dmg, deaths}}]
-// kind: "pvp"｜"ai"｜"all"；together: "all"（全員同場）｜"any2"；result: ""｜"win"｜"loss"
+// 隊友同隊的對局，新的在前：[{match, team(該隊全部玩家，含路人), mates{id: 玩家}, win, bottom{dmg, deaths}}]
+// kind: "pvp"｜"ai"｜"all"；together: "all"（全員同隊）｜"anyN"（至少 N 人同隊；any1＝連各自單獨打的也算）；result: ""｜"win"｜"loss"
 export function squadGames(squad, { kind = "pvp", together = "all", result = "" } = {}) {
   const out = [];
+  const need = together === "all" ? squad?.players?.length || 0 : Number(together.slice(3));
   for (const match of squad?.matches || []) {
     if (kind !== "all" && match.kind !== kind) continue;
     const byTeam = new Map();
     for (const p of match.players) if (p.id != null) byTeam.set(p.team, [...(byTeam.get(p.team) || []), p]);
     const mine = [...byTeam.values()].sort((a, b) => b.length - a.length)[0] || [];
-    if (mine.length < 2 || (together === "all" && mine.length < squad.players.length)) continue;
+    if (!mine.length || mine.length < need) continue;
     const win = mine[0].win;
     if (result && win !== (result === "win")) continue;
     const mates = Object.fromEntries(mine.map((p) => [p.id, p]));

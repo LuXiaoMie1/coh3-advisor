@@ -125,6 +125,8 @@
   - 踩到：API 會把同一場對局對每個查詢的 profile 各回一次，`normalize` 要以對局 id 去重（已補測試）。去重後 197 場，三人同隊對玩家 14 場
   - ✓ 文件：`docs/schema.md` 第 5 節、README 指令
   - ✓ 2026-12-13 使用者決定：上公開網站。已加進每日排程（`squad` 步驟，continue-on-error，失敗會出現在 warning 行）；排程裡這一步要等下一次排程才驗得到
+  - → 2026-12-13 下午（**未 commit、未推**，等使用者同意）：加第四位 MINE NOT MINE（profile id 1324233，從 API 回應裡常同隊的路人對出來）；排程與 README 的 `--profiles` 已改四人。`squadGames` 的 `together` 改成 `all`｜`anyN`（any1＝連各自單獨打的也算），選單四項：全員同隊／至少三人／至少兩人（預設，原本預設全員）／不限。紅→綠，前端 29、Python 全過；本機截圖「不限」正常
+    - 重抓後 213 場；對玩家：全員 1 場、至少三人 17、至少兩人 41、不限 77（MINE NOT MINE 13 場）
 - □ curated.json 內容：archetype 註記與實況主 build 目前為空（不可無來源捏造）
 - 已知限制：BG 統計只有全模式；英／德／DAK 的 archetype 只有 2–3 個（variant 頁被 robots 禁，只有索引頁數字）
 - □ 手工 build 層（從統計起草＋信心等級）

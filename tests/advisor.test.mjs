@@ -313,15 +313,20 @@ const SQUAD = {
       sp(1, 0, true, 2000, 20, 10), sp(2, 0, true, 2000, 20, 10), sp(null, 1, false, 1, 1, 1), sp(null, 1, false, 1, 1, 1)] },
     // 打電腦：三人同隊
     { id: 13, start: 50, duration: 600, kind: "ai", size: 3, map: "m", players: [sp(1, 0, true, 1, 1, 1), sp(2, 0, true, 1, 1, 1), sp(3, 0, true, 1, 1, 1)] },
-    // 只有 A 一個人：永遠不算
+    // 只有 A 一個人：只有「不限同隊」才算
     { id: 14, start: 40, duration: 600, kind: "pvp", size: 1, map: "m", players: [sp(1, 0, true, 1, 1, 1), sp(null, 1, false, 1, 1, 1)] },
   ],
 };
 
-test("squadGames：依類型、同場人數、勝敗篩選，單人對局不算", () => {
+test("squadGames：依類型、同場人數、勝敗篩選；單人對局只有 any1 才算", () => {
   const ids = (f) => squadGames(SQUAD, f).map((g) => g.match.id);
   assert.deepEqual(ids({ kind: "pvp", together: "all" }), [10, 11]);
   assert.deepEqual(ids({ kind: "pvp", together: "any2" }), [10, 11, 12]);
+  assert.deepEqual(ids({ kind: "pvp", together: "any3" }), [10, 11]);
+  assert.deepEqual(ids({ kind: "pvp", together: "any1" }), [10, 11, 12, 14]);
+  const solo = squadGames(SQUAD, { kind: "pvp", together: "any1" })[3];
+  assert.deepEqual([Object.keys(solo.mates), solo.win, solo.bottom.dmg], [["1"], true, null]); // 一個人沒有誰墊底
+  assert.deepEqual(squadSummary(squadGames(SQUAD, { kind: "pvp", together: "any1" }), SQUAD.players).map((r) => r.games), [4, 3, 2]);
   assert.deepEqual(ids({ kind: "ai", together: "all" }), [13]);
   assert.deepEqual(ids({ kind: "all", together: "any2" }), [10, 11, 12, 13]);
   assert.deepEqual(ids({ kind: "pvp", together: "all", result: "loss" }), [10]);

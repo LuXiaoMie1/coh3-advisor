@@ -9,7 +9,7 @@ const CONF = { high: "信心高", medium: "信心中", low: "弱證據", none: "
 const TABS = ["advisor", "replays", "match", "builds", "bg", "creators", "squad", "method"];
 
 const D = { cohdb: null, gamedata: null, matchstats: null, curated: null, i18n: null, replays: null };
-const S = { tab: "advisor", faction: "usf", mode: "1v1", band: "all", enemy: "", map: "", bg: "", sk: "pvp", st: "all", sr: "" };
+const S = { tab: "advisor", faction: "usf", mode: "1v1", band: "all", enemy: "", map: "", bg: "", sk: "pvp", st: "any2", sr: "" };
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -72,7 +72,7 @@ function setupFilters() {
   if (!bgRows.some((x) => x.bg === S.bg)) S.bg = "";
   fillSelect("#f-bg", [["", "（全部）"], ...bgRows.map((x) => [x.bg, `${bgName(x.bg, S.faction)}（${x.games}）`])], S.bg);
   fillSelect("#f-sk", Object.entries(SQUAD_KINDS), S.sk);
-  fillSelect("#f-st", [["all", "全員同場"], ["any2", "至少兩人同場"]], S.st);
+  fillSelect("#f-st", Object.entries(SQUAD_TOGETHER), S.st);
   fillSelect("#f-sr", [["", "全部"], ["win", "只看勝場"], ["loss", "只看敗場"]], S.sr);
   for (const k of ["sk", "st", "sr"]) $("#f-" + k).onchange = (e) => { S[k] = e.target.value; render(); };
   for (const k of ["faction", "mode", "band", "enemy", "map", "bg"]) {
@@ -258,6 +258,7 @@ function viewCreators() {
 
 // ---- 戰友對照 ----
 const SQUAD_KINDS = { pvp: "對玩家（快速配對）", ai: "打電腦（合作）", all: "全部（含自訂）" };
+const SQUAD_TOGETHER = { all: "全員同隊", any3: "至少三人同隊", any2: "至少兩人同隊", any1: "不限（含各自單獨打的）" };
 const fix1 = (x) => (x == null ? "—" : x.toFixed(1));
 // [標題, 欄位, 顯示, 越高越好(true)／越低越好(false)]
 const SQUAD_ROWS = [
@@ -286,7 +287,7 @@ function viewSquad() {
   const games = squadGames(D.squad, { kind: S.sk, together: S.st, result: S.sr });
   const rows = squadSummary(games, players);
   const wins = games.filter((g) => g.win).length;
-  const head = `<p class="meta">${esc(SQUAD_KINDS[S.sk])}・${S.st === "all" ? `${players.length} 人同隊` : "至少兩人同隊"}${S.sr ? (S.sr === "win" ? "・只看勝場" : "・只看敗場") : ""}：
+  const head = `<p class="meta">${esc(SQUAD_KINDS[S.sk])}・${esc(SQUAD_TOGETHER[S.st] || "")}${S.sr ? (S.sr === "win" ? "・只看勝場" : "・只看敗場") : ""}：
     共 ${num(games.length)} 場，${wins} 勝 ${games.length - wins} 敗${games.length ? `（勝率 ${pct(wins / games.length)}）` : ""}。資料擷取 ${esc(String(D.squad.meta?.retrieved_at || "").slice(0, 10))}。</p>`;
   if (!games.length) return head + `<p class="empty">這個條件下沒有對局，換個篩選條件看看。</p>`;
   // 每一列標出最好（綠）與最差（紅）；有人沒資料或全員相同就不標
