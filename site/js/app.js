@@ -9,7 +9,7 @@ const CONF = { high: "信心高", medium: "信心中", low: "弱證據", none: "
 const TABS = ["advisor", "replays", "match", "builds", "bg", "creators", "squad", "method"];
 
 const D = { cohdb: null, gamedata: null, matchstats: null, curated: null, i18n: null, replays: null };
-const S = { tab: "advisor", faction: "usf", mode: "1v1", band: "all", enemy: "", map: "", bg: "", sk: "pvp", st: "any2", sr: "" };
+const S = { tab: "advisor", faction: "usf", mode: "1v1", band: "all", enemy: "", map: "", bg: "", sk: "pvp", st: "any2", sr: "", sp: "1" };
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -74,7 +74,7 @@ function setupFilters() {
   fillSelect("#f-sk", Object.entries(SQUAD_KINDS), S.sk);
   fillSelect("#f-st", Object.entries(SQUAD_TOGETHER), S.st);
   fillSelect("#f-sr", [["", "全部"], ["win", "只看勝場"], ["loss", "只看敗場"]], S.sr);
-  for (const k of ["sk", "st", "sr"]) $("#f-" + k).onchange = (e) => { S[k] = e.target.value; render(); };
+  for (const k of ["sk", "st", "sr"]) $("#f-" + k).onchange = (e) => { S[k] = e.target.value; S.sp = "1"; render(); };
   for (const k of ["faction", "mode", "band", "enemy", "map", "bg"]) {
     $("#f-" + k).onchange = (e) => { S[k] = e.target.value; if (k === "mode" || k === "faction" || k === "enemy") setupFilters(); render(); };
   }
@@ -277,7 +277,7 @@ const SQUAD_ROWS = [
   ["傷害墊底場數", "bottomDmg", num, false],
   ["陣亡最多場數", "bottomDeaths", num, false],
 ];
-const SQUAD_SHOW = 60;
+const SQUAD_PAGE = 50; // 逐場明細每頁場數
 const clockTime = (sec) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
 const dayTime = (ts) => { const d = new Date(ts * 1000), p = (n) => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
 
@@ -309,12 +309,18 @@ function viewSquad() {
     const teamDmg = g.team.reduce((s, x) => s + x.dmg, 0);
     return `<td class="num${g.bottom.dmg === id ? " worst" : ""}">${num(p.dmg)}<span class="meta">（${teamDmg ? pct(p.dmg / teamDmg) : "—"}）</span><br><span class="meta">${FACTIONS[p.faction] || "?"}・${num(p.kills)} 殺 ${num(p.deaths)} 亡</span></td>`;
   };
-  const list = `<div class="card"><h3>逐場明細${games.length > SQUAD_SHOW ? `（最近 ${SQUAD_SHOW} 場，共 ${games.length} 場）` : ""}</h3>
+  const pages = Math.ceil(games.length / SQUAD_PAGE);
+  const page = Math.min(Math.max(parseInt(S.sp, 10) || 1, 1), pages);
+  const from = (page - 1) * SQUAD_PAGE;
+  const pager = pages > 1 ? `<p class="pager">${page > 1 ? `<button class="link" data-sp="${page - 1}">← 較新</button>` : ""}
+    ${Array.from({ length: pages }, (_, i) => (i + 1 === page ? `<b>${i + 1}</b>` : `<button class="link" data-sp="${i + 1}">${i + 1}</button>`)).join(" ")}
+    ${page < pages ? `<button class="link" data-sp="${page + 1}">較舊 →</button>` : ""}</p>` : "";
+  const list = `<div class="card" id="squad-list"><h3>逐場明細${pages > 1 ? `（第 ${from + 1}–${Math.min(from + SQUAD_PAGE, games.length)} 場，共 ${games.length} 場）` : `（共 ${games.length} 場）`}</h3>
     <p class="meta">每格：傷害（佔全隊比例）／陣營・擊殺與陣亡人數。紅色是該場戰友裡傷害最低的人。</p>
     <div class="scroll"><table><tr><th>時間</th><th>地圖</th><th>人數</th><th>結果</th><th class="num">時長</th>${players.map((p) => `<th class="num">${esc(p.name)}</th>`).join("")}</tr>
-    ${games.slice(0, SQUAD_SHOW).map((g) => `<tr><td>${dayTime(g.match.start)}</td><td>${esc(mapName(g.match.map))}</td><td>${g.match.kind === "pvp" ? `${g.match.size}v${g.match.size}` : `${g.match.size} 人`}</td>
+    ${games.slice(from, from + SQUAD_PAGE).map((g) => `<tr><td>${dayTime(g.match.start)}</td><td>${esc(mapName(g.match.map))}</td><td>${g.match.kind === "pvp" ? `${g.match.size}v${g.match.size}` : `${g.match.size} 人`}</td>
       <td class="${g.win ? "pos" : "neg"}">${g.win ? "勝" : "敗"}</td><td class="num">${clockTime(g.match.duration)}</td>${players.map((p) => cell(g, p.id)).join("")}</tr>`).join("")}
-    </table></div></div>`;
+    </table></div>${pager}</div>`;
   const note = `<p class="meta">資料來自 Relic 官方社群 API 的近期對戰紀錄（每種模式只回最近約 30 場，之後每次更新會累積）。數字是遊戲結算的原始計數：
     傷害 dmgdone、擊殺 ekills、陣亡 edeaths、小隊 sqkill／sqlost、載具 vkill／vlost、據點 pcap／plost、操作數 totalcmds。傷害低不一定等於拖累，佔點、支援、反裝甲都不會反映在傷害上。</p>`;
   return head + summary + list + note;
@@ -440,6 +446,9 @@ function render() {
   $("#view").innerHTML = VIEWS[S.tab]();
   for (const b of document.querySelectorAll("#view [data-bg]")) {
     b.onclick = () => { S.bg = b.dataset.bg; if (b.dataset.goto) S.tab = b.dataset.goto; setupFilters(); render(); window.scrollTo(0, 0); };
+  }
+  for (const b of document.querySelectorAll("#view [data-sp]")) {
+    b.onclick = () => { S.sp = b.dataset.sp; render(); $("#squad-list").scrollIntoView(); };
   }
   writeHash();
 }
