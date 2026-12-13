@@ -250,12 +250,13 @@ function extremeMate(mates, key, sign) {
 }
 
 // 隊友同隊的對局，新的在前：[{match, team(該隊全部玩家，含路人), mates{id: 玩家}, win, bottom{dmg, deaths}}]
-// kind: "pvp"｜"ai"｜"all"；together: "all"（全員同隊）｜"anyN"（至少 N 人同隊；any1＝連各自單獨打的也算）；result: ""｜"win"｜"loss"
-export function squadGames(squad, { kind = "pvp", together = "all", result = "" } = {}) {
+// kind: "pvp"｜"ai"｜"all"；together: "all"（全員同隊）｜"anyN"（至少 N 人同隊；any1＝連各自單獨打的也算）；result: ""｜"win"｜"loss"；since: 只算這個時間（unix 秒）之後開始的對局，0＝不限
+export function squadGames(squad, { kind = "pvp", together = "all", result = "", since = 0 } = {}) {
   const out = [];
   const need = together === "all" ? squad?.players?.length || 0 : Number(together.slice(3));
   for (const match of squad?.matches || []) {
     if (kind !== "all" && match.kind !== kind) continue;
+    if (match.start < since) continue;
     const byTeam = new Map();
     for (const p of match.players) if (p.id != null) byTeam.set(p.team, [...(byTeam.get(p.team) || []), p]);
     const mine = [...byTeam.values()].sort((a, b) => b.length - a.length)[0] || [];

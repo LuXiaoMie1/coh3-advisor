@@ -327,6 +327,8 @@ test("squadGames：依類型、同場人數、勝敗篩選；單人對局只有 
   const solo = squadGames(SQUAD, { kind: "pvp", together: "any1" })[3];
   assert.deepEqual([Object.keys(solo.mates), solo.win, solo.bottom.dmg], [["1"], true, null]); // 一個人沒有誰墊底
   assert.deepEqual(squadSummary(squadGames(SQUAD, { kind: "pvp", together: "any1" }), SQUAD.players).map((r) => r.games), [4, 3, 2]);
+  assert.deepEqual(ids({ kind: "pvp", together: "any1", since: 100 }), [10, 11, 12]); // 開始時間早於 since 的不算（等於的算）
+  assert.deepEqual(ids({ kind: "all", together: "any1", since: 0 }), [10, 11, 12, 13, 14]);
   assert.deepEqual(ids({ kind: "ai", together: "all" }), [13]);
   assert.deepEqual(ids({ kind: "all", together: "any2" }), [10, 11, 12, 13]);
   assert.deepEqual(ids({ kind: "pvp", together: "all", result: "loss" }), [10]);
