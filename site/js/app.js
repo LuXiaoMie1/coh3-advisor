@@ -264,7 +264,7 @@ const SQUAD_SINCE = { v3: "3.0 改版之後", all: "全部（含改版前）" };
 // 3.0 上線日：與對戰統計同一個日期（matchstats.meta.since），讀不到就用 2026-11-05
 const squadSince = () => (S.ss === "all" ? 0 : Date.parse((D.matchstats?.meta?.since || "2026-11-05") + "T00:00:00Z") / 1000);
 const fix1 = (x) => (x == null ? "—" : x.toFixed(1));
-// [標題, 欄位, 顯示, 越高越好(true)／越低越好(false)]
+// [標題, 欄位, 顯示, 越高越好(true)／越低越好(false)／不分好壞(null)]
 const SQUAD_ROWS = [
   ["平均傷害", "dmg", (x) => num(Math.round(x)), true],
   ["佔全隊傷害", "share", pct, true],
@@ -280,6 +280,11 @@ const SQUAD_ROWS = [
   ["每分鐘操作數", "apm", (x) => num(Math.round(x)), true],
   ["傷害墊底場數", "bottomDmg", num, false],
   ["陣亡最多場數", "bottomDeaths", num, false],
+  ["出場載具（cohdb）", "veh", fix1, null],
+  ["火炮單位（cohdb）", "arty", fix1, null],
+  ["載具損失／出場", "vLostRate", (x) => x.toFixed(2), false],
+  ["有點炮位的場次", "emp", pct, null],
+  ["有單位紀錄的場數", "rep", num, null],
 ];
 const SQUAD_PAGE = 50; // 逐場明細每頁場數
 const clockTime = (sec) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
@@ -289,7 +294,7 @@ function viewSquad() {
   const players = D.squad?.players || [];
   if (!players.length) return `<p class="empty">尚無戰友資料。</p>`;
   const games = squadGames(D.squad, { kind: S.sk, together: S.st, result: S.sr, since: squadSince() });
-  const rows = squadSummary(games, players);
+  const rows = squadSummary(games, players, D.squadUnits?.matches);
   const wins = games.filter((g) => g.win).length;
   const head = `<p class="meta">${esc(SQUAD_KINDS[S.sk])}・${esc(SQUAD_TOGETHER[S.st] || "")}・${esc(SQUAD_SINCE[S.ss] || SQUAD_SINCE.v3)}${S.sr ? (S.sr === "win" ? "・只看勝場" : "・只看敗場") : ""}：
     共 ${num(games.length)} 場，${wins} 勝 ${games.length - wins} 敗${games.length ? `（勝率 ${pct(wins / games.length)}）` : ""}。資料擷取 ${esc(String(D.squad.meta?.retrieved_at || "").slice(0, 10))}。</p>`;
@@ -298,7 +303,7 @@ function viewSquad() {
   const mark = (key, better) => {
     const xs = rows.filter((r) => r.games && r[key] != null).map((r) => r[key]);
     const hi = Math.max(...xs), lo = Math.min(...xs);
-    return (r) => (xs.length < 2 || hi === lo || !r.games || r[key] == null ? "" : r[key] === (better ? hi : lo) ? " best" : r[key] === (better ? lo : hi) ? " worst" : "");
+    return (r) => (better == null || xs.length < 2 || hi === lo || !r.games || r[key] == null ? "" : r[key] === (better ? hi : lo) ? " best" : r[key] === (better ? lo : hi) ? " worst" : "");
   };
   const tags = squadTags(rows);
   const worstDmg = Math.max(...rows.map((r) => r.bottomDmg));
@@ -328,7 +333,7 @@ function viewSquad() {
       <td class="${g.win ? "pos" : "neg"}">${g.win ? "勝" : "敗"}</td><td class="num">${clockTime(g.match.duration)}</td>${players.map((p) => cell(g, p.id)).join("")}</tr>`).join("")}
     </table></div>${pager}</div>`;
   const note = `<p class="meta">資料來自 Relic 官方社群 API 的近期對戰紀錄（每種模式只回最近約 30 場，之後每次更新會累積）。數字是遊戲結算的原始計數：
-    傷害 dmgdone、擊殺 ekills、陣亡 edeaths、小隊 sqkill／sqlost、載具 vkill／vlost、據點 pcap／plost、操作數 totalcmds。稱號另外用到 vprod、sqprod、bprod、abil、cabil、erein（2026-12-15 起才有存，只算有這些欄位的對局）。傷害低不一定等於拖累，佔點、支援、反裝甲都不會反映在傷害上。</p>`;
+    傷害 dmgdone、擊殺 ekills、陣亡 edeaths、小隊 sqkill／sqlost、載具 vkill／vlost、據點 pcap／plost、操作數 totalcmds。稱號另外用到 sqprod、bprod、abil、cabil、erein（2026-12-15 起才有存，只算有這些欄位的對局）。出場載具與火炮來自 cohdb.com 上傳的 replay（含戰鬥群呼叫進場的單位；火炮＝榴彈砲、火箭炮、自走炮、重迫擊炮），只有被上傳的近期對局才有，沒紀錄的對局不算。炮位只知道該場有沒有點炮位、碉堡類的戰鬥群項目，蓋了幾座沒有紀錄；有點炮位的場次，結算的「損失載具」會混進被拆的炮位，所以「載具損失／出場」不算那些場次（上面的「損失載具」列是原始數字，仍含炮位）。傷害低不一定等於拖累，佔點、支援、反裝甲都不會反映在傷害上。</p>`;
   return head + summary + list + note;
 }
 
@@ -466,6 +471,7 @@ async function main() {
   if (missing.length) { $("#warn").hidden = false; $("#warn").textContent = `部分資料未載入：${missing.join("、")}。相關分頁會顯示為空。`; }
   // 戰友對照是選用資料：沒有 squad.json 就不顯示分頁，也不算「資料未載入」
   D.squad = await loadJson("squad");
+  D.squadUnits = D.squad && await loadJson("squad_units"); // 出場單位（cohdb）：沒有就只是少幾列
   $('#tabs [data-tab="squad"]').hidden = !D.squad;
   if (!D.squad && S.tab === "squad") S.tab = "advisor";
   $("#patch-line").textContent = headerLine(D) || "非官方 Company of Heroes 3 分析工具";

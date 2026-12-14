@@ -274,7 +274,16 @@ export function squadGames(squad, { kind = "pvp", together = "all", result = "",
 
 const SQUAD_AVG = ["dmg", "kills", "deaths", "sqkill", "sqlost", "vkill", "vlost", "pcap", "plost"];
 // 每位隊友一列：場數、勝場、各項每場平均、kd、apm、佔全隊傷害 share 與「平均分攤」fair、傷害墊底與陣亡最多的次數
-export function squadSummary(games, players) {
+// cohdb 的單位名稱分類。火炮＝榴彈砲、火箭炮、自走炮、重迫擊炮（一般迫擊炮與步兵砲不算）；
+// 載具含自走炮與 DAK 的「機械化群／突擊群」（一次呼叫算一台）。「Anti-tank」的 t 是小寫，不會被當成 Tank。
+const ARTY_RE = /Howitzer|Self-propelled Artillery|Rocket Launcher|Walking Stuka|Whizbang|Land Mattress|Scott SPG|Heavy Mortar/;
+const VEHICLE_RE = /Tank\b|Sherman|Carrier|\bCar\b|Truck|Half-track|Assault Gun|Self-propelled|Motor Carriage|Vehicle|Weasel|Scott SPG|Walking Stuka|Brummbär|Flakpanzer|panzerwagen|Motorcycle|Tractor|Mechanized Group|Assault Group/;
+export const isArtillery = (name) => ARTY_RE.test(name);
+export const isVehicle = (name) => VEHICLE_RE.test(name);
+const countUnits = (units, pred) => Object.entries(units || {}).reduce((s, [name, n]) => s + (pred(name) ? n : 0), 0);
+
+// units：squad_units.json 的 matches（{對局 id: {players: {玩家 id: {units, uses}}}}），沒有就不算出場單位
+export function squadSummary(games, players, units = null) {
   return players.map(({ id, name }) => {
     const mine = games.filter((g) => g.mates[id]);
     const sum = (f) => mine.reduce((s, g) => s + f(g), 0);
@@ -295,16 +304,27 @@ export function squadSummary(games, players) {
     const ext = mine.filter((g) => g.mates[id].vprod != null);
     row.ext = ext.length;
     for (const k of SQUAD_EXT) row[k] = ext.length ? ext.reduce((s, g) => s + (g.mates[id][k] || 0), 0) / ext.length : null;
-    // 損失相對產量（只能用有產量欄位的對局）：每造一班賠幾班。載具不比：vprod 不含戰鬥群呼叫進場的載具，比例會冤枉常叫支援的人
+    // 損失相對產量（只能用有產量欄位的對局）：每造一班賠幾班。載具另外用 cohdb 的出場單位算，才能排除有炮位的場次
     const extSum = (k) => ext.reduce((s, g) => s + (g.mates[id][k] || 0), 0);
     row.sqLostRate = extSum("sqprod") ? extSum("sqlost") / extSum("sqprod") : null;
+    // 出場單位（cohdb，含戰鬥群呼叫進場的）：只算有紀錄的對局，場數在 rep
+    const rep = mine.map((g) => [g, units?.[g.match.id]?.players?.[id]?.units, units?.[g.match.id]?.players?.[id]?.emp?.length > 0]).filter(([, u]) => u);
+    // 點了炮位類戰鬥群項目的對局，結算的「損失載具」會混進被拆的炮位，所以載具損失比例不算這些場次
+    const clean = rep.filter(([, , emp]) => !emp);
+    const fielded = clean.reduce((s, [, u]) => s + countUnits(u, isVehicle), 0);
+    row.rep = rep.length;
+    row.arty = rep.length ? rep.reduce((s, [, u]) => s + countUnits(u, isArtillery), 0) / rep.length : null;
+    row.veh = rep.length ? rep.reduce((s, [, u]) => s + countUnits(u, isVehicle), 0) / rep.length : null;
+    row.vLostRate = fielded ? clean.reduce((s, [g]) => s + g.mates[id].vlost, 0) / fielded : null; // 每出一台載具賠幾台
+    row.emp = rep.length ? rep.filter(([, , emp]) => emp).length / rep.length : null; // 有點炮位的場次比例
     return row;
   });
 }
 
 // 稱號：[key, squadSummary 的欄位, 比最高(1)或最低(-1), 稱號, 說明, 好壞（"good"｜"bad"｜""）]
 export const SQUAD_TAGS = [
-  ["tank", "vprod", 1, "鐵罐頭成癮", "每場造的載具最多", ""],
+  ["tank", "veh", 1, "鐵罐頭成癮", "每場出場的載具（含呼叫進場）最多", ""],
+  ["arty", "arty", 1, "洗地狂魔", "每場出的火炮（榴彈砲、火箭炮、自走炮）最多", ""],
   ["inf", "sqprod", 1, "人海戰術", "每場造的小隊最多", ""],
   ["build", "bprod", 1, "蓋房仔", "每場蓋的建築最多", ""],
   ["abil", "abil", 1, "技能按到抽筋", "每場放的技能最多", ""],
@@ -317,6 +337,8 @@ export const SQUAD_TAGS = [
   ["sqkill", "sqkill", 1, "滅班專家", "每場殲滅的小隊最多", "good"],
   ["sqlost", "sqLostRate", 1, "整班整班送", "損失的小隊相對造的小隊比例最高", "bad"],
   ["vkill", "vkill", 1, "拆車工", "每場擊毀的載具最多", "good"],
+  ["vlost", "vLostRate", 1, "廢鐵回收商", "損失的載具相對出場的載具比例最高（不算有點炮位的場次）", "bad"],
+  ["emp", "emp", 1, "炮位仔", "點炮位、碉堡類戰鬥群項目的場次比例最高", ""],
   ["cap", "pcap", 1, "插旗狂魔", "每場佔的點最多", "good"],
   ["lose", "lostRate", 1, "漏點大王", "丟的點相對佔的點比例最高", "bad"],
   ["apmhi", "apm", 1, "手速怪", "每分鐘操作數最高", "good"],
@@ -324,13 +346,14 @@ export const SQUAD_TAGS = [
 ];
 const SQUAD_EXT = ["vprod", "sqprod", "bprod", "abil", "cabil", "rein"];
 const SQUAD_EXT_FIELDS = [...SQUAD_EXT, "sqLostRate"]; // 這些稱號看 ext 場數夠不夠
+const SQUAD_REP_FIELDS = ["veh", "arty", "vLostRate", "emp"]; // 這些看 rep（有 cohdb 單位紀錄的場數）
 
 // 每位戰友的稱號 {id: [{key, label, tip, tone, lead}]}：某項「唯一」第一，且領先第二名至少 lead（比例）才給；
 // 場數不到 minGames 的人不參加比較；每人最多 max 個，領先幅度大的優先。
 export function squadTags(rows, { minGames = 5, lead = 0.15, max = 3 } = {}) {
   const out = Object.fromEntries(rows.map((r) => [r.id, []]));
   for (const [key, field, sign, label, tip, tone] of SQUAD_TAGS) {
-    const xs = rows.filter((r) => (SQUAD_EXT_FIELDS.includes(field) ? r.ext : r.games) >= minGames && r[field] != null)
+    const xs = rows.filter((r) => (SQUAD_REP_FIELDS.includes(field) ? r.rep : SQUAD_EXT_FIELDS.includes(field) ? r.ext : r.games) >= minGames && r[field] != null)
       .sort((a, b) => sign * (b[field] - a[field]));
     if (xs.length < 2) continue;
     const first = xs[0][field], second = xs[1][field];

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {
   pickEvidence, confidenceOf, scoreArchetypes, rankBattlegroups,
   bgUnitIndex, requiredBattlegroups, sampleGames, sampleBattlegroups, stepTimings, bgCpIndex, rankSampleWinrates,
-  playerBuildOrder, bgAbilityUses, headerLine, squadGames, squadSummary, squadTags,
+  playerBuildOrder, bgAbilityUses, headerLine, squadGames, squadSummary, squadTags, isArtillery, isVehicle,
 } from "../site/js/advisor.js";
 
 const rec = (wins, losses) => ({ wins, losses, games: wins + losses, winrate: wins / (wins + losses) });
@@ -363,7 +363,7 @@ test("squadTags：漏點大王比的是丟點÷佔點，佔得多丟得也多的
 });
 
 // ---- 戰友稱號 ----
-const tagRow = (id, o) => ({ id, name: String(id), games: 10, ext: 10, dmg: 1000, share: 0.25, kills: 10, deaths: 10, sqkill: 1, sqlost: 1, vkill: 1, vlost: 1, pcap: 5, plost: 2, lostRate: 0.4, kd: 1, sqLostRate: 0.2, apm: 50, vprod: 2, sqprod: 8, bprod: 3, abil: 20, cabil: 2, rein: 10, ...o });
+const tagRow = (id, o) => ({ id, name: String(id), games: 10, ext: 10, rep: 10, arty: 1, veh: 3, vLostRate: 0.3, emp: 0.2, dmg: 1000, share: 0.25, kills: 10, deaths: 10, sqkill: 1, sqlost: 1, vkill: 1, vlost: 1, pcap: 5, plost: 2, lostRate: 0.4, kd: 1, sqLostRate: 0.2, apm: 50, vprod: 2, sqprod: 8, bprod: 3, abil: 20, cabil: 2, rein: 10, ...o });
 const tagKeys = (rows, opt) => Object.fromEntries(Object.entries(squadTags(rows, opt)).map(([id, ts]) => [id, ts.map((t) => t.key)]));
 
 test("squadSummary：新欄位只平均有這個欄位的對局，ext 是那些對局的場數", () => {
@@ -382,24 +382,24 @@ test("squadSummary：新欄位只平均有這個欄位的對局，ext 是那些�
 });
 
 test("squadTags：某項唯一領先第二名夠多才給稱號，並列或差距太小不給", () => {
-  const rows = [tagRow(1, { vprod: 6, pcap: 5.5 }), tagRow(2, { deaths: 30, kd: 0.3 }), tagRow(3, { apm: 20 })];
+  const rows = [tagRow(1, { veh: 9, pcap: 5.5 }), tagRow(2, { deaths: 30, kd: 0.3 }), tagRow(3, { apm: 20 })];
   assert.deepEqual(tagKeys(rows), { 1: ["tank"], 2: ["deaths"], 3: ["apmlo"] }); // pcap 5.5 對 5 只領先 10%，不給
   const [tank] = squadTags(rows)[1];
   assert.deepEqual([tank.label, tank.tone], ["鐵罐頭成癮", ""]);
   assert.equal(squadTags(rows)[2][0].tone, "bad");
-  assert.deepEqual(tagKeys([tagRow(1, { vprod: 6 }), tagRow(2, { vprod: 6 }), tagRow(3)]), { 1: [], 2: [], 3: [] }); // 並列第一
+  assert.deepEqual(tagKeys([tagRow(1, { veh: 9 }), tagRow(2, { veh: 9 }), tagRow(3)]), { 1: [], 2: [], 3: [] }); // 並列第一
 });
 
 test("squadTags：每人最多 max 個，領先幅度大的優先；場數不夠的人不參加比較", () => {
-  const rows = [tagRow(1, { vprod: 4, pcap: 20, kills: 15, abil: 100 }), tagRow(2), tagRow(3)];
+  const rows = [tagRow(1, { veh: 6, pcap: 20, kills: 15, abil: 100 }), tagRow(2), tagRow(3)];
   assert.deepEqual(tagKeys(rows), { 1: ["abil", "cap", "tank"], 2: [], 3: [] }); // 領先 400%、300%、100%、50%，取前三
   assert.deepEqual(tagKeys(rows, { max: 1 })[1], ["abil"]);
   // 3 號只有 2 場：他的超高數字不算，也拿不到稱號；剩下兩人照比
-  assert.deepEqual(tagKeys([tagRow(1, { vprod: 4 }), tagRow(2), tagRow(3, { games: 2, ext: 2, vprod: 99 })]), { 1: ["tank"], 2: [], 3: [] });
+  assert.deepEqual(tagKeys([tagRow(1, { veh: 6 }), tagRow(2), tagRow(3, { games: 2, ext: 2, rep: 2, veh: 99 })]), { 1: ["tank"], 2: [], 3: [] });
   // 新欄位看 ext（有新欄位的場數），舊欄位看 games
-  assert.deepEqual(tagKeys([tagRow(1, { ext: 2, vprod: 99, kills: 20 }), tagRow(2), tagRow(3)]), { 1: ["kills"], 2: [], 3: [] });
+  assert.deepEqual(tagKeys([tagRow(1, { ext: 2, abil: 999, kills: 20 }), tagRow(2), tagRow(3)]), { 1: ["kills"], 2: [], 3: [] });
   // 只剩一個人夠場數就沒得比
-  assert.deepEqual(tagKeys([tagRow(1, { vprod: 9 }), tagRow(2, { games: 1, ext: 1 })]), { 1: [], 2: [] });
+  assert.deepEqual(tagKeys([tagRow(1, { veh: 9 }), tagRow(2, { games: 1, ext: 1, rep: 1 })]), { 1: [], 2: [] });
 });
 
 test("squadTags：損失類稱號看比例——送頭王比殺亡比、整班送比損失÷產量；載具損失沒有稱號", () => {
@@ -411,3 +411,45 @@ test("squadTags：損失類稱號看比例——送頭王比殺亡比、整班�
   // 比例用的是新欄位：有新欄位的場數不夠就不比
   assert.deepEqual(tagKeys([tagRow(1), tagRow(2), tagRow(3, { ext: 2, sqLostRate: 0.9 })]), { 1: [], 2: [], 3: [] });
 });
+
+// ---- 戰友的出場單位（site/data/squad_units.json，來自 cohdb） ----
+test("isArtillery／isVehicle：依 cohdb 的單位名稱分類", () => {
+  const arty = ["Walking Stuka Rocket Launcher", "Nebelwerfer 42 Rocket Launcher Team", "Bishop Self-propelled Artillery", "Wespe Self-propelled Artillery",
+    "Towed Cannone da 105/28 Field Howitzer", "M1 Pack Howitzer Paradrop", "M29 Weasel with M1 Pack Howitzer", "M4A1 Sherman Whizbang", "Land Mattress Team", "M8 Scott SPG", "Towed ML 4.2-inch Heavy Mortar"];
+  const notArty = ["GrW 34 Mortar Team", "ML 3-inch Mortar Team", "le.IG 18 Support Gun Team", "Artillery Officer", "Artillery Observer Squad", "Sturmpanzer IV Brummbär", "Pak 40 Anti-tank Gun Team"];
+  assert.deepEqual(arty.filter((n) => !isArtillery(n)), []);
+  assert.deepEqual(notArty.filter(isArtillery), []);
+  const veh = ["King Tiger Heavy Tank", "M4A3E8 Sherman Easy Eight", "Marder III M Tank Destroyer", "StuG III G Assault Gun", "Sturmpanzer IV Brummbär", "Wirbelwind Flakpanzer",
+    "Kettenkrad Recon Vehicle", "Dingo Light Scout Car", "8 Rad Armored Car", "250 Light Carrier", "2.5-tonne Medical Truck", "Flakvierling Half-track", "Kradschützen Motorcycle Team",
+    "254 Reconnaissance Tractor", "M16 Multiple Gun Motor Carriage", "Walking Stuka Rocket Launcher", "Bishop Self-propelled Artillery", "M8 Scott SPG", "Panzer IV Assault Group",
+    "le.IG 18 Mechanized Group", "250/3 Funkpanzerwagen", "251/16 Flammpanzerwagen", "M29 Weasel with M1 Pack Howitzer", "M4(105) Sherman Bulldozer"];
+  const notVeh = ["Grenadier Squad", "Pak 40 Anti-tank Gun Team", "Towed M5 3-inch Anti-tank Gun", "Anti-tank Gun Team Paradrop", "Nebelwerfer 42 Rocket Launcher Team", "MG 42 Machine Gun Team",
+    "Panzerjäger Squad", "Fallschirmjäger Squad Paradrop", "Transfer Orders - Panzergrenadier Squad", "Infantry Section", "Sniper", "Captain Retinue"];
+  assert.deepEqual(veh.filter((n) => !isVehicle(n)), []);
+  assert.deepEqual(notVeh.filter(isVehicle), []);
+});
+
+test("squadSummary：有 cohdb 單位紀錄的對局才算火炮、出場載具與載具損失比例", () => {
+  const units = {
+    10: { replay_id: 1, players: { 1: { units: { "Walking Stuka Rocket Launcher": 2, "Tiger Heavy Tank": 1, "Grenadier Squad": 5 }, uses: {}, emp: ["Flak 38 Anti-Air Emplacement"] }, 2: { units: { "Grenadier Squad": 4 }, uses: {} } } },
+    11: { replay_id: 2, players: { 1: { units: { "Panzer III L Medium Tank": 3 }, uses: {} } } },
+  };
+  const squad = structuredClone(SQUAD);
+  for (const m of squad.matches) for (const p of m.players) if (p.id === 1) p.vlost = m.id === 10 ? 2 : m.id === 11 ? 1 : 7; // 12 號沒有單位紀錄，那場的 7 台不算
+  const [a, b, c] = squadSummary(squadGames(squad, { kind: "pvp", together: "any2" }), squad.players, units);
+  // 火炮 2 台／2 場；載具 3＋3 台／2 場；10 號那場點了炮位（損失載具會混進炮位），只用 11 號算：損失 1／出場 3
+  assert.deepEqual([a.games, a.rep, a.arty, a.veh, a.vLostRate, a.emp], [3, 2, 1, 3, 1 / 3, 1 / 2]);
+  assert.deepEqual([b.rep, b.arty, b.veh, b.vLostRate, b.emp], [1, 0, 0, null, 0]); // 沒出過載具就沒有比例；舊檔沒有 emp 欄位當作沒點
+  assert.deepEqual([c.rep, c.arty, c.veh, c.vLostRate, c.emp], [0, null, null, null, null]);
+  const [none] = squadSummary(squadGames(squad, { kind: "pvp", together: "any2" }), squad.players); // 沒有 squad_units.json
+  assert.deepEqual([none.rep, none.arty], [0, null]);
+});
+
+test("squadTags：洗地狂魔、廢鐵回收商、鐵罐頭成癮看有單位紀錄的場數", () => {
+  const rows = [tagRow(1, { arty: 3 }), tagRow(2, { vLostRate: 0.8 }), tagRow(3, { emp: 0.6 })];
+  assert.deepEqual(tagKeys(rows), { 1: ["arty"], 2: ["vlost"], 3: ["emp"] });
+  assert.equal(squadTags(rows)[3][0].label, "炮位仔");
+  assert.equal(squadTags(rows)[1][0].label, "洗地狂魔");
+  assert.deepEqual(tagKeys([tagRow(1, { rep: 2, arty: 9, veh: 99, vLostRate: 0.9, emp: 1 }), tagRow(2), tagRow(3)]), { 1: [], 2: [], 3: [] });
+});
+

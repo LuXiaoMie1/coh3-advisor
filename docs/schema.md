@@ -123,3 +123,18 @@
 `matches` 新的在前；`start` 是 Unix 秒、`duration` 是遊戲內秒數（counters 的 `gt`）。`kind`：`pvp`（matchtype_id 1–4、20–23）、`ai`（其他 AUTOMATCH，合作打電腦，只有一隊回報）、`custom`。`size` 是人數最多那一隊的人數。
 `players` 含該場所有玩家；不在名單內的人 `id` 是 `null`（只留數字算全隊合計，不存名字）。`win` 為 `true`／`false`／`null`。
 計數欄位對應 API 的 counters：`dmg`=dmgdone、`kills`=ekills、`deaths`=edeaths、`sqkill`、`sqlost`、`vkill`、`vlost`、`pcap`、`plost`、`cmds`=totalcmds；2026-12-15 起多存 `vprod`（造的載具）、`sqprod`（造的小隊）、`bprod`（蓋的建築）、`abil`（技能次數）、`cabil`（指揮官技能次數）、`rein`=erein（補員人數），更早累積的對局沒有這六個欄位。
+
+## 6. `site/data/squad_units.json`（scripts/fetch_squad_units.py，來源 cohdb.com 上傳的 replay；選用，沒有這個檔只是「戰友對照」少幾列與幾個稱號）
+
+戰友在各場對局實際出的單位，用對局 id 與 `squad.json` 對接（cohdb 的玩家 id 就是 Relic profile id，Match 編號就是 Relic 對局 id）。cohdb 只有被上傳的對局，玩家頁只列最近 20 場；每次執行只抓沒看過的 replay 並累積。
+
+```json
+{"meta": {"source": "cohdb.com", "retrieved_at": "2026-12-14T17:50:00Z", "importer_version": "1"},
+ "seen": [7990712],
+ "matches": {"94780146": {"replay_id": 7990712, "players": {
+   "276669": {"units": {"Grenadier Squad": 3, "Panzer IV Medium Tank": 1}, "uses": {"Stuka Loiter": 5},
+              "emp": ["Flak 36 Anti-tank Gun Emplacement", "Flak 38 Anti-Air Emplacement"]}}}}}
+```
+
+`seen` 是處理過的 replay id（不再抓）。`players` 只有名單內的人。`units` 是單位名稱→次數，含戰鬥群呼叫進場的單位；`uses` 是戰鬥群技能使用次數（不含「Selects …」的解鎖）；`emp` 是該場點了哪些炮位、碉堡類的戰鬥群項目（蓋了幾座沒有紀錄）。
+有 `emp` 的對局，`squad.json` 的 `vlost` 會混進被拆的炮位（2026-12-15 對照 31 場得出：損失載具多於出場載具的幾乎都是這種場次），前端算「載具損失／出場」時不計這些場次。火炮與載具的名稱分類在 `site/js/advisor.js` 的 `ARTY_RE`、`VEHICLE_RE`。

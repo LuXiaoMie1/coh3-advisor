@@ -23,6 +23,7 @@ python scripts/import_gamedata.py --output site/data/gamedata.json
 python scripts/fetch_icons.py        # 補抓 cohdb.json 用到、site/img/ 還沒有的步驟圖示（手動執行，不在每日排程內）
 python scripts/sample_replays.py     # 抽樣高名次玩家近期對局到 site/data/replays.json（手動執行；會累積、已存的不重抓，首次約 1,000 個請求；同時把步驟圖示存進 site/img/。跑完再跑 build_i18n.py 補中文名）
 python scripts/fetch_squad.py --profiles 276669,251957,63495 --output site/data/squad.json   # 「戰友對照」分頁的資料：幾位隊友的近期對戰紀錄（Relic 社群 API，一次一個請求，會累積）
+python scripts/fetch_squad_units.py --profiles 276669,251957,63495 --output site/data/squad_units.json   # 戰友的出場單位（cohdb 上傳的 replay，每人最近 20 場，只抓沒看過的，會累積）：火炮、含呼叫進場的載具
 python -m http.server -d site 8000   # 開 http://localhost:8000
 ```
 

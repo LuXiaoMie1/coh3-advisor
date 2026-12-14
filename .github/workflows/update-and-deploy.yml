@@ -51,6 +51,12 @@ jobs:
         id: squad
         continue-on-error: true
         run: python scripts/fetch_squad.py --profiles 276669,251957,63495 --output site/data/squad.json
+      # 戰友的出場單位：cohdb 每人最近 20 場上傳的 replay，只抓沒看過的（每場兩個請求、間隔 3 秒），會累積
+      - name: Fetch squad units from cohdb
+        id: squadunits
+        continue-on-error: true
+        timeout-minutes: 15
+        run: python scripts/fetch_squad_units.py --profiles 276669,251957,63495 --output site/data/squad_units.json
       - name: Build zh-Hant name table
         id: i18n
         continue-on-error: true
@@ -63,9 +69,9 @@ jobs:
           git diff --cached --quiet || git commit -m "data: daily update $(date -u +%F)"
           git push
       - name: Report importer failures
-        if: steps.cohdb.outcome == 'failure' || steps.matchstats.outcome == 'failure' || steps.gamedata.outcome == 'failure' || steps.replays.outcome == 'failure' || steps.squad.outcome == 'failure' || steps.i18n.outcome == 'failure'
+        if: steps.cohdb.outcome == 'failure' || steps.matchstats.outcome == 'failure' || steps.gamedata.outcome == 'failure' || steps.replays.outcome == 'failure' || steps.squad.outcome == 'failure' || steps.squadunits.outcome == 'failure' || steps.i18n.outcome == 'failure'
         run: |
-          echo "::warning::importer failed: cohdb=${{ steps.cohdb.outcome }} matchstats=${{ steps.matchstats.outcome }} gamedata=${{ steps.gamedata.outcome }} replays=${{ steps.replays.outcome }} squad=${{ steps.squad.outcome }} i18n=${{ steps.i18n.outcome }}"
+          echo "::warning::importer failed: cohdb=${{ steps.cohdb.outcome }} matchstats=${{ steps.matchstats.outcome }} gamedata=${{ steps.gamedata.outcome }} replays=${{ steps.replays.outcome }} squad=${{ steps.squad.outcome }} squadunits=${{ steps.squadunits.outcome }} i18n=${{ steps.i18n.outcome }}"
 
   deploy:
     needs: [update]
