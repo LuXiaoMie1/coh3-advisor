@@ -1,4 +1,4 @@
-import { scoreArchetypes, rankBattlegroups, bgUnitIndex, requiredBattlegroups, sampleGames, sampleBattlegroups, stepTimings, bgCpIndex, rankSampleWinrates, playerBuildOrder, bgAbilityUses, headerLine, squadGames, squadSummary, MIN_SAMPLE } from "./advisor.js";
+import { scoreArchetypes, rankBattlegroups, bgUnitIndex, requiredBattlegroups, sampleGames, sampleBattlegroups, stepTimings, bgCpIndex, rankSampleWinrates, playerBuildOrder, bgAbilityUses, headerLine, squadGames, squadSummary, squadTags, MIN_SAMPLE } from "./advisor.js";
 
 const FACTIONS = { usf: "美軍", british: "英軍", wehrmacht: "國防軍", dak: "非洲軍團" };
 const ALLY = new Set(["usf", "british"]);
@@ -300,10 +300,12 @@ function viewSquad() {
     const hi = Math.max(...xs), lo = Math.min(...xs);
     return (r) => (xs.length < 2 || hi === lo || !r.games || r[key] == null ? "" : r[key] === (better ? hi : lo) ? " best" : r[key] === (better ? lo : hi) ? " worst" : "");
   };
+  const tags = squadTags(rows);
   const worstDmg = Math.max(...rows.map((r) => r.bottomDmg));
   const verdict = worstDmg ? `傷害墊底最多的是 <b>${rows.filter((r) => r.bottomDmg === worstDmg).map((r) => esc(r.name)).join("、")}</b>（${worstDmg} 場）。` : "";
-  const summary = `<div class="card"><h3>總表（每場平均）</h3><p>${verdict}<span class="meta">綠色是該列最好、紅色最差。「墊底」只在同場的戰友之間比，並列不算。</span></p>
+  const summary = `<div class="card"><h3>總表（每場平均）</h3><p>${verdict}<span class="meta">綠色是該列最好、紅色最差。「墊底」只在同場的戰友之間比，並列不算。稱號給某項唯一第一、且領先第二名 15% 以上的人（至少 5 場才參加比較），每人最多三個，滑鼠移上去看依據。</span></p>
     <div class="scroll"><table><tr><th>項目</th>${rows.map((r) => `<th class="num">${esc(r.name)}</th>`).join("")}</tr>
+    <tr><td>稱號</td>${rows.map((r) => `<td class="num">${tags[r.id].map((t) => `<span class="tag ${t.tone}" title="${esc(t.tip)}">${esc(t.label)}</span>`).join("<br>") || `<span class="meta">—</span>`}</td>`).join("")}</tr>
     <tr><td>場數（勝）</td>${rows.map((r) => `<td class="num">${num(r.games)}（${num(r.wins)}）</td>`).join("")}</tr>
     ${SQUAD_ROWS.map(([label, key, fmt, better]) => { const m = mark(key, better); return `<tr><td>${label}${key === "share" ? `<br><span class="meta">平均分攤是 ${pct(rows.find((r) => r.games)?.fair)}</span>` : ""}</td>${rows.map((r) => `<td class="num${m(r)}">${r.games && r[key] != null ? fmt(r[key]) : "—"}</td>`).join("")}</tr>`; }).join("")}
     </table></div></div>`;
@@ -326,7 +328,7 @@ function viewSquad() {
       <td class="${g.win ? "pos" : "neg"}">${g.win ? "勝" : "敗"}</td><td class="num">${clockTime(g.match.duration)}</td>${players.map((p) => cell(g, p.id)).join("")}</tr>`).join("")}
     </table></div>${pager}</div>`;
   const note = `<p class="meta">資料來自 Relic 官方社群 API 的近期對戰紀錄（每種模式只回最近約 30 場，之後每次更新會累積）。數字是遊戲結算的原始計數：
-    傷害 dmgdone、擊殺 ekills、陣亡 edeaths、小隊 sqkill／sqlost、載具 vkill／vlost、據點 pcap／plost、操作數 totalcmds。傷害低不一定等於拖累，佔點、支援、反裝甲都不會反映在傷害上。</p>`;
+    傷害 dmgdone、擊殺 ekills、陣亡 edeaths、小隊 sqkill／sqlost、載具 vkill／vlost、據點 pcap／plost、操作數 totalcmds。稱號另外用到 vprod、sqprod、bprod、abil、cabil、erein（2026-12-15 起才有存，只算有這些欄位的對局）。傷害低不一定等於拖累，佔點、支援、反裝甲都不會反映在傷害上。</p>`;
   return head + summary + list + note;
 }
 

@@ -134,3 +134,5 @@
 - □ 手工 build 層（從統計起草＋信心等級）
 - □ GitHub Action＋Pages 部署（需使用者 gh auth login）
   - ✓ 2026-12-15 暫時拿掉第四位 MINE NOT MINE（使用者要求「先拿掉」）：排程與 README 的 `--profiles` 改回三人；`squad.json` 裡他的 id 改成 null、只有他一人的 10 場移除（225 → 215 場）。前端沒動，「至少三人」現在等同「全員同隊」。要加回來：`--profiles` 補上 1324233 重抓即可（舊場次只能拿回 API 還留著的部分）
+  - ✓ 2026-12-15 戰友稱號（使用者要求，嘴砲風格）：`fetch_squad.py` 多存 `vprod`／`sqprod`／`bprod`／`abil`／`cabil`／`rein`（舊對局沒有，`squadSummary` 只平均有這些欄位的場次，場數在 `ext`）；`advisor.js` 加 `SQUAD_TAGS`（18 個稱號）與 `squadTags`：某項唯一第一且領先第二名 ≥15%、至少 5 場才比，每人最多 3 個、領先幅度大的優先。總表多一列「稱號」，跟著篩選條件變。紅→綠，前端 32、Python 103；無頭 Edge 截圖看過
+    - 沒做「愛玩火炮」：API 只有載具／小隊總數，不分兵種，要認火炮得解析 replay

@@ -289,6 +289,50 @@ export function squadSummary(games, players) {
     row.fair = n ? sum((g) => 1 / g.team.length) / n : null;
     row.bottomDmg = mine.filter((g) => g.bottom.dmg === id).length;
     row.bottomDeaths = mine.filter((g) => g.bottom.deaths === id).length;
+    // 2026-12-15 才開始存的欄位：只平均有這些欄位的對局
+    const ext = mine.filter((g) => g.mates[id].vprod != null);
+    row.ext = ext.length;
+    for (const k of SQUAD_EXT) row[k] = ext.length ? ext.reduce((s, g) => s + (g.mates[id][k] || 0), 0) / ext.length : null;
     return row;
   });
+}
+
+// 稱號：[key, squadSummary 的欄位, 比最高(1)或最低(-1), 稱號, 說明, 好壞（"good"｜"bad"｜""）]
+export const SQUAD_TAGS = [
+  ["tank", "vprod", 1, "鐵罐頭成癮", "每場造的載具最多", ""],
+  ["inf", "sqprod", 1, "人海戰術", "每場造的小隊最多", ""],
+  ["build", "bprod", 1, "蓋房仔", "每場蓋的建築最多", ""],
+  ["abil", "abil", 1, "技能按到抽筋", "每場放的技能最多", ""],
+  ["cabil", "cabil", 1, "呼叫支援成癮", "每場用的指揮官技能最多", ""],
+  ["rein", "rein", 1, "補兵補到破產", "每場補員人數最多", "bad"],
+  ["carry", "share", 1, "全隊的爹", "佔全隊傷害最高", "good"],
+  ["leech", "share", -1, "專業混分", "佔全隊傷害最低", "bad"],
+  ["kills", "kills", 1, "絞肉機", "每場擊殺最多", "good"],
+  ["deaths", "deaths", 1, "送頭王", "每場陣亡最多", "bad"],
+  ["sqkill", "sqkill", 1, "滅班專家", "每場殲滅的小隊最多", "good"],
+  ["sqlost", "sqlost", 1, "整班整班送", "每場損失的小隊最多", "bad"],
+  ["vkill", "vkill", 1, "拆車工", "每場擊毀的載具最多", "good"],
+  ["vlost", "vlost", 1, "廢鐵回收商", "每場損失的載具最多", "bad"],
+  ["cap", "pcap", 1, "插旗狂魔", "每場佔的點最多", "good"],
+  ["lose", "plost", 1, "漏點大王", "每場丟的點最多", "bad"],
+  ["apmhi", "apm", 1, "手速怪", "每分鐘操作數最高", "good"],
+  ["apmlo", "apm", -1, "夢遊中", "每分鐘操作數最低", "bad"],
+];
+const SQUAD_EXT = ["vprod", "sqprod", "bprod", "abil", "cabil", "rein"];
+
+// 每位戰友的稱號 {id: [{key, label, tip, tone, lead}]}：某項「唯一」第一，且領先第二名至少 lead（比例）才給；
+// 場數不到 minGames 的人不參加比較；每人最多 max 個，領先幅度大的優先。
+export function squadTags(rows, { minGames = 5, lead = 0.15, max = 3 } = {}) {
+  const out = Object.fromEntries(rows.map((r) => [r.id, []]));
+  for (const [key, field, sign, label, tip, tone] of SQUAD_TAGS) {
+    const xs = rows.filter((r) => (SQUAD_EXT.includes(field) ? r.ext : r.games) >= minGames && r[field] != null)
+      .sort((a, b) => sign * (b[field] - a[field]));
+    if (xs.length < 2) continue;
+    const first = xs[0][field], second = xs[1][field];
+    if (first === second) continue;
+    const gap = second ? Math.abs(first - second) / Math.abs(second) : Infinity;
+    if (gap >= lead) out[xs[0].id].push({ key, label, tip, tone, lead: gap });
+  }
+  for (const id of Object.keys(out)) out[id] = out[id].sort((a, b) => b.lead - a.lead).slice(0, max);
+  return out;
 }

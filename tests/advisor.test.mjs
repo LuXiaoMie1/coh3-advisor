@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {
   pickEvidence, confidenceOf, scoreArchetypes, rankBattlegroups,
   bgUnitIndex, requiredBattlegroups, sampleGames, sampleBattlegroups, stepTimings, bgCpIndex, rankSampleWinrates,
-  playerBuildOrder, bgAbilityUses, headerLine, squadGames, squadSummary,
+  playerBuildOrder, bgAbilityUses, headerLine, squadGames, squadSummary, squadTags,
 } from "../site/js/advisor.js";
 
 const rec = (wins, losses) => ({ wins, losses, games: wins + losses, winrate: wins / (wins + losses) });
@@ -355,3 +355,42 @@ test("squadSummary：每人的平均、佔全隊傷害、墊底次數", () => {
   assert.deepEqual([a.bottomDeaths, b.bottomDeaths, c.bottomDeaths], [1, 0, 0]); // 第二場三人陣亡相同，不算誰墊底
   assert.equal(squadSummary([], SQUAD.players)[0].games, 0);
 });
+
+// ---- 戰友稱號 ----
+const tagRow = (id, o) => ({ id, name: String(id), games: 10, ext: 10, dmg: 1000, share: 0.25, kills: 10, deaths: 10, sqkill: 1, sqlost: 1, vkill: 1, vlost: 1, pcap: 5, plost: 2, apm: 50, vprod: 2, sqprod: 8, bprod: 3, abil: 20, cabil: 2, rein: 10, ...o });
+const tagKeys = (rows, opt) => Object.fromEntries(Object.entries(squadTags(rows, opt)).map(([id, ts]) => [id, ts.map((t) => t.key)]));
+
+test("squadSummary：新欄位只平均有這個欄位的對局，ext 是那些對局的場數", () => {
+  const withExt = (p, vprod) => ({ ...p, vprod, sqprod: 6, bprod: 1, abil: 9, cabil: 1, rein: 4 });
+  const squad = { players: [{ id: 1, name: "A" }], matches: [
+    { id: 1, start: 3, duration: 600, kind: "pvp", size: 1, map: "m", players: [withExt(sp(1, 0, true, 1, 1, 1), 4), sp(null, 1, false, 1, 1, 1)] },
+    { id: 2, start: 2, duration: 600, kind: "pvp", size: 1, map: "m", players: [withExt(sp(1, 0, true, 1, 1, 1), 2), sp(null, 1, false, 1, 1, 1)] },
+    { id: 3, start: 1, duration: 600, kind: "pvp", size: 1, map: "m", players: [sp(1, 0, true, 1, 1, 1), sp(null, 1, false, 1, 1, 1)] }, // 舊資料，沒有新欄位
+  ] };
+  const [a] = squadSummary(squadGames(squad, { together: "any1" }), squad.players);
+  assert.deepEqual([a.games, a.ext, a.vprod, a.rein], [3, 2, 3, 4]);
+  const [old] = squadSummary(squadGames(SQUAD, { together: "all" }), SQUAD.players);
+  assert.deepEqual([old.ext, old.vprod], [0, null]);
+});
+
+test("squadTags：某項唯一領先第二名夠多才給稱號，並列或差距太小不給", () => {
+  const rows = [tagRow(1, { vprod: 6, pcap: 5.5 }), tagRow(2, { deaths: 30 }), tagRow(3, { apm: 20 })];
+  assert.deepEqual(tagKeys(rows), { 1: ["tank"], 2: ["deaths"], 3: ["apmlo"] }); // pcap 5.5 對 5 只領先 10%，不給
+  const [tank] = squadTags(rows)[1];
+  assert.deepEqual([tank.label, tank.tone], ["鐵罐頭成癮", ""]);
+  assert.equal(squadTags(rows)[2][0].tone, "bad");
+  assert.deepEqual(tagKeys([tagRow(1, { vprod: 6 }), tagRow(2, { vprod: 6 }), tagRow(3)]), { 1: [], 2: [], 3: [] }); // 並列第一
+});
+
+test("squadTags：每人最多 max 個，領先幅度大的優先；場數不夠的人不參加比較", () => {
+  const rows = [tagRow(1, { vprod: 4, pcap: 20, kills: 15, abil: 100 }), tagRow(2), tagRow(3)];
+  assert.deepEqual(tagKeys(rows), { 1: ["abil", "cap", "tank"], 2: [], 3: [] }); // 領先 400%、300%、100%、50%，取前三
+  assert.deepEqual(tagKeys(rows, { max: 1 })[1], ["abil"]);
+  // 3 號只有 2 場：他的超高數字不算，也拿不到稱號；剩下兩人照比
+  assert.deepEqual(tagKeys([tagRow(1, { vprod: 4 }), tagRow(2), tagRow(3, { games: 2, ext: 2, vprod: 99 })]), { 1: ["tank"], 2: [], 3: [] });
+  // 新欄位看 ext（有新欄位的場數），舊欄位看 games
+  assert.deepEqual(tagKeys([tagRow(1, { ext: 2, vprod: 99, kills: 20 }), tagRow(2), tagRow(3)]), { 1: ["kills"], 2: [], 3: [] });
+  // 只剩一個人夠場數就沒得比
+  assert.deepEqual(tagKeys([tagRow(1, { vprod: 9 }), tagRow(2, { games: 1, ext: 1 })]), { 1: [], 2: [] });
+});
+

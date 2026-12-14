@@ -43,7 +43,9 @@ RACES = {129494: "usf", 137123: "wehrmacht", 198437: "dak", 203852: "british", 1
 PVP_MATCHTYPES = {1, 2, 3, 4, 20, 21, 22, 23}
 # output key -> key in the API's per-player "counters" JSON
 COUNTERS = {"dmg": "dmgdone", "kills": "ekills", "deaths": "edeaths", "sqkill": "sqkill", "sqlost": "sqlost",
-            "vkill": "vkill", "vlost": "vlost", "pcap": "pcap", "plost": "plost", "cmds": "totalcmds"}
+            "vkill": "vkill", "vlost": "vlost", "pcap": "pcap", "plost": "plost", "cmds": "totalcmds",
+            # produced vehicles / squads / buildings, abilities and commander abilities used, models reinforced
+            "vprod": "vprod", "sqprod": "sqprod", "bprod": "bprod", "abil": "abil", "cabil": "cabil", "rein": "erein"}
 
 
 class FetchError(Exception):

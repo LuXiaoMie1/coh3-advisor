@@ -40,7 +40,8 @@ class NormalizeTests(unittest.TestCase):
         jack = next(p for p in m["players"] if p["id"] == JACK)
         self.assertEqual(jack, {"id": JACK, "team": 1, "faction": "wehrmacht", "win": False,
                                 "dmg": 2864, "kills": 40, "deaths": 62, "sqkill": 2, "sqlost": 4,
-                                "vkill": 0, "vlost": 0, "pcap": 4, "plost": 2, "cmds": 593})
+                                "vkill": 0, "vlost": 0, "pcap": 4, "plost": 2, "cmds": 593,
+                                "vprod": 1, "sqprod": 10, "bprod": 8, "abil": 39, "cabil": 0, "rein": 30})
 
     def test_strangers_are_anonymous(self):
         m = self.by_id[94597879]

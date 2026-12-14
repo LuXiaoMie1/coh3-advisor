@@ -122,4 +122,4 @@
 
 `matches` 新的在前；`start` 是 Unix 秒、`duration` 是遊戲內秒數（counters 的 `gt`）。`kind`：`pvp`（matchtype_id 1–4、20–23）、`ai`（其他 AUTOMATCH，合作打電腦，只有一隊回報）、`custom`。`size` 是人數最多那一隊的人數。
 `players` 含該場所有玩家；不在名單內的人 `id` 是 `null`（只留數字算全隊合計，不存名字）。`win` 為 `true`／`false`／`null`。
-計數欄位對應 API 的 counters：`dmg`=dmgdone、`kills`=ekills、`deaths`=edeaths、`sqkill`、`sqlost`、`vkill`、`vlost`、`pcap`、`plost`、`cmds`=totalcmds。
+計數欄位對應 API 的 counters：`dmg`=dmgdone、`kills`=ekills、`deaths`=edeaths、`sqkill`、`sqlost`、`vkill`、`vlost`、`pcap`、`plost`、`cmds`=totalcmds；2026-12-15 起多存 `vprod`（造的載具）、`sqprod`（造的小隊）、`bprod`（蓋的建築）、`abil`（技能次數）、`cabil`（指揮官技能次數）、`rein`=erein（補員人數），更早累積的對局沒有這六個欄位。
