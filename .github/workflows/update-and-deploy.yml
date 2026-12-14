@@ -50,7 +50,7 @@ jobs:
       - name: Fetch squad match history
         id: squad
         continue-on-error: true
-        run: python scripts/fetch_squad.py --profiles 276669,251957,63495,1324233 --output site/data/squad.json
+        run: python scripts/fetch_squad.py --profiles 276669,251957,63495 --output site/data/squad.json
       - name: Build zh-Hant name table
         id: i18n
         continue-on-error: true

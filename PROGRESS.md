@@ -133,3 +133,4 @@
 - 已知限制：BG 統計只有全模式；英／德／DAK 的 archetype 只有 2–3 個（variant 頁被 robots 禁，只有索引頁數字）
 - □ 手工 build 層（從統計起草＋信心等級）
 - □ GitHub Action＋Pages 部署（需使用者 gh auth login）
+  - ✓ 2026-12-15 暫時拿掉第四位 MINE NOT MINE（使用者要求「先拿掉」）：排程與 README 的 `--profiles` 改回三人；`squad.json` 裡他的 id 改成 null、只有他一人的 10 場移除（225 → 215 場）。前端沒動，「至少三人」現在等同「全員同隊」。要加回來：`--profiles` 補上 1324233 重抓即可（舊場次只能拿回 API 還留著的部分）
