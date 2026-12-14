@@ -363,7 +363,7 @@ test("squadTags：漏點大王比的是丟點÷佔點，佔得多丟得也多的
 });
 
 // ---- 戰友稱號 ----
-const tagRow = (id, o) => ({ id, name: String(id), games: 10, ext: 10, dmg: 1000, share: 0.25, kills: 10, deaths: 10, sqkill: 1, sqlost: 1, vkill: 1, vlost: 1, pcap: 5, plost: 2, lostRate: 0.4, kd: 1, sqLostRate: 0.2, vLostRate: 0.5, apm: 50, vprod: 2, sqprod: 8, bprod: 3, abil: 20, cabil: 2, rein: 10, ...o });
+const tagRow = (id, o) => ({ id, name: String(id), games: 10, ext: 10, dmg: 1000, share: 0.25, kills: 10, deaths: 10, sqkill: 1, sqlost: 1, vkill: 1, vlost: 1, pcap: 5, plost: 2, lostRate: 0.4, kd: 1, sqLostRate: 0.2, apm: 50, vprod: 2, sqprod: 8, bprod: 3, abil: 20, cabil: 2, rein: 10, ...o });
 const tagKeys = (rows, opt) => Object.fromEntries(Object.entries(squadTags(rows, opt)).map(([id, ts]) => [id, ts.map((t) => t.key)]));
 
 test("squadSummary：新欄位只平均有這個欄位的對局，ext 是那些對局的場數", () => {
@@ -377,8 +377,8 @@ test("squadSummary：新欄位只平均有這個欄位的對局，ext 是那些�
   assert.deepEqual([a.games, a.ext, a.vprod, a.rein], [3, 2, 3, 4]);
   const [old] = squadSummary(squadGames(SQUAD, { together: "all" }), SQUAD.players);
   assert.deepEqual([old.ext, old.vprod], [0, null]);
-  assert.deepEqual([a.sqLostRate, a.vLostRate], [4 / 12, 0]); // 有新欄位的兩場：損失 4 班／造 12 班；載具 0／6
-  assert.deepEqual([old.sqLostRate, old.vLostRate], [null, null]);
+  assert.equal(a.sqLostRate, 4 / 12); // 有新欄位的兩場：損失 4 班／造 12 班
+  assert.equal(old.sqLostRate, null);
 });
 
 test("squadTags：某項唯一領先第二名夠多才給稱號，並列或差距太小不給", () => {
@@ -402,12 +402,12 @@ test("squadTags：每人最多 max 個，領先幅度大的優先；場數不夠
   assert.deepEqual(tagKeys([tagRow(1, { vprod: 9 }), tagRow(2, { games: 1, ext: 1 })]), { 1: [], 2: [] });
 });
 
-test("squadTags：損失類稱號看比例——送頭王比殺亡比、整班送與廢鐵比損失÷產量", () => {
-  // 1 號死最多、班和載具也賠最多，但殺得多、造得多，比例都不是最差；3 號才是
-  const rows = [tagRow(1, { deaths: 40, kills: 60, kd: 1.5, sqlost: 9, sqLostRate: 0.2, vlost: 6, vLostRate: 0.5 }), tagRow(2), tagRow(3, { kd: 0.5, sqLostRate: 0.6, vLostRate: 0.9 })];
+test("squadTags：損失類稱號看比例——送頭王比殺亡比、整班送比損失÷產量；載具損失沒有稱號", () => {
+  // 1 號死最多、班和載具也賠最多（載具損失不給稱號：產量不含呼叫進場的），但殺得多、造得多，比例都不是最差；3 號才是
+  const rows = [tagRow(1, { deaths: 40, kills: 60, kd: 1.5, sqlost: 9, sqLostRate: 0.2, vlost: 6 }), tagRow(2), tagRow(3, { kd: 0.5, sqLostRate: 0.6 })];
   const t = tagKeys(rows, { max: 9 });
   assert.deepEqual(t[1], ["kills"]);
-  assert.deepEqual(t[3].sort(), ["deaths", "sqlost", "vlost"]);
+  assert.deepEqual(t[3].sort(), ["deaths", "sqlost"]);
   // 比例用的是新欄位：有新欄位的場數不夠就不比
-  assert.deepEqual(tagKeys([tagRow(1), tagRow(2), tagRow(3, { ext: 2, sqLostRate: 0.9, vLostRate: 0.9 })]), { 1: [], 2: [], 3: [] });
+  assert.deepEqual(tagKeys([tagRow(1), tagRow(2), tagRow(3, { ext: 2, sqLostRate: 0.9 })]), { 1: [], 2: [], 3: [] });
 });

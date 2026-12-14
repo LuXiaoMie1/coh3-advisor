@@ -295,10 +295,9 @@ export function squadSummary(games, players) {
     const ext = mine.filter((g) => g.mates[id].vprod != null);
     row.ext = ext.length;
     for (const k of SQUAD_EXT) row[k] = ext.length ? ext.reduce((s, g) => s + (g.mates[id][k] || 0), 0) / ext.length : null;
-    // 損失相對產量（只能用有產量欄位的對局）：每造一班賠幾班、每造一台載具賠幾台
+    // 損失相對產量（只能用有產量欄位的對局）：每造一班賠幾班。載具不比：vprod 不含戰鬥群呼叫進場的載具，比例會冤枉常叫支援的人
     const extSum = (k) => ext.reduce((s, g) => s + (g.mates[id][k] || 0), 0);
     row.sqLostRate = extSum("sqprod") ? extSum("sqlost") / extSum("sqprod") : null;
-    row.vLostRate = extSum("vprod") ? extSum("vlost") / extSum("vprod") : null;
     return row;
   });
 }
@@ -318,14 +317,13 @@ export const SQUAD_TAGS = [
   ["sqkill", "sqkill", 1, "滅班專家", "每場殲滅的小隊最多", "good"],
   ["sqlost", "sqLostRate", 1, "整班整班送", "損失的小隊相對造的小隊比例最高", "bad"],
   ["vkill", "vkill", 1, "拆車工", "每場擊毀的載具最多", "good"],
-  ["vlost", "vLostRate", 1, "廢鐵回收商", "損失的載具相對造的載具比例最高", "bad"],
   ["cap", "pcap", 1, "插旗狂魔", "每場佔的點最多", "good"],
   ["lose", "lostRate", 1, "漏點大王", "丟的點相對佔的點比例最高", "bad"],
   ["apmhi", "apm", 1, "手速怪", "每分鐘操作數最高", "good"],
   ["apmlo", "apm", -1, "夢遊中", "每分鐘操作數最低", "bad"],
 ];
 const SQUAD_EXT = ["vprod", "sqprod", "bprod", "abil", "cabil", "rein"];
-const SQUAD_EXT_FIELDS = [...SQUAD_EXT, "sqLostRate", "vLostRate"]; // 這些稱號看 ext 場數夠不夠
+const SQUAD_EXT_FIELDS = [...SQUAD_EXT, "sqLostRate"]; // 這些稱號看 ext 場數夠不夠
 
 // 每位戰友的稱號 {id: [{key, label, tip, tone, lead}]}：某項「唯一」第一，且領先第二名至少 lead（比例）才給；
 // 場數不到 minGames 的人不參加比較；每人最多 max 個，領先幅度大的優先。
