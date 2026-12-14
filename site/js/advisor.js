@@ -286,6 +286,8 @@ export function squadSummary(games, players) {
     row.kd = deaths ? sum((g) => g.mates[id].kills) / deaths : null;
     row.apm = minutes ? sum((g) => g.mates[id].cmds) / minutes : null;
     row.share = teamDmg ? sum((g) => g.mates[id].dmg) / teamDmg : null;
+    const capped = sum((g) => g.mates[id].pcap);
+    row.lostRate = capped ? sum((g) => g.mates[id].plost) / capped : null; // 每佔一個點丟幾個
     row.fair = n ? sum((g) => 1 / g.team.length) / n : null;
     row.bottomDmg = mine.filter((g) => g.bottom.dmg === id).length;
     row.bottomDeaths = mine.filter((g) => g.bottom.deaths === id).length;
@@ -314,7 +316,7 @@ export const SQUAD_TAGS = [
   ["vkill", "vkill", 1, "拆車工", "每場擊毀的載具最多", "good"],
   ["vlost", "vlost", 1, "廢鐵回收商", "每場損失的載具最多", "bad"],
   ["cap", "pcap", 1, "插旗狂魔", "每場佔的點最多", "good"],
-  ["lose", "plost", 1, "漏點大王", "每場丟的點最多", "bad"],
+  ["lose", "lostRate", 1, "漏點大王", "丟的點相對佔的點比例最高", "bad"],
   ["apmhi", "apm", 1, "手速怪", "每分鐘操作數最高", "good"],
   ["apmlo", "apm", -1, "夢遊中", "每分鐘操作數最低", "bad"],
 ];

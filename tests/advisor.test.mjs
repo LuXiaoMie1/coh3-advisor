@@ -353,11 +353,17 @@ test("squadSummary：每人的平均、佔全隊傷害、墊底次數", () => {
   assert.equal(a.fair, (1 / 4 + 1 / 3) / 2);
   assert.deepEqual([a.bottomDmg, b.bottomDmg, c.bottomDmg], [1, 0, 1]);
   assert.deepEqual([a.bottomDeaths, b.bottomDeaths, c.bottomDeaths], [1, 0, 0]); // 第二場三人陣亡相同，不算誰墊底
+  assert.equal(a.lostRate, 2 / 8);           // 兩場共丟 2 個點、佔 8 個點
   assert.equal(squadSummary([], SQUAD.players)[0].games, 0);
 });
 
+test("squadTags：漏點大王比的是丟點÷佔點，佔得多丟得也多的人不算", () => {
+  // 1 號丟的點最多（4 對 2），但他佔了 20 個，比例 0.2 反而最低
+  assert.deepEqual(tagKeys([tagRow(1, { pcap: 20, plost: 4, lostRate: 0.2 }), tagRow(2), tagRow(3, { lostRate: 0.8 })]), { 1: ["cap"], 2: [], 3: ["lose"] });
+});
+
 // ---- 戰友稱號 ----
-const tagRow = (id, o) => ({ id, name: String(id), games: 10, ext: 10, dmg: 1000, share: 0.25, kills: 10, deaths: 10, sqkill: 1, sqlost: 1, vkill: 1, vlost: 1, pcap: 5, plost: 2, apm: 50, vprod: 2, sqprod: 8, bprod: 3, abil: 20, cabil: 2, rein: 10, ...o });
+const tagRow = (id, o) => ({ id, name: String(id), games: 10, ext: 10, dmg: 1000, share: 0.25, kills: 10, deaths: 10, sqkill: 1, sqlost: 1, vkill: 1, vlost: 1, pcap: 5, plost: 2, lostRate: 0.4, apm: 50, vprod: 2, sqprod: 8, bprod: 3, abil: 20, cabil: 2, rein: 10, ...o });
 const tagKeys = (rows, opt) => Object.fromEntries(Object.entries(squadTags(rows, opt)).map(([id, ts]) => [id, ts.map((t) => t.key)]));
 
 test("squadSummary：新欄位只平均有這個欄位的對局，ext 是那些對局的場數", () => {
