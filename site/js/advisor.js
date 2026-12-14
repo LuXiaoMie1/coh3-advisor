@@ -295,6 +295,10 @@ export function squadSummary(games, players) {
     const ext = mine.filter((g) => g.mates[id].vprod != null);
     row.ext = ext.length;
     for (const k of SQUAD_EXT) row[k] = ext.length ? ext.reduce((s, g) => s + (g.mates[id][k] || 0), 0) / ext.length : null;
+    // 損失相對產量（只能用有產量欄位的對局）：每造一班賠幾班、每造一台載具賠幾台
+    const extSum = (k) => ext.reduce((s, g) => s + (g.mates[id][k] || 0), 0);
+    row.sqLostRate = extSum("sqprod") ? extSum("sqlost") / extSum("sqprod") : null;
+    row.vLostRate = extSum("vprod") ? extSum("vlost") / extSum("vprod") : null;
     return row;
   });
 }
@@ -310,24 +314,25 @@ export const SQUAD_TAGS = [
   ["carry", "share", 1, "全隊的爹", "佔全隊傷害最高", "good"],
   ["leech", "share", -1, "專業混分", "佔全隊傷害最低", "bad"],
   ["kills", "kills", 1, "絞肉機", "每場擊殺最多", "good"],
-  ["deaths", "deaths", 1, "送頭王", "每場陣亡最多", "bad"],
+  ["deaths", "kd", -1, "送頭王", "殺／亡比最低", "bad"],
   ["sqkill", "sqkill", 1, "滅班專家", "每場殲滅的小隊最多", "good"],
-  ["sqlost", "sqlost", 1, "整班整班送", "每場損失的小隊最多", "bad"],
+  ["sqlost", "sqLostRate", 1, "整班整班送", "損失的小隊相對造的小隊比例最高", "bad"],
   ["vkill", "vkill", 1, "拆車工", "每場擊毀的載具最多", "good"],
-  ["vlost", "vlost", 1, "廢鐵回收商", "每場損失的載具最多", "bad"],
+  ["vlost", "vLostRate", 1, "廢鐵回收商", "損失的載具相對造的載具比例最高", "bad"],
   ["cap", "pcap", 1, "插旗狂魔", "每場佔的點最多", "good"],
   ["lose", "lostRate", 1, "漏點大王", "丟的點相對佔的點比例最高", "bad"],
   ["apmhi", "apm", 1, "手速怪", "每分鐘操作數最高", "good"],
   ["apmlo", "apm", -1, "夢遊中", "每分鐘操作數最低", "bad"],
 ];
 const SQUAD_EXT = ["vprod", "sqprod", "bprod", "abil", "cabil", "rein"];
+const SQUAD_EXT_FIELDS = [...SQUAD_EXT, "sqLostRate", "vLostRate"]; // 這些稱號看 ext 場數夠不夠
 
 // 每位戰友的稱號 {id: [{key, label, tip, tone, lead}]}：某項「唯一」第一，且領先第二名至少 lead（比例）才給；
 // 場數不到 minGames 的人不參加比較；每人最多 max 個，領先幅度大的優先。
 export function squadTags(rows, { minGames = 5, lead = 0.15, max = 3 } = {}) {
   const out = Object.fromEntries(rows.map((r) => [r.id, []]));
   for (const [key, field, sign, label, tip, tone] of SQUAD_TAGS) {
-    const xs = rows.filter((r) => (SQUAD_EXT.includes(field) ? r.ext : r.games) >= minGames && r[field] != null)
+    const xs = rows.filter((r) => (SQUAD_EXT_FIELDS.includes(field) ? r.ext : r.games) >= minGames && r[field] != null)
       .sort((a, b) => sign * (b[field] - a[field]));
     if (xs.length < 2) continue;
     const first = xs[0][field], second = xs[1][field];
