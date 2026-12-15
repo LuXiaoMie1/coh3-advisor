@@ -143,3 +143,4 @@
     - 查證結果：API 的 `vprod` 其實有含呼叫進場的載具（與 cohdb 出場數幾乎逐場一致），先前「vprod 不含呼叫」的猜測是錯的；真因是 `vlost` 把被拆的炮位算進去（異常場次全是空軍 Flak 炮位／義大利海防）。所以「廢鐵回收商」不算有點炮位的場次
     - 做不到：炮位蓋了幾座（cohdb 沒有工兵建造紀錄，只知道有沒有點那個戰鬥群項目）
   - ✓ 2026-12-15 把第四位 MINE NOT MINE（1324233）加回來（使用者要求）：排程與 README 的 `fetch_squad.py`、`fetch_squad_units.py` 兩行 `--profiles` 都補回四人並重抓。API 只還留著他 33 場，另外 10 場（7 場只有他一人、3 場 id 被改成 null）從 `f457c6f` 的舊 `squad.json` 補回，共 236 場、他 43 場；補回的 7 場沒有產量類欄位（跟其他舊對局一樣）。`squad_units.json` 49 場。前端 37、Python 112 全過
+  - ✓ 2026-12-15 右上角「同步戰績」按鈕（使用者要求自己按，已上線 `289d6e7`）：`site/js/sync.js` 的 `syncSquad` 用存在瀏覽器 localStorage（`coh3-sync-token`）的 GitHub fine-grained token（Actions: Read and write）打 workflow_dispatch，輪詢到那一輪跑完就重新載入；第一次按會跳 prompt 要 token，token 被拒會清掉重問。排程加 `scope` 輸入（`all`｜`squad`），`squad` 跳過 cohdb／matchstats／gamedata／replays／i18n 五步。紅→綠，前端 41；用 `gh workflow run -f scope=squad` 實跑 run 49566268891 成功、54 秒、五步 skipped。未驗證：瀏覽器裡用真 token 按按鈕的整段流程（要使用者自己建 token）
