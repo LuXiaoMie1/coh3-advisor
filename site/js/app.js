@@ -1,4 +1,5 @@
 import { scoreArchetypes, rankBattlegroups, bgUnitIndex, requiredBattlegroups, sampleGames, sampleBattlegroups, stepTimings, bgCpIndex, rankSampleWinrates, playerBuildOrder, bgAbilityUses, headerLine, squadGames, squadSummary, squadTags, MIN_SAMPLE } from "./advisor.js";
+import { syncSquad } from "./sync.js";
 
 const FACTIONS = { usf: "美軍", british: "英軍", wehrmacht: "國防軍", dak: "非洲軍團" };
 const ALLY = new Set(["usf", "british"]);
@@ -464,6 +465,34 @@ function render() {
   writeHash();
 }
 
+// 右上角「同步戰績」：用存在這個瀏覽器的 GitHub token 觸發只抓戰友資料的排程，部署完重新載入
+function setupSync() {
+  const btn = $("#sync"), msg = $("#sync-msg"), KEY = "coh3-sync-token";
+  const LABEL = { dispatching: "送出中…", waiting: "排隊中…", queued: "排隊中…", in_progress: "同步中…" };
+  const store = { get: () => { try { return localStorage.getItem(KEY); } catch { return null; } },
+    set: v => { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch { /* 存不了就每次問 */ } } };
+  btn.hidden = false;
+  btn.onclick = async () => {
+    let token = store.get();
+    if (!token) {
+      token = (prompt("第一次同步要貼上 GitHub token（只存在這個瀏覽器，不會上傳到別處）。\n\n到 GitHub → Settings → Developer settings → Fine-grained tokens 建一個：\nRepository 選 coh3-advisor，權限 Actions 設為 Read and write。") || "").trim();
+      if (!token) return;
+      store.set(token);
+    }
+    btn.disabled = true; msg.textContent = "";
+    try {
+      await syncSquad({ token, fetch: (u, o) => fetch(u, o), sleep: ms => new Promise(r => setTimeout(r, ms)),
+        onState: s => { btn.textContent = LABEL[s] || "同步中…"; } });
+      location.reload();
+    } catch (e) {
+      if (e.code === "auth") store.set(null); // 下次按會重新問
+      msg.textContent = e.code === "auth" ? "token 無效或權限不足，再按一次重新輸入" : (e.message || "同步失敗");
+      if (e.url) { const a = document.createElement("a"); a.href = e.url; a.rel = "noopener"; a.textContent = "看紀錄"; msg.append(" ", a); }
+      btn.disabled = false; btn.textContent = "同步戰績";
+    }
+  };
+}
+
 async function main() {
   readHash();
   [D.cohdb, D.gamedata, D.matchstats, D.curated, D.i18n, D.replays] = await Promise.all(["cohdb", "gamedata", "matchstats", "curated", "i18n", "replays"].map(loadJson));
@@ -474,6 +503,7 @@ async function main() {
   D.squadUnits = D.squad && await loadJson("squad_units"); // 出場單位（cohdb）：沒有就只是少幾列
   $('#tabs [data-tab="squad"]').hidden = !D.squad;
   if (!D.squad && S.tab === "squad") S.tab = "advisor";
+  if (D.squad) setupSync();
   $("#patch-line").textContent = headerLine(D) || "非官方 Company of Heroes 3 分析工具";
   for (const b of document.querySelectorAll("#tabs button")) b.onclick = () => { S.tab = b.dataset.tab; render(); };
   setupFilters();

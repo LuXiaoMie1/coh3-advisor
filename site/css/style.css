@@ -22,6 +22,10 @@ a { color: var(--accent); }
 .mark { font-size: 28px; color: var(--accent); }
 h1 { margin: 0; font-size: 22px; letter-spacing: .04em; }
 .sub { margin: 0; color: var(--muted); font-size: 13px; }
+.sync { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.sync button { font: inherit; font-size: 13px; padding: 6px 12px; border: 1px solid var(--accent); border-radius: 6px;
+  background: var(--accent-soft); color: var(--ink); cursor: pointer; white-space: nowrap; }
+.sync button:disabled { opacity: .6; cursor: progress; }
 .tabs { display: flex; gap: 4px; margin-top: 14px; overflow-x: auto; border-bottom: 1px solid var(--line); }
 .tabs button { background: none; border: 0; border-bottom: 3px solid transparent; color: var(--muted);
   padding: 8px 12px; font: inherit; cursor: pointer; white-space: nowrap; }

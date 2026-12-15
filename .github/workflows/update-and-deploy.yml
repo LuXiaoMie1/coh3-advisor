@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: "30 7 * * *"   # 07:30 UTC，coh3stats 對戰 dump 06:00 產生之後
   workflow_dispatch:
+    inputs:
+      scope:
+        description: "all＝全部來源；squad＝只抓戰友資料（網站右上角的同步按鈕用這個）"
+        type: choice
+        options: [all, squad]
+        default: all
   push:
     branches: [main]
     paths: ["site/**"]
@@ -31,19 +37,23 @@ jobs:
       - name: Import cohdb
         id: cohdb
         continue-on-error: true
+        if: inputs.scope != 'squad'
         run: python scripts/import_cohdb.py --output site/data/cohdb.json
       - name: Import match stats (7 days)
         id: matchstats
         continue-on-error: true
+        if: inputs.scope != 'squad'
         run: python scripts/import_matchstats.py --output site/data/matchstats.json --days 7
       - name: Import game data
         id: gamedata
         continue-on-error: true
+        if: inputs.scope != 'squad'
         run: python scripts/import_gamedata.py --output site/data/gamedata.json --latest
       # 實戰範例：cohdb 無參數頁、間隔 3 秒；只抓還沒存的對局，保留 30 天（約數百個請求）
       - name: Sample high-ELO replays
         id: replays
         continue-on-error: true
+        if: inputs.scope != 'squad'
         timeout-minutes: 45
         run: python scripts/sample_replays.py --output site/data/replays.json
       # 戰友對照：Relic 社群 API 一個請求，併進既有檔累積歷史
@@ -60,6 +70,7 @@ jobs:
       - name: Build zh-Hant name table
         id: i18n
         continue-on-error: true
+        if: inputs.scope != 'squad'
         run: python scripts/build_i18n.py --output site/data/i18n.json
       - name: Commit data
         run: |
