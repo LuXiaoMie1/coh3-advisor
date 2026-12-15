@@ -50,13 +50,13 @@ jobs:
       - name: Fetch squad match history
         id: squad
         continue-on-error: true
-        run: python scripts/fetch_squad.py --profiles 276669,251957,63495 --output site/data/squad.json
+        run: python scripts/fetch_squad.py --profiles 276669,251957,63495,1324233 --output site/data/squad.json
       # 戰友的出場單位：cohdb 每人最近 20 場上傳的 replay，只抓沒看過的（每場兩個請求、間隔 3 秒），會累積
       - name: Fetch squad units from cohdb
         id: squadunits
         continue-on-error: true
         timeout-minutes: 15
-        run: python scripts/fetch_squad_units.py --profiles 276669,251957,63495 --output site/data/squad_units.json
+        run: python scripts/fetch_squad_units.py --profiles 276669,251957,63495,1324233 --output site/data/squad_units.json
       - name: Build zh-Hant name table
         id: i18n
         continue-on-error: true

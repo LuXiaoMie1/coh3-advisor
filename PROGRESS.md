@@ -142,3 +142,4 @@
   - ✓ 2026-12-15 戰友出場單位（使用者問能不能知道呼叫載具與炮位）：新增 `scripts/fetch_squad_units.py` → `site/data/squad_units.json`（cohdb 每人最近 20 場 replay，重用 `sample_replays.py` 的解析；首次 31 場，全部對得上 `squad.json`），已加進排程、README、schema §6。前端 `isArtillery`／`isVehicle` 依名稱分類，`squadSummary` 多 `rep`／`veh`／`arty`／`vLostRate`／`emp`；稱號加「洗地狂魔」（火炮）、「炮位仔」（點炮位的場次比例），「鐵罐頭成癮」改用出場載具，「廢鐵回收商」加回來。紅→綠，Python 112、前端 37
     - 查證結果：API 的 `vprod` 其實有含呼叫進場的載具（與 cohdb 出場數幾乎逐場一致），先前「vprod 不含呼叫」的猜測是錯的；真因是 `vlost` 把被拆的炮位算進去（異常場次全是空軍 Flak 炮位／義大利海防）。所以「廢鐵回收商」不算有點炮位的場次
     - 做不到：炮位蓋了幾座（cohdb 沒有工兵建造紀錄，只知道有沒有點那個戰鬥群項目）
+  - ✓ 2026-12-15 把第四位 MINE NOT MINE（1324233）加回來（使用者要求）：排程與 README 的 `fetch_squad.py`、`fetch_squad_units.py` 兩行 `--profiles` 都補回四人並重抓。API 只還留著他 33 場，另外 10 場（7 場只有他一人、3 場 id 被改成 null）從 `f457c6f` 的舊 `squad.json` 補回，共 236 場、他 43 場；補回的 7 場沒有產量類欄位（跟其他舊對局一樣）。`squad_units.json` 49 場。前端 37、Python 112 全過
