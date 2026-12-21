@@ -319,7 +319,7 @@ function viewSquad() {
     const p = g.mates[id];
     if (!p) return `<td class="num meta">不在場</td>`;
     const teamDmg = g.team.reduce((s, x) => s + x.dmg, 0);
-    return `<td class="num${g.bottom.dmg === id ? " worst" : ""}">${num(p.dmg)}<span class="meta">（${teamDmg ? pct(p.dmg / teamDmg) : "—"}）</span><br><span class="meta">${FACTIONS[p.faction] || "?"}・${num(p.kills)} 殺 ${num(p.deaths)} 亡</span></td>`;
+    return `<td class="num${g.bottom.dmg === id ? " worst" : g.top.dmg === id ? " best" : ""}">${num(p.dmg)}<span class="meta">（${teamDmg ? pct(p.dmg / teamDmg) : "—"}）</span><br><span class="meta">${FACTIONS[p.faction] || "?"}・${num(p.kills)} 殺 ${num(p.deaths)} 亡</span></td>`;
   };
   const pages = Math.ceil(games.length / SQUAD_PAGE);
   const page = Math.min(Math.max(parseInt(S.sp, 10) || 1, 1), pages);
@@ -328,7 +328,7 @@ function viewSquad() {
     ${Array.from({ length: pages }, (_, i) => (i + 1 === page ? `<b>${i + 1}</b>` : `<button class="link" data-sp="${i + 1}">${i + 1}</button>`)).join(" ")}
     ${page < pages ? `<button class="link" data-sp="${page + 1}">較舊 →</button>` : ""}</p>` : "";
   const list = `<div class="card" id="squad-list"><h3>逐場明細${pages > 1 ? `（第 ${from + 1}–${Math.min(from + SQUAD_PAGE, games.length)} 場，共 ${games.length} 場）` : `（共 ${games.length} 場）`}</h3>
-    <p class="meta">每格：傷害（佔全隊比例）／陣營・擊殺與陣亡人數。紅色是該場戰友裡傷害最低的人。</p>
+    <p class="meta">每格：傷害（佔全隊比例）／陣營・擊殺與陣亡人數。綠色是該場戰友裡傷害最高的人，紅色是最低的人。</p>
     <div class="scroll"><table><tr><th>時間</th><th>地圖</th><th>人數</th><th>結果</th><th class="num">時長</th>${players.map((p) => `<th class="num">${esc(p.name)}</th>`).join("")}</tr>
     ${games.slice(from, from + SQUAD_PAGE).map((g) => `<tr><td>${dayTime(g.match.start)}</td><td>${esc(mapName(g.match.map))}</td><td>${g.match.kind === "pvp" ? `${g.match.size}v${g.match.size}` : `${g.match.size} 人`}</td>
       <td class="${g.win ? "pos" : "neg"}">${g.win ? "勝" : "敗"}</td><td class="num">${clockTime(g.match.duration)}</td>${players.map((p) => cell(g, p.id)).join("")}</tr>`).join("")}

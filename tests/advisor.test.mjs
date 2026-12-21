@@ -338,6 +338,8 @@ test("squadGames：依類型、同場人數、勝敗篩選；單人對局只有 
   assert.equal(g.team.length, 4);
   assert.deepEqual(Object.keys(g.mates), ["1", "2", "3"]);
   assert.equal(g.bottom.dmg, 1);   // 傷害最低的是 A
+  assert.equal(g.top.dmg, 2);      // 傷害最高的是 B（路人的 4000 不算）
+  assert.equal(solo.top.dmg, null); // 一個人沒有誰最高
   assert.equal(g.bottom.deaths, 1); // 陣亡最多的是 A
 });
 

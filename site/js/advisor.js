@@ -249,7 +249,7 @@ function extremeMate(mates, key, sign) {
   return xs.length > 1 && xs[0][1] < xs[1][1] ? xs[0][0] : null;
 }
 
-// 隊友同隊的對局，新的在前：[{match, team(該隊全部玩家，含路人), mates{id: 玩家}, win, bottom{dmg, deaths}}]
+// 隊友同隊的對局，新的在前：[{match, team(該隊全部玩家，含路人), mates{id: 玩家}, win, bottom{dmg, deaths}, top{dmg}}]
 // kind: "pvp"｜"ai"｜"all"；together: "all"（全員同隊）｜"anyN"（至少 N 人同隊；any1＝連各自單獨打的也算）；result: ""｜"win"｜"loss"；since: 只算這個時間（unix 秒）之後開始的對局，0＝不限
 export function squadGames(squad, { kind = "pvp", together = "all", result = "", since = 0 } = {}) {
   const out = [];
@@ -267,6 +267,7 @@ export function squadGames(squad, { kind = "pvp", together = "all", result = "",
     out.push({
       match, team: match.players.filter((p) => p.team === mine[0].team), mates, win,
       bottom: { dmg: extremeMate(mates, "dmg", 1), deaths: extremeMate(mates, "deaths", -1) },
+      top: { dmg: extremeMate(mates, "dmg", -1) },
     });
   }
   return out.sort((a, b) => b.match.start - a.match.start);
