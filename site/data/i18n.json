@@ -1,7 +1,7 @@
 {
  "meta": {
   "source": "cohstats/coh3-data zh-hant locstring + 本站 i18n-overrides.json",
-  "retrieved_at": "2026-12-23T15:20:49Z",
+  "retrieved_at": "2026-12-24T15:21:16Z",
   "importer_version": "1"
  },
  "names": {
@@ -598,9 +598,8 @@
   "UNKNOWN ((2) Nexus)": "Nexus（cohdb 未收錄的地圖）",
   "UNKNOWN ((2) Piani Falliti)": "Piani Falliti（cohdb 未收錄的地圖）",
   "UNKNOWN ((2) Torch)": "Torch（cohdb 未收錄的地圖）",
-  "UNKNOWN ((8) General Mud)": "General Mud（cohdb 未收錄的地圖）",
+  "UNKNOWN ((8) Lienne Forest)": "Lienne Forest（cohdb 未收錄的地圖）",
   "UNKNOWN (San Marino Hills)": "San Marino Hills（cohdb 未收錄的地圖）",
-  "UNKNOWN (c6ede32c4a1d4a4c818550c0a8915bc5:2)": "cohdb 未收錄的地圖",
   "Ultra": "極高",
   "Underground Detonation": "地下引爆",
   "Unlock Bishop Self-propelled Artillery": "解鎖「主教」自走炮",
