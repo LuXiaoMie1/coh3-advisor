@@ -40,7 +40,7 @@ import urllib.error
 import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import parse_qs, unquote, urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 BASE = "https://cohdb.com"
 USER_AGENT = "coh3-advisor-importer/1 (+https://github.com/)"

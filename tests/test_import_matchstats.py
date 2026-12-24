@@ -1,6 +1,5 @@
 import importlib.util
 import json
-import os
 import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout

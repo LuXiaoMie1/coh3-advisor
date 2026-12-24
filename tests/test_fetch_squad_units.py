@@ -84,7 +84,7 @@ class CollectTest(unittest.TestCase):
             if pid == A:
                 raise OSError("boom")
             return self.lists[pid]
-        out, failed = fu.collect([A, B], lists, self.get_replay, None, limit=10)
+        _out, failed = fu.collect([A, B], lists, self.get_replay, None, limit=10)
         self.assertEqual(self.asked, [502, 504])
         self.assertTrue(any("boom" in f for f in failed))
 
