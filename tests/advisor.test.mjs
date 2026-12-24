@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {
   pickEvidence, confidenceOf, scoreArchetypes, rankBattlegroups,
   bgUnitIndex, requiredBattlegroups, sampleGames, sampleBattlegroups, stepTimings, bgCpIndex, rankSampleWinrates,
-  playerBuildOrder, bgAbilityUses, headerLine, squadGames, squadSummary, squadTags, isArtillery, isVehicle,
+  playerBuildOrder, bgAbilityUses, headerLine, squadGames, squadSummary, squadTags, isArtillery, isVehicle, strongVariants,
 } from "../site/js/advisor.js";
 
 const rec = (wins, losses) => ({ wins, losses, games: wins + losses, winrate: wins / (wins + losses) });
@@ -455,3 +455,26 @@ test("squadTags：洗地狂魔、廢鐵回收商、鐵罐頭成癮看有單位�
   assert.deepEqual(tagKeys([tagRow(1, { rep: 2, arty: 9, veh: 99, vLostRate: 0.9, emp: 1 }), tagRow(2), tagRow(3)]), { 1: [], 2: [], 3: [] });
 });
 
+
+test("strongVariants：只列全模式勝率高於同陣營最佳基本類型、且場數足夠的變體", () => {
+  const v = (faction, name, wins, losses) => ({ faction, parent_slug: "p", variant: name, name, wins, losses, games: wins + losses });
+  const data = {
+    archetypes: [
+      { faction: "wehrmacht", slug: "g/a", name: "a", modes: { all: rec(400, 600) } },
+      { faction: "wehrmacht", slug: "g/b", name: "b", modes: { all: rec(460, 540) } },
+      { faction: "wehrmacht", slug: "g/tiny", name: "tiny", modes: { all: rec(9, 1) } }, // 樣本太小，不能當比較基準
+      { faction: "british", slug: "b/a", name: "a", modes: { all: rec(560, 440) } },
+    ],
+    index_variants: [
+      v("wehrmacht", "ok", 480, 520), v("wehrmacht", "best", 580, 420), v("wehrmacht", "worse", 450, 550),
+      v("wehrmacht", "few", 200, 99), v("british", "lower", 530, 470),
+    ],
+  };
+  const r = strongVariants(data, "wehrmacht");
+  assert.equal(r.base.slug, "g/b");
+  assert.deepEqual(r.list.map((x) => [x.name, x.winrate]), [["best", 0.58], ["ok", 0.48]]);
+  assert.deepEqual(strongVariants(data, "wehrmacht", { max: 1 }).list.map((x) => x.name), ["best"]);
+  assert.deepEqual(strongVariants(data, "british").list, []);
+  assert.deepEqual(strongVariants({ archetypes: data.archetypes }, "wehrmacht").list, []); // 換新版本頭幾天沒有變體資料
+  assert.deepEqual(strongVariants({ index_variants: data.index_variants }, "wehrmacht"), { base: null, list: [] });
+});

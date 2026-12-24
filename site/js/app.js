@@ -1,4 +1,4 @@
-import { scoreArchetypes, rankBattlegroups, bgUnitIndex, requiredBattlegroups, sampleGames, sampleBattlegroups, stepTimings, bgCpIndex, rankSampleWinrates, playerBuildOrder, bgAbilityUses, headerLine, squadGames, squadSummary, squadTags, MIN_SAMPLE } from "./advisor.js";
+import { scoreArchetypes, strongVariants, rankBattlegroups, bgUnitIndex, requiredBattlegroups, sampleGames, sampleBattlegroups, stepTimings, bgCpIndex, rankSampleWinrates, playerBuildOrder, bgAbilityUses, headerLine, squadGames, squadSummary, squadTags, MIN_SAMPLE } from "./advisor.js";
 import { syncSquad } from "./sync.js";
 
 const FACTIONS = { usf: "美軍", british: "英軍", wehrmacht: "國防軍", dak: "非洲軍團" };
@@ -141,6 +141,17 @@ function archetypeCard(r, i) {
   </article>`;
 }
 
+// 高勝率變體自成一區，不與上面依模式／ELO 算分的首選混排；沒有符合的就不顯示
+function strongVariantsCard() {
+  const { base, list } = strongVariants(D.cohdb, S.faction);
+  if (!list.length) return "";
+  return `<div class="card"><div class="row"><h3>打到後期的高勝率路線</h3>
+      <span class="meta">全模式、全 ELO 合計，不隨上面的篩選改變</span></div>
+    <table><tr><th>開局 · 後續</th><th class="num">勝率</th><th class="num">場數</th></tr>
+      ${list.map((v) => `<tr><td>${tz(v.name)}</td><td class="num">${pct(v.winrate)}</td><td class="num">${num(v.games)}</td></tr>`).join("")}</table>
+    <p class="meta">只列勝率高於此陣營最佳基本開局（${tz(base.name)}，全模式 ${pct(base.modes.all.winrate)}）的路線。能撐到打出後續的對局本來就比較容易贏，所以這不代表照著打就有這個勝率，也不能和推薦結論的分數直接比較。</p></div>`;
+}
+
 function viewAdvisor() {
   if (!D.cohdb) return `<p class="empty">尚無開局統計資料（site/data/cohdb.json）。</p>`;
   const ranked = scoreArchetypes(D.cohdb, D.curated, S);
@@ -157,6 +168,7 @@ function viewAdvisor() {
         : `搭配戰鬥群：這個開局最常見的一種步驟順序只用陣營基本單位，帶哪個戰鬥群都做得出來。`}</p>
       <p class="meta">整體勝率最高的戰鬥群是 ${bgs[0] ? esc(bgZh(bgs[0].name)) : "—"}（全模式、全 ELO 合計）。cohdb 沒有可合規取得的「開局×戰鬥群」搭配統計，所以這個排名與上面的開局無關，不能直接配成一組。</p>
       ${ranked[0].prior < 0.45 ? `<p class="meta">註：此陣營的開局類型平均勝率只有 ${pct(ranked[0].prior)}，這是 cohdb 原始數字。cohdb 會把打出明確後續的對局另外歸成「變體」（見「開局總覽」），留在基本類型的多是沒打出後續的對局，勝率因此普遍偏低。請看同陣營之間的相對分數，不要看絕對勝率。</p>` : ""}</div>
+    ${strongVariantsCard()}
     ${ranked.slice(0, 5).map(archetypeCard).join("")}
     ${ranked.length > 5 ? `<details><summary>其餘 ${ranked.length - 5} 個開局</summary>${ranked.slice(5).map((r, i) => archetypeCard(r, i + 5)).join("")}</details>` : ""}`;
 }

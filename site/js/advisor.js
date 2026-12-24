@@ -65,6 +65,22 @@ export function scoreArchetypes(cohdb, curated, { faction, mode, band }) {
   }).sort((x, y) => y.score - x.score || y.evidence.games - x.evidence.games);
 }
 
+// 高勝率變體：cohdb 把「開局＋明確後續」另外歸成變體，只有全模式數字，所以只跟基本類型的全模式勝率比。
+// base＝該陣營全模式勝率最高的基本類型；list＝場數 ≥ minGames 且勝率高於 base 的變體，勝率高的在前。
+export function strongVariants(cohdb, faction, { minGames = 300, max = 3 } = {}) {
+  const base = (cohdb.archetypes || [])
+    .filter((a) => a.faction === faction && a.modes?.all?.games >= minGames)
+    .sort((a, b) => b.modes.all.winrate - a.modes.all.winrate)[0] ?? null;
+  if (!base) return { base, list: [] };
+  const list = (cohdb.index_variants || [])
+    .filter((v) => v.faction === faction && v.games >= minGames)
+    .map((v) => ({ ...v, winrate: v.wins / v.games }))
+    .filter((v) => v.winrate > base.modes.all.winrate)
+    .sort((a, b) => b.winrate - a.winrate)
+    .slice(0, max);
+  return { base, list };
+}
+
 // 某陣營「戰鬥群專屬單位／能力」的英文名（小寫）→ 戰鬥群名（與 cohdb battlegroups[].name 同一套）。
 // 只做完全同名比對：對不到不代表一定是基本單位（名稱寫法不同時會漏），但對到的不會錯標。
 export function bgUnitIndex(gamedata, faction) {
