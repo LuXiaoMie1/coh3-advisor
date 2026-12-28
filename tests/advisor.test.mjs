@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {
   pickEvidence, confidenceOf, scoreArchetypes, rankBattlegroups,
   bgUnitIndex, requiredBattlegroups, sampleGames, sampleBattlegroups, stepTimings, bgCpIndex, rankSampleWinrates,
-  playerBuildOrder, bgAbilityUses, headerLine, squadGames, squadSummary, squadTags, isArtillery, isVehicle, strongVariants,
+  playerBuildOrder, bgAbilityUses, headerLine, squadGames, squadSummary, squadLoadouts, squadTags, isArtillery, isVehicle, strongVariants,
 } from "../site/js/advisor.js";
 
 const rec = (wins, losses) => ({ wins, losses, games: wins + losses, winrate: wins / (wins + losses) });
@@ -445,6 +445,36 @@ test("squadSummary：有 cohdb 單位紀錄的對局才算火炮、出場載具�
   assert.deepEqual([c.rep, c.arty, c.veh, c.vLostRate, c.emp], [0, null, null, null, null]);
   const [none] = squadSummary(squadGames(squad, { kind: "pvp", together: "any2" }), squad.players); // 沒有 squad_units.json
   assert.deepEqual([none.rep, none.arty], [0, null]);
+});
+
+test("squadLoadouts：每人各陣營、各戰鬥群的場數、勝率與數據", () => {
+  const squad = structuredClone(SQUAD);
+  squad.matches[1].players[0].faction = "dak"; // A 在 11 號打非洲軍團，其餘都是國防軍
+  const units = {
+    10: { players: { 1: { units: {}, bg: "Luftwaffe" }, 2: { units: {}, bg: "Luftwaffe" }, 3: { units: {}, bg: null } } },
+    12: { players: { 1: { units: {}, bg: "Luftwaffe" }, 2: { units: {} } } }, // B：舊格式沒有 bg 欄位
+  };
+  const rows = squadLoadouts(squadGames(squad, { kind: "pvp", together: "any2" }), units);
+  assert.deepEqual(rows.map((r) => [r.faction, r.total.games]), [["wehrmacht", 7], ["dak", 1]]); // 人次多的在前
+  const [w, d] = rows;
+  assert.deepEqual([w.cells[1].games, w.cells[1].wins, w.cells[1].winrate], [2, 1, 1 / 2]);
+  assert.equal(w.cells[1].dmg, 1500);             // (1000+2000)/2
+  assert.equal(w.cells[1].share, 3000 / 14000);   // 隊伍傷害 10000＋4000
+  assert.equal(w.cells[1].kd, 30 / 50);
+  // 未選戰鬥群（null）與沒有紀錄（undefined）分開，沒有紀錄的固定排最後
+  assert.deepEqual(w.bgs.map((b) => [b.bg, b.total.games, b.total.wins]), [["Luftwaffe", 3, 1], [null, 1, 0], [undefined, 3, 3]]);
+  assert.deepEqual(Object.keys(w.bgs[0].cells), ["1", "2"]);
+  assert.deepEqual([w.bgs[0].cells[1].games, w.bgs[0].cells[2].winrate], [2, 0]);
+  assert.deepEqual(d.bgs.map((b) => b.bg), [undefined]);
+  assert.deepEqual(squadLoadouts([], units), []);
+  assert.deepEqual(squadLoadouts(squadGames(squad, { together: "all" })).map((r) => r.bgs.length), [1, 1]); // 沒有 squad_units.json：全部算沒有紀錄
+});
+
+test("squadLoadouts：勝負不明的對局算場數但不算進勝率", () => {
+  const squad = structuredClone(SQUAD);
+  for (const p of squad.matches[2].players) p.win = null;
+  const [w] = squadLoadouts(squadGames(squad, { together: "any2" }));
+  assert.deepEqual([w.cells[1].games, w.cells[1].decided, w.cells[1].wins, w.cells[1].winrate], [3, 2, 1, 1 / 2]);
 });
 
 test("squadTags：洗地狂魔、廢鐵回收商、鐵罐頭成癮看有單位紀錄的場數", () => {

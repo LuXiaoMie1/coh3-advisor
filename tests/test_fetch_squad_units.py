@@ -20,7 +20,8 @@ def replay(match_id, **players):
     """players: a=(units, bg_picks) for squad member A, stranger=... for somebody else."""
     ids = {"a": A, "b": B, "stranger": 999}
     return {"match_id": match_id, "mode": "4v4", "players": [
-        {"player_id": ids[k], "name": k, "faction": "dak", "units": ev(*u), "structures": [], "upgrades": [], "bg_picks": ev(*bg)}
+        {"player_id": ids[k], "name": k, "faction": "dak", "units": ev(*u), "battlegroup": None,
+         "structures": [], "upgrades": [], "bg_picks": ev(*bg)}
         for k, (u, bg) in players.items()]}
 
 
@@ -32,7 +33,13 @@ class ReduceTest(unittest.TestCase):
                      stranger=(["Riflemen Squad"], []))
         self.assertEqual(fu.reduce(rec, {A, B}), {str(A): {
             "units": {"Tiger Heavy Tank": 1, "Grenadier Squad": 2}, "uses": {"Stuka Loiter": 2},
-            "emp": ["Flak 38 Anti-Air Emplacement", "Support Bunkers"]}})
+            "emp": ["Flak 38 Anti-Air Emplacement", "Support Bunkers"], "bg": None}})
+
+    def test_keeps_the_battlegroup_and_null_when_none_was_picked(self):
+        rec = replay(77, a=(["Grenadier Squad"], []), b=(["Grenadier Squad"], []))
+        rec["players"][0]["battlegroup"] = "Luftwaffe"
+        out = fu.reduce(rec, {A, B})
+        self.assertEqual((out[str(A)]["bg"], out[str(B)]["bg"]), ("Luftwaffe", None))
 
     def test_player_without_build_rows_is_left_out(self):
         rec = replay(77, a=(["Grenadier Squad"], []))
@@ -63,8 +70,8 @@ class CollectTest(unittest.TestCase):
         self.assertEqual(self.asked, [501, 502, 503, 504])
         self.assertEqual(sorted(out["matches"]), ["11", "12"])
         self.assertEqual(out["matches"]["12"], {"replay_id": 502, "players": {
-            str(A): {"units": {"Pioneer Squad": 1}, "uses": {}, "emp": []},
-            str(B): {"units": {"Wespe Self-propelled Artillery": 1}, "uses": {}, "emp": []}}})
+            str(A): {"units": {"Pioneer Squad": 1}, "uses": {}, "emp": [], "bg": None},
+            str(B): {"units": {"Wespe Self-propelled Artillery": 1}, "uses": {}, "emp": [], "bg": None}}})
         self.assertEqual(out["seen"], [501, 502, 504])        # 503 failed: tried again next run
         self.assertEqual(len(failed), 1)
 

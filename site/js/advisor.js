@@ -338,6 +338,30 @@ export function squadSummary(games, players, units = null) {
   });
 }
 
+// 各陣營、各戰鬥群的成績，人次多的在前：
+// [{faction, total, cells{玩家 id: 成績}, bgs: [{bg, total, cells}]}]；成績＝{games, decided, wins, winrate, dmg, share, kd}，total 是所有戰友合計（人次）
+// bg：戰鬥群名稱｜null（整場沒選）｜undefined（cohdb 沒有這場的紀錄，固定排最後）；勝負不明的對局不算進勝率
+export function squadLoadouts(games, units = null) {
+  const plays = games.flatMap((g) => Object.values(g.mates).map((p) => ({ g, p, bg: units?.[g.match.id]?.players?.[p.id]?.bg })));
+  const stat = (xs) => {
+    const sum = (f) => xs.reduce((s, x) => s + f(x), 0);
+    const decided = xs.filter((x) => x.p.win != null).length, wins = xs.filter((x) => x.p.win).length;
+    const teamDmg = sum((x) => x.g.team.reduce((s, p) => s + p.dmg, 0)), deaths = sum((x) => x.p.deaths);
+    return { games: xs.length, decided, wins, winrate: decided ? wins / decided : null, dmg: sum((x) => x.p.dmg) / xs.length,
+      share: teamDmg ? sum((x) => x.p.dmg) / teamDmg : null, kd: deaths ? sum((x) => x.p.kills) / deaths : null };
+  };
+  const groupBy = (xs, f) => {
+    const by = new Map();
+    for (const x of xs) by.set(f(x), [...(by.get(f(x)) || []), x]);
+    return [...by].sort((a, b) => b[1].length - a[1].length);
+  };
+  const row = (xs) => ({ total: stat(xs), cells: Object.fromEntries(groupBy(xs, (x) => x.p.id).map(([id, ys]) => [id, stat(ys)])) });
+  return groupBy(plays, (x) => x.p.faction).map(([faction, xs]) => ({
+    faction, ...row(xs),
+    bgs: groupBy(xs, (x) => x.bg).sort((a, b) => (a[0] === undefined) - (b[0] === undefined)).map(([bg, ys]) => ({ bg, ...row(ys) })),
+  }));
+}
+
 // 稱號：[key, squadSummary 的欄位, 比最高(1)或最低(-1), 稱號, 說明, 好壞（"good"｜"bad"｜""）]
 export const SQUAD_TAGS = [
   ["tank", "veh", 1, "鐵罐頭成癮", "每場出場的載具（含呼叫進場）最多", ""],

@@ -1,4 +1,4 @@
-import { scoreArchetypes, strongVariants, rankBattlegroups, bgUnitIndex, requiredBattlegroups, sampleGames, sampleBattlegroups, stepTimings, bgCpIndex, rankSampleWinrates, playerBuildOrder, bgAbilityUses, headerLine, squadGames, squadSummary, squadTags, MIN_SAMPLE } from "./advisor.js";
+import { scoreArchetypes, strongVariants, rankBattlegroups, bgUnitIndex, requiredBattlegroups, sampleGames, sampleBattlegroups, stepTimings, bgCpIndex, rankSampleWinrates, playerBuildOrder, bgAbilityUses, headerLine, squadGames, squadSummary, squadLoadouts, squadTags, MIN_SAMPLE } from "./advisor.js";
 import { syncSquad } from "./sync.js";
 
 const FACTIONS = { usf: "美軍", british: "英軍", wehrmacht: "國防軍", dak: "非洲軍團" };
@@ -300,6 +300,24 @@ const SQUAD_ROWS = [
   ["有單位紀錄的場數", "rep", num, null],
 ];
 const SQUAD_PAGE = 50; // 逐場明細每頁場數
+const LOADOUT_MIN = 5; // 陣營與戰鬥群表：分出勝負的場數不到這個數就不上色
+
+// 陣營與戰鬥群的勝率；勝敗篩選會讓勝率變成 100% 或 0%，所以這張表不套用
+function squadLoadoutHtml(players) {
+  const games = squadGames(D.squad, { kind: S.sk, together: S.st, since: squadSince() });
+  const cell = (s) => {
+    if (!s) return `<td class="num meta">—</td>`;
+    const tone = s.decided < LOADOUT_MIN || s.winrate === 0.5 ? "" : s.winrate > 0.5 ? " best" : " worst";
+    return `<td class="num${tone}">${pct(s.winrate)}<br><span class="meta">${s.wins} 勝 ${s.decided - s.wins} 敗<br>傷害 ${num(Math.round(s.dmg))}（${pct(s.share)}）<br>殺／亡 ${s.kd == null ? "—" : s.kd.toFixed(2)}</span></td>`;
+  };
+  const row = (label, r) => `<tr><td>${label}</td>${cell(r.total)}${players.map((p) => cell(r.cells[p.id])).join("")}</tr>`;
+  return `<div class="card"><h3>陣營與戰鬥群勝率</h3>
+    <p class="meta">每格：勝率、勝敗場數、平均傷害（佔全隊比例）、殺／亡比。綠色是勝率過半、紅色是不到一半，不滿 ${LOADOUT_MIN} 場不上色，場數少時請只當參考。「合計」以人次算：同一場兩個人都玩國防軍就算兩次。「未選戰鬥群」多半是很快就結束的對局，勝率不能拿來跟其他戰鬥群比。這張表不套用上面的「勝敗」篩選。</p>
+    <div class="scroll"><table><tr><th>陣營／戰鬥群</th><th class="num">合計</th>${players.map((p) => `<th class="num">${esc(p.name)}</th>`).join("")}</tr>
+    ${squadLoadouts(games, D.squadUnits?.matches).map((f) => row(`<b>${FACTIONS[f.faction] || "陣營不明"}</b>`, f)
+      + f.bgs.map((b) => row(`<span class="sub">${b.bg === undefined ? `<span class="meta">戰鬥群不明（cohdb 沒有這場）</span>` : esc(bgName(b.bg, f.faction))}</span>`, b)).join("")).join("")}
+    </table></div></div>`;
+}
 const clockTime = (sec) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
 const dayTime = (ts) => { const d = new Date(ts * 1000), p = (n) => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
 
@@ -346,8 +364,8 @@ function viewSquad() {
       <td class="${g.win ? "pos" : "neg"}">${g.win ? "勝" : "敗"}</td><td class="num">${clockTime(g.match.duration)}</td>${players.map((p) => cell(g, p.id)).join("")}</tr>`).join("")}
     </table></div>${pager}</div>`;
   const note = `<p class="meta">資料來自 Relic 官方社群 API 的近期對戰紀錄（每種模式只回最近約 30 場，之後每次更新會累積）。數字是遊戲結算的原始計數：
-    傷害 dmgdone、擊殺 ekills、陣亡 edeaths、小隊 sqkill／sqlost、載具 vkill／vlost、據點 pcap／plost、操作數 totalcmds。稱號另外用到 sqprod、bprod、abil、cabil、erein（2026-12-15 起才有存，只算有這些欄位的對局）。出場載具與火炮來自 cohdb.com 上傳的 replay（含戰鬥群呼叫進場的單位；火炮＝榴彈砲、火箭炮、自走炮、重迫擊炮），只有被上傳的近期對局才有，沒紀錄的對局不算。炮位只知道該場有沒有點炮位、碉堡類的戰鬥群項目，蓋了幾座沒有紀錄；有點炮位的場次，結算的「損失載具」會混進被拆的炮位，所以「載具損失／出場」不算那些場次（上面的「損失載具」列是原始數字，仍含炮位）。傷害低不一定等於拖累，佔點、支援、反裝甲都不會反映在傷害上。</p>`;
-  return head + summary + list + note;
+    傷害 dmgdone、擊殺 ekills、陣亡 edeaths、小隊 sqkill／sqlost、載具 vkill／vlost、據點 pcap／plost、操作數 totalcmds。稱號另外用到 sqprod、bprod、abil、cabil、erein（2026-12-15 起才有存，只算有這些欄位的對局）。出場載具、火炮與戰鬥群來自 cohdb.com 上傳的 replay（含戰鬥群呼叫進場的單位；火炮＝榴彈砲、火箭炮、自走炮、重迫擊炮），只有被上傳的近期對局才有，沒紀錄的對局不算。炮位只知道該場有沒有點炮位、碉堡類的戰鬥群項目，蓋了幾座沒有紀錄；有點炮位的場次，結算的「損失載具」會混進被拆的炮位，所以「載具損失／出場」不算那些場次（上面的「損失載具」列是原始數字，仍含炮位）。傷害低不一定等於拖累，佔點、支援、反裝甲都不會反映在傷害上。</p>`;
+  return head + summary + squadLoadoutHtml(players) + list + note;
 }
 
 function viewMethod() {

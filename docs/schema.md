@@ -133,8 +133,8 @@
  "seen": [7990712],
  "matches": {"94780146": {"replay_id": 7990712, "players": {
    "276669": {"units": {"Grenadier Squad": 3, "Panzer IV Medium Tank": 1}, "uses": {"Stuka Loiter": 5},
-              "emp": ["Flak 36 Anti-tank Gun Emplacement", "Flak 38 Anti-Air Emplacement"]}}}}}
+              "emp": ["Flak 36 Anti-tank Gun Emplacement", "Flak 38 Anti-Air Emplacement"], "bg": "Luftwaffe"}}}}}
 ```
 
-`seen` 是處理過的 replay id（不再抓）。`players` 只有名單內的人。`units` 是單位名稱→次數，含戰鬥群呼叫進場的單位；`uses` 是戰鬥群技能使用次數（不含「Selects …」的解鎖）；`emp` 是該場點了哪些炮位、碉堡類的戰鬥群項目（蓋了幾座沒有紀錄）。
+`seen` 是處理過的 replay id（不再抓）。`players` 只有名單內的人。`units` 是單位名稱→次數，含戰鬥群呼叫進場的單位；`uses` 是戰鬥群技能使用次數（不含「Selects …」的解鎖）；`emp` 是該場點了哪些炮位、碉堡類的戰鬥群項目（蓋了幾座沒有紀錄）；`bg` 是選的戰鬥群（名稱同 `replays.json` 的 `battlegroup`），整場沒選是 `null`，查不到這場時沒有這個欄位。
 有 `emp` 的對局，`squad.json` 的 `vlost` 會混進被拆的炮位（2026-12-15 對照 31 場得出：損失載具多於出場載具的幾乎都是這種場次），前端算「載具損失／出場」時不計這些場次。火炮與載具的名稱分類在 `site/js/advisor.js` 的 `ARTY_RE`、`VEHICLE_RE`。

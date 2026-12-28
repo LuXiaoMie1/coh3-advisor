@@ -16,11 +16,13 @@ only, fixed User-Agent, >= 3 s between requests.  Only matches somebody uploaded
 
 Output (docs/schema.md section 6):
     seen     replay ids already handled (not fetched again)
-    matches  {match id: {replay_id, players: {profile id: {units: {name: count}, uses: {ability: count}, emp: [name]}}}}
+    matches  {match id: {replay_id, players: {profile id: {units: {name: count}, uses: {ability: count}, emp: [name],
+                                                                 bg: name or null}}}}
              squad members only.  uses = battlegroup abilities used ("Selects ..." unlocks are left out).
              emp = the emplacement / bunker battlegroup items the player picked.  How many were built is
              unknown (things built by engineers are not in cohdb's build rows), but in such a match the
              Relic counter "vlost" also counts lost emplacements, so it must not be read as vehicles.
+             bg = the battlegroup the player chose, null when none was picked.
 
 Fail-closed: when no player list can be fetched nothing is written and the exit code is 1.
 Python 3.12 standard library only.
@@ -54,7 +56,7 @@ def _count(names) -> dict[str, int]:
 
 
 def reduce(rec: dict, squad: set[int]) -> dict:
-    """A parsed replay (sample_replays.merge) -> {profile id: {units, uses}} for the squad members in it."""
+    """A parsed replay (sample_replays.merge) -> {profile id: {units, uses, emp, bg}} for the squad members in it."""
     out = {}
     for p in rec.get("players", []):
         if p.get("player_id") not in squad or "units" not in p:
@@ -65,6 +67,7 @@ def reduce(rec: dict, squad: set[int]) -> dict:
                            if not e["name"].startswith("Selects ") and e["name"] not in NOT_A_USE),
             "emp": sorted({e["name"][len("Selects "):] for e in p.get("bg_picks", [])
                            if e["name"].startswith("Selects ") and EMPLACEMENT_RE.search(e["name"])}),
+            "bg": p.get("battlegroup"),
         }
     return out
 
