@@ -301,6 +301,7 @@ const SQUAD_ROWS = [
 ];
 const SQUAD_PAGE = 50; // 逐場明細每頁場數
 const LOADOUT_MIN = 5; // 陣營與戰鬥群表：分出勝負的場數不到這個數就不上色
+const loadoutOpen = new Set(); // 展開的列：「陣營」或「陣營|戰鬥群」；換篩選條件時保留
 
 // 陣營與戰鬥群的勝率；勝敗篩選會讓勝率變成 100% 或 0%，所以這張表不套用
 function squadLoadoutHtml(players) {
@@ -308,14 +309,16 @@ function squadLoadoutHtml(players) {
   const cell = (s) => {
     if (!s) return `<td class="num meta">—</td>`;
     const tone = s.decided < LOADOUT_MIN || s.winrate === 0.5 ? "" : s.winrate > 0.5 ? " best" : " worst";
-    return `<td class="num${tone}">${pct(s.winrate)}<br><span class="meta">${s.wins} 勝 ${s.decided - s.wins} 敗<br>傷害 ${num(Math.round(s.dmg))}（${pct(s.share)}）<br>殺／亡 ${s.kd == null ? "—" : s.kd.toFixed(2)}</span></td>`;
+    return `<td class="num${tone}">${pct(s.winrate)}<br><span class="meta">${s.wins} 勝 ${s.decided - s.wins} 敗</span><span class="meta more">傷害 ${num(Math.round(s.dmg))}（${pct(s.share)}）<br>殺／亡 ${s.kd == null ? "—" : s.kd.toFixed(2)}</span></td>`;
   };
-  const row = (label, r) => `<tr><td>${label}</td>${cell(r.total)}${players.map((p) => cell(r.cells[p.id])).join("")}</tr>`;
+  // 收合時只有勝率與勝敗；展開才有傷害與殺／亡比，陣營列展開還會露出底下的戰鬥群列
+  const row = (key, label, r, parent = "") => `<tr class="fold${loadoutOpen.has(key) ? " open" : ""}"${parent ? ` data-parent="${esc(parent)}"${loadoutOpen.has(parent) ? "" : " hidden"}` : ""}>
+    <td><button class="fold" data-fold="${esc(key)}" aria-expanded="${loadoutOpen.has(key)}">${label}</button></td>${cell(r.total)}${players.map((p) => cell(r.cells[p.id])).join("")}</tr>`;
   return `<div class="card"><h3>陣營與戰鬥群勝率</h3>
-    <p class="meta">每格：勝率、勝敗場數、平均傷害（佔全隊比例）、殺／亡比。綠色是勝率過半、紅色是不到一半，不滿 ${LOADOUT_MIN} 場不上色，場數少時請只當參考。「合計」以人次算：同一場兩個人都玩國防軍就算兩次。「未選戰鬥群」多半是很快就結束的對局，勝率不能拿來跟其他戰鬥群比。這張表不套用上面的「勝敗」篩選。</p>
+    <p class="meta">點陣營展開各戰鬥群，點戰鬥群再看平均傷害（佔全隊比例）與殺／亡比。綠色是勝率過半、紅色是不到一半，不滿 ${LOADOUT_MIN} 場不上色，場數少時請只當參考。「合計」以人次算：同一場兩個人都玩國防軍就算兩次。「未選戰鬥群」多半是很快就結束的對局，勝率不能拿來跟其他戰鬥群比。這張表不套用上面的「勝敗」篩選。</p>
     <div class="scroll"><table><tr><th>陣營／戰鬥群</th><th class="num">合計</th>${players.map((p) => `<th class="num">${esc(p.name)}</th>`).join("")}</tr>
-    ${squadLoadouts(games, D.squadUnits?.matches).map((f) => row(`<b>${FACTIONS[f.faction] || "陣營不明"}</b>`, f)
-      + f.bgs.map((b) => row(`<span class="sub">${b.bg === undefined ? `<span class="meta">戰鬥群不明（cohdb 沒有這場）</span>` : esc(bgName(b.bg, f.faction))}</span>`, b)).join("")).join("")}
+    ${squadLoadouts(games, D.squadUnits?.matches).map((f) => row(String(f.faction), `<b>${FACTIONS[f.faction] || "陣營不明"}</b>`, f)
+      + f.bgs.map((b) => row(`${f.faction}|${b.bg}`, b.bg === undefined ? "戰鬥群不明（cohdb 沒有這場）" : esc(bgName(b.bg, f.faction)), b, String(f.faction))).join("")).join("")}
     </table></div></div>`;
 }
 const clockTime = (sec) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
@@ -491,6 +494,15 @@ function render() {
   }
   for (const b of document.querySelectorAll("#view [data-sp]")) {
     b.onclick = () => { S.sp = b.dataset.sp; render(); $("#squad-list").scrollIntoView(); };
+  }
+  for (const b of document.querySelectorAll("#view [data-fold]")) {
+    b.onclick = () => {
+      const key = b.dataset.fold, open = !loadoutOpen.has(key);
+      loadoutOpen[open ? "add" : "delete"](key);
+      b.setAttribute("aria-expanded", open);
+      b.closest("tr").classList.toggle("open", open);
+      for (const tr of document.querySelectorAll("#view tr[data-parent]")) if (tr.dataset.parent === key) tr.hidden = !open;
+    };
   }
   writeHash();
 }
