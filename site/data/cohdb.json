@@ -20,7 +20,7 @@
    "https://cohdb.com/build_orders/afrika_korps/fire_support",
    "https://cohdb.com/build_orders/afrika_korps/mechanized"
   ],
-  "retrieved_at": "2026-12-31T15:35:41Z",
+  "retrieved_at": "2027-01-01T15:58:11Z",
   "patch": "3.0.7",
   "importer_version": "1"
  },
@@ -32,33 +32,33 @@
    "url": "https://cohdb.com/build_orders/americans/barracks_wsc",
    "modes": {
     "all": {
-     "wins": 27410,
-     "losses": 28554,
-     "games": 55964,
-     "winrate": 0.49
+     "wins": 29116,
+     "losses": 30444,
+     "games": 59560,
+     "winrate": 0.489
     },
     "1v1": {
-     "wins": 1116,
-     "losses": 1622,
-     "games": 2738,
-     "winrate": 0.408
+     "wins": 1189,
+     "losses": 1740,
+     "games": 2929,
+     "winrate": 0.406
     },
     "2v2": {
-     "wins": 2343,
-     "losses": 2769,
-     "games": 5112,
+     "wins": 2480,
+     "losses": 2938,
+     "games": 5418,
      "winrate": 0.458
     },
     "3v3": {
-     "wins": 4708,
-     "losses": 4790,
-     "games": 9498,
-     "winrate": 0.496
+     "wins": 4966,
+     "losses": 5086,
+     "games": 10052,
+     "winrate": 0.494
     },
     "4v4": {
-     "wins": 19243,
-     "losses": 19373,
-     "games": 38616,
+     "wins": 20481,
+     "losses": 20680,
+     "games": 41161,
      "winrate": 0.498
     }
    },
@@ -66,49 +66,49 @@
     "all": {
      "lt1000": {
       "winrate": 0.488,
-      "games": 32671
+      "games": 34769
      },
      "1000-1200": {
-      "winrate": 0.496,
-      "games": 14414
+      "winrate": 0.494,
+      "games": 15308
      },
      "1200-1400": {
-      "winrate": 0.482,
-      "games": 5563
+      "winrate": 0.48,
+      "games": 5952
      },
      "1400-1600": {
-      "winrate": 0.485,
-      "games": 2342
+      "winrate": 0.483,
+      "games": 2504
      },
      "1600-1800": {
-      "winrate": 0.522,
-      "games": 812
+      "winrate": 0.517,
+      "games": 859
      },
      "1800+": {
-      "winrate": 0.42,
-      "games": 162
+      "winrate": 0.417,
+      "games": 168
      }
     },
     "1v1": {
      "lt1000": {
-      "winrate": 0.403,
-      "games": 1680
+      "winrate": 0.402,
+      "games": 1802
      },
      "1000-1200": {
-      "winrate": 0.422,
-      "games": 668
+      "winrate": 0.416,
+      "games": 712
      },
      "1200-1400": {
-      "winrate": 0.408,
-      "games": 228
+      "winrate": 0.415,
+      "games": 248
      },
      "1400-1600": {
-      "winrate": 0.402,
-      "games": 92
+      "winrate": 0.396,
+      "games": 96
      },
      "1600-1800": {
-      "winrate": 0.5,
-      "games": 52
+      "winrate": 0.509,
+      "games": 53
      },
      "1800+": {
       "winrate": 0.056,
@@ -117,46 +117,46 @@
     },
     "2v2": {
      "lt1000": {
-      "winrate": 0.449,
-      "games": 2795
+      "winrate": 0.447,
+      "games": 2951
      },
      "1000-1200": {
       "winrate": 0.482,
-      "games": 1509
+      "games": 1590
      },
      "1200-1400": {
-      "winrate": 0.447,
-      "games": 510
+      "winrate": 0.461,
+      "games": 564
      },
      "1400-1600": {
-      "winrate": 0.449,
-      "games": 214
+      "winrate": 0.434,
+      "games": 228
      },
      "1600-1800": {
       "winrate": 0.525,
       "games": 61
      },
      "1800+": {
-      "winrate": 0.13,
-      "games": 23
+      "winrate": 0.125,
+      "games": 24
      }
     },
     "3v3": {
      "lt1000": {
       "winrate": 0.494,
-      "games": 5528
+      "games": 5874
      },
      "1000-1200": {
-      "winrate": 0.509,
-      "games": 2856
+      "winrate": 0.506,
+      "games": 3008
      },
      "1200-1400": {
-      "winrate": 0.47,
-      "games": 862
+      "winrate": 0.465,
+      "games": 904
      },
      "1400-1600": {
-      "winrate": 0.465,
-      "games": 230
+      "winrate": 0.463,
+      "games": 244
      },
      "1600-1800": {
       "winrate": 0.455,
@@ -167,27 +167,27 @@
     "4v4": {
      "lt1000": {
       "winrate": 0.498,
-      "games": 22668
+      "games": 24142
      },
      "1000-1200": {
-      "winrate": 0.499,
-      "games": 9381
+      "winrate": 0.498,
+      "games": 9998
      },
      "1200-1400": {
-      "winrate": 0.494,
-      "games": 3963
+      "winrate": 0.49,
+      "games": 4236
      },
      "1400-1600": {
-      "winrate": 0.497,
-      "games": 1806
+      "winrate": 0.496,
+      "games": 1936
      },
      "1600-1800": {
-      "winrate": 0.526,
-      "games": 677
+      "winrate": 0.519,
+      "games": 723
      },
      "1800+": {
-      "winrate": 0.529,
-      "games": 121
+      "winrate": 0.524,
+      "games": 126
      }
     }
    },
@@ -438,8 +438,8 @@
       "Weapon Support Center",
       "Tank Depot"
      ],
-     "games": 25884,
-     "share": 0.461
+     "games": 27573,
+     "share": 0.462
     },
     {
      "path": [
@@ -448,16 +448,16 @@
       "Motor Pool",
       "Tank Depot"
      ],
-     "games": 11885,
-     "share": 0.212
+     "games": 12585,
+     "share": 0.211
     },
     {
      "path": [
       "Barracks",
       "Weapon Support Center"
      ],
-     "games": 10618,
-     "share": 0.189
+     "games": 11341,
+     "share": 0.19
     },
     {
      "path": [
@@ -465,7 +465,7 @@
       "Weapon Support Center",
       "Motor Pool"
      ],
-     "games": 6632,
+     "games": 7072,
      "share": 0.118
     },
     {
@@ -475,7 +475,7 @@
       "Tank Depot",
       "Motor Pool"
      ],
-     "games": 1075,
+     "games": 1142,
      "share": 0.019
     }
    ]
@@ -487,135 +487,135 @@
    "url": "https://cohdb.com/build_orders/americans/barracks_motor_pool",
    "modes": {
     "all": {
-     "wins": 31309,
-     "losses": 27243,
-     "games": 58552,
-     "winrate": 0.535
+     "wins": 33189,
+     "losses": 28968,
+     "games": 62157,
+     "winrate": 0.534
     },
     "1v1": {
-     "wins": 4219,
-     "losses": 3557,
-     "games": 7776,
+     "wins": 4468,
+     "losses": 3757,
+     "games": 8225,
      "winrate": 0.543
     },
     "2v2": {
-     "wins": 5461,
-     "losses": 4797,
-     "games": 10258,
-     "winrate": 0.532
+     "wins": 5787,
+     "losses": 5071,
+     "games": 10858,
+     "winrate": 0.533
     },
     "3v3": {
-     "wins": 5114,
-     "losses": 4209,
-     "games": 9323,
-     "winrate": 0.549
+     "wins": 5375,
+     "losses": 4453,
+     "games": 9828,
+     "winrate": 0.547
     },
     "4v4": {
-     "wins": 16515,
-     "losses": 14680,
-     "games": 31195,
-     "winrate": 0.529
+     "wins": 17559,
+     "losses": 15687,
+     "games": 33246,
+     "winrate": 0.528
     }
    },
    "bands": {
     "all": {
      "lt1000": {
-      "winrate": 0.552,
-      "games": 20349
+      "winrate": 0.551,
+      "games": 21587
      },
      "1000-1200": {
-      "winrate": 0.528,
-      "games": 18963
+      "winrate": 0.527,
+      "games": 20152
      },
      "1200-1400": {
       "winrate": 0.524,
-      "games": 11354
+      "games": 12047
      },
      "1400-1600": {
-      "winrate": 0.517,
-      "games": 5266
+      "winrate": 0.516,
+      "games": 5597
      },
      "1600-1800": {
-      "winrate": 0.55,
-      "games": 2020
+      "winrate": 0.547,
+      "games": 2148
      },
      "1800+": {
-      "winrate": 0.478,
-      "games": 600
+      "winrate": 0.484,
+      "games": 626
      }
     },
     "1v1": {
      "lt1000": {
       "winrate": 0.563,
-      "games": 2215
+      "games": 2357
      },
      "1000-1200": {
       "winrate": 0.53,
-      "games": 2599
+      "games": 2764
      },
      "1200-1400": {
       "winrate": 0.563,
-      "games": 1630
+      "games": 1701
      },
      "1400-1600": {
-      "winrate": 0.507,
-      "games": 738
+      "winrate": 0.512,
+      "games": 777
      },
      "1600-1800": {
-      "winrate": 0.565,
-      "games": 398
+      "winrate": 0.563,
+      "games": 416
      },
      "1800+": {
-      "winrate": 0.398,
-      "games": 196
+      "winrate": 0.41,
+      "games": 210
      }
     },
     "2v2": {
      "lt1000": {
-      "winrate": 0.575,
-      "games": 2772
+      "winrate": 0.577,
+      "games": 2898
      },
      "1000-1200": {
       "winrate": 0.528,
-      "games": 3522
+      "games": 3698
      },
      "1200-1400": {
-      "winrate": 0.503,
-      "games": 2236
+      "winrate": 0.506,
+      "games": 2423
      },
      "1400-1600": {
-      "winrate": 0.503,
-      "games": 1083
+      "winrate": 0.499,
+      "games": 1150
      },
      "1600-1800": {
-      "winrate": 0.545,
-      "games": 497
+      "winrate": 0.544,
+      "games": 533
      },
      "1800+": {
-      "winrate": 0.446,
-      "games": 148
+      "winrate": 0.462,
+      "games": 156
      }
     },
     "3v3": {
      "lt1000": {
-      "winrate": 0.555,
-      "games": 3345
+      "winrate": 0.552,
+      "games": 3511
      },
      "1000-1200": {
-      "winrate": 0.548,
-      "games": 3529
+      "winrate": 0.547,
+      "games": 3723
      },
      "1200-1400": {
-      "winrate": 0.545,
-      "games": 1752
+      "winrate": 0.547,
+      "games": 1845
      },
      "1400-1600": {
-      "winrate": 0.517,
-      "games": 594
+      "winrate": 0.515,
+      "games": 637
      },
      "1600-1800": {
-      "winrate": 0.598,
-      "games": 102
+      "winrate": 0.577,
+      "games": 111
      },
      "1800+": {
       "winrate": 1.0,
@@ -624,28 +624,28 @@
     },
     "4v4": {
      "lt1000": {
-      "winrate": 0.544,
-      "games": 12017
+      "winrate": 0.542,
+      "games": 12821
      },
      "1000-1200": {
-      "winrate": 0.519,
-      "games": 9313
+      "winrate": 0.518,
+      "games": 9967
      },
      "1200-1400": {
       "winrate": 0.514,
-      "games": 5736
+      "games": 6078
      },
      "1400-1600": {
       "winrate": 0.524,
-      "games": 2851
+      "games": 3033
      },
      "1600-1800": {
-      "winrate": 0.542,
-      "games": 1023
+      "winrate": 0.54,
+      "games": 1088
      },
      "1800+": {
-      "winrate": 0.557,
-      "games": 255
+      "winrate": 0.556,
+      "games": 259
      }
     }
    },
@@ -880,7 +880,7 @@
       "Motor Pool",
       "Tank Depot"
      ],
-     "games": 33045,
+     "games": 35071,
      "share": 0.563
     },
     {
@@ -888,8 +888,8 @@
       "Barracks",
       "Motor Pool"
      ],
-     "games": 18766,
-     "share": 0.32
+     "games": 20002,
+     "share": 0.321
     },
     {
      "path": [
@@ -898,8 +898,8 @@
       "Tank Depot",
       "Weapon Support Center"
      ],
-     "games": 2850,
-     "share": 0.049
+     "games": 3007,
+     "share": 0.048
     },
     {
      "path": [
@@ -908,8 +908,8 @@
       "Weapon Support Center",
       "Tank Depot"
      ],
-     "games": 2681,
-     "share": 0.046
+     "games": 2831,
+     "share": 0.045
     },
     {
      "path": [
@@ -917,7 +917,7 @@
       "Motor Pool",
       "Weapon Support Center"
      ],
-     "games": 1334,
+     "games": 1411,
      "share": 0.023
     }
    ]
@@ -929,79 +929,79 @@
    "url": "https://cohdb.com/build_orders/americans/barracks_rifle_upgrades",
    "modes": {
     "all": {
-     "wins": 13325,
-     "losses": 11004,
-     "games": 24329,
-     "winrate": 0.548
+     "wins": 14139,
+     "losses": 11736,
+     "games": 25875,
+     "winrate": 0.546
     },
     "1v1": {
-     "wins": 1012,
-     "losses": 867,
-     "games": 1879,
-     "winrate": 0.539
+     "wins": 1064,
+     "losses": 936,
+     "games": 2000,
+     "winrate": 0.532
     },
     "2v2": {
-     "wins": 1578,
-     "losses": 1300,
-     "games": 2878,
-     "winrate": 0.548
+     "wins": 1677,
+     "losses": 1378,
+     "games": 3055,
+     "winrate": 0.549
     },
     "3v3": {
-     "wins": 2206,
-     "losses": 1751,
-     "games": 3957,
-     "winrate": 0.557
+     "wins": 2297,
+     "losses": 1846,
+     "games": 4143,
+     "winrate": 0.554
     },
     "4v4": {
-     "wins": 8529,
-     "losses": 7086,
-     "games": 15615,
+     "wins": 9101,
+     "losses": 7576,
+     "games": 16677,
      "winrate": 0.546
     }
    },
    "bands": {
     "all": {
      "lt1000": {
-      "winrate": 0.56,
-      "games": 11577
+      "winrate": 0.558,
+      "games": 12295
      },
      "1000-1200": {
-      "winrate": 0.534,
-      "games": 7435
+      "winrate": 0.531,
+      "games": 7944
      },
      "1200-1400": {
-      "winrate": 0.532,
-      "games": 3324
+      "winrate": 0.533,
+      "games": 3534
      },
      "1400-1600": {
-      "winrate": 0.544,
-      "games": 1425
+      "winrate": 0.546,
+      "games": 1505
      },
      "1600-1800": {
-      "winrate": 0.586,
-      "games": 457
+      "winrate": 0.599,
+      "games": 481
      },
      "1800+": {
-      "winrate": 0.532,
-      "games": 111
+      "winrate": 0.534,
+      "games": 116
      }
     },
     "1v1": {
      "lt1000": {
-      "winrate": 0.6,
-      "games": 839
+      "winrate": 0.597,
+      "games": 891
      },
      "1000-1200": {
-      "winrate": 0.495,
-      "games": 705
+      "winrate": 0.482,
+      "games": 764
      },
      "1200-1400": {
-      "winrate": 0.498,
-      "games": 243
+      "winrate": 0.492,
+      "games": 252
      },
      "1400-1600": {
-      "winrate": 0.415,
-      "games": 65
+      "winrate": 0.424,
+      "games": 66
      },
      "1600-1800": {
       "winrate": 0.381,
@@ -1014,77 +1014,77 @@
     },
     "2v2": {
      "lt1000": {
-      "winrate": 0.568,
-      "games": 1242
+      "winrate": 0.566,
+      "games": 1313
      },
      "1000-1200": {
-      "winrate": 0.542,
-      "games": 955
+      "winrate": 0.547,
+      "games": 1027
      },
      "1200-1400": {
-      "winrate": 0.491,
-      "games": 399
+      "winrate": 0.492,
+      "games": 423
      },
      "1400-1600": {
-      "winrate": 0.545,
-      "games": 178
+      "winrate": 0.541,
+      "games": 185
      },
      "1600-1800": {
-      "winrate": 0.592,
-      "games": 76
+      "winrate": 0.597,
+      "games": 77
      },
      "1800+": {
-      "winrate": 0.571,
-      "games": 28
+      "winrate": 0.6,
+      "games": 30
      }
     },
     "3v3": {
      "lt1000": {
-      "winrate": 0.546,
-      "games": 1837
+      "winrate": 0.543,
+      "games": 1925
      },
      "1000-1200": {
-      "winrate": 0.558,
-      "games": 1364
+      "winrate": 0.555,
+      "games": 1421
      },
      "1200-1400": {
-      "winrate": 0.577,
-      "games": 570
+      "winrate": 0.573,
+      "games": 602
      },
      "1400-1600": {
-      "winrate": 0.595,
-      "games": 168
+      "winrate": 0.585,
+      "games": 176
      },
      "1600-1800": {
-      "winrate": 0.722,
-      "games": 18
+      "winrate": 0.737,
+      "games": 19
      },
      "1800+": null
     },
     "4v4": {
      "lt1000": {
-      "winrate": 0.557,
-      "games": 7659
+      "winrate": 0.556,
+      "games": 8166
      },
      "1000-1200": {
-      "winrate": 0.532,
-      "games": 4411
+      "winrate": 0.529,
+      "games": 4732
      },
      "1200-1400": {
-      "winrate": 0.532,
-      "games": 2112
+      "winrate": 0.535,
+      "games": 2257
      },
      "1400-1600": {
-      "winrate": 0.543,
-      "games": 1014
+      "winrate": 0.548,
+      "games": 1078
      },
      "1600-1800": {
-      "winrate": 0.591,
-      "games": 342
+      "winrate": 0.604,
+      "games": 364
      },
      "1800+": {
-      "winrate": 0.506,
-      "games": 77
+      "winrate": 0.5,
+      "games": 80
      }
     }
    },
@@ -1342,8 +1342,8 @@
       "Barracks",
       "Tank Depot"
      ],
-     "games": 8283,
-     "share": 0.363
+     "games": 8808,
+     "share": 0.362
     },
     {
      "path": [
@@ -1351,23 +1351,23 @@
       "Motor Pool",
       "Tank Depot"
      ],
-     "games": 5010,
-     "share": 0.219
+     "games": 5346,
+     "share": 0.22
     },
     {
      "path": [
       "Barracks",
       "Motor Pool"
      ],
-     "games": 2674,
+     "games": 2835,
      "share": 0.117
     },
     {
      "path": [
       "Barracks"
      ],
-     "games": 2499,
-     "share": 0.109
+     "games": 2668,
+     "share": 0.11
     },
     {
      "path": [
@@ -1375,7 +1375,7 @@
       "Weapon Support Center",
       "Tank Depot"
      ],
-     "games": 2223,
+     "games": 2359,
      "share": 0.097
     },
     {
@@ -1383,8 +1383,8 @@
       "Barracks",
       "Weapon Support Center"
      ],
-     "games": 941,
-     "share": 0.041
+     "games": 1009,
+     "share": 0.042
     },
     {
      "path": [
@@ -1392,7 +1392,7 @@
       "Tank Depot",
       "Weapon Support Center"
      ],
-     "games": 778,
+     "games": 828,
      "share": 0.034
     },
     {
@@ -1402,7 +1402,7 @@
       "Motor Pool",
       "Tank Depot"
      ],
-     "games": 431,
+     "games": 452,
      "share": 0.019
     }
    ]
@@ -1414,79 +1414,79 @@
    "url": "https://cohdb.com/build_orders/americans/barracks_tank_depot",
    "modes": {
     "all": {
-     "wins": 14360,
-     "losses": 9689,
-     "games": 24049,
-     "winrate": 0.597
+     "wins": 15272,
+     "losses": 10334,
+     "games": 25606,
+     "winrate": 0.596
     },
     "1v1": {
-     "wins": 663,
-     "losses": 430,
-     "games": 1093,
-     "winrate": 0.607
+     "wins": 705,
+     "losses": 459,
+     "games": 1164,
+     "winrate": 0.606
     },
     "2v2": {
-     "wins": 1351,
-     "losses": 825,
-     "games": 2176,
+     "wins": 1436,
+     "losses": 876,
+     "games": 2312,
      "winrate": 0.621
     },
     "3v3": {
-     "wins": 2414,
-     "losses": 1504,
-     "games": 3918,
-     "winrate": 0.616
+     "wins": 2561,
+     "losses": 1593,
+     "games": 4154,
+     "winrate": 0.617
     },
     "4v4": {
-     "wins": 9932,
-     "losses": 6930,
-     "games": 16862,
-     "winrate": 0.589
+     "wins": 10570,
+     "losses": 7406,
+     "games": 17976,
+     "winrate": 0.588
     }
    },
    "bands": {
     "all": {
      "lt1000": {
-      "winrate": 0.614,
-      "games": 11170
+      "winrate": 0.612,
+      "games": 11906
      },
      "1000-1200": {
-      "winrate": 0.59,
-      "games": 7643
+      "winrate": 0.589,
+      "games": 8138
      },
      "1200-1400": {
       "winrate": 0.566,
-      "games": 3298
+      "games": 3529
      },
      "1400-1600": {
-      "winrate": 0.58,
-      "games": 1344
+      "winrate": 0.582,
+      "games": 1418
      },
      "1600-1800": {
-      "winrate": 0.603,
-      "games": 496
+      "winrate": 0.604,
+      "games": 515
      },
      "1800+": {
-      "winrate": 0.551,
-      "games": 98
+      "winrate": 0.55,
+      "games": 100
      }
     },
     "1v1": {
      "lt1000": {
-      "winrate": 0.612,
-      "games": 575
+      "winrate": 0.617,
+      "games": 613
      },
      "1000-1200": {
-      "winrate": 0.538,
-      "games": 286
+      "winrate": 0.532,
+      "games": 314
      },
      "1200-1400": {
-      "winrate": 0.717,
-      "games": 152
+      "winrate": 0.718,
+      "games": 156
      },
      "1400-1600": {
-      "winrate": 0.644,
-      "games": 59
+      "winrate": 0.633,
+      "games": 60
      },
      "1600-1800": {
       "winrate": 0.556,
@@ -1499,46 +1499,46 @@
     },
     "2v2": {
      "lt1000": {
-      "winrate": 0.66,
-      "games": 874
+      "winrate": 0.658,
+      "games": 920
      },
      "1000-1200": {
-      "winrate": 0.605,
-      "games": 823
+      "winrate": 0.611,
+      "games": 884
      },
      "1200-1400": {
-      "winrate": 0.552,
-      "games": 328
+      "winrate": 0.547,
+      "games": 351
      },
      "1400-1600": {
-      "winrate": 0.577,
-      "games": 111
+      "winrate": 0.574,
+      "games": 115
      },
      "1600-1800": {
-      "winrate": 0.793,
-      "games": 29
+      "winrate": 0.8,
+      "games": 30
      },
      "1800+": {
-      "winrate": 0.727,
-      "games": 11
+      "winrate": 0.75,
+      "games": 12
      }
     },
     "3v3": {
      "lt1000": {
-      "winrate": 0.64,
-      "games": 1837
+      "winrate": 0.639,
+      "games": 1943
      },
      "1000-1200": {
-      "winrate": 0.597,
-      "games": 1414
+      "winrate": 0.598,
+      "games": 1499
      },
      "1200-1400": {
-      "winrate": 0.581,
-      "games": 513
+      "winrate": 0.584,
+      "games": 551
      },
      "1400-1600": {
-      "winrate": 0.624,
-      "games": 125
+      "winrate": 0.621,
+      "games": 132
      },
      "1600-1800": {
       "winrate": 0.643,
@@ -1551,28 +1551,28 @@
     },
     "4v4": {
      "lt1000": {
-      "winrate": 0.603,
-      "games": 7884
+      "winrate": 0.601,
+      "games": 8430
      },
      "1000-1200": {
-      "winrate": 0.588,
-      "games": 5120
+      "winrate": 0.586,
+      "games": 5441
      },
      "1200-1400": {
-      "winrate": 0.554,
-      "games": 2305
+      "winrate": 0.556,
+      "games": 2471
      },
      "1400-1600": {
-      "winrate": 0.571,
-      "games": 1049
+      "winrate": 0.575,
+      "games": 1111
      },
      "1600-1800": {
-      "winrate": 0.589,
-      "games": 421
+      "winrate": 0.59,
+      "games": 439
      },
      "1800+": {
-      "winrate": 0.542,
-      "games": 83
+      "winrate": 0.536,
+      "games": 84
      }
     }
    },
@@ -1818,7 +1818,7 @@
       "Barracks",
       "Tank Depot"
      ],
-     "games": 20666,
+     "games": 21996,
      "share": 0.857
     },
     {
@@ -1827,7 +1827,7 @@
       "Tank Depot",
       "Weapon Support Center"
      ],
-     "games": 2715,
+     "games": 2912,
      "share": 0.113
     },
     {
@@ -1836,7 +1836,7 @@
       "Tank Depot",
       "Motor Pool"
      ],
-     "games": 525,
+     "games": 560,
      "share": 0.022
     },
     {
@@ -1846,7 +1846,7 @@
       "Motor Pool",
       "Weapon Support Center"
      ],
-     "games": 106,
+     "games": 109,
      "share": 0.004
     },
     {
@@ -1856,7 +1856,7 @@
       "Weapon Support Center",
       "Motor Pool"
      ],
-     "games": 89,
+     "games": 97,
      "share": 0.004
     }
    ]
@@ -1868,75 +1868,75 @@
    "url": "https://cohdb.com/build_orders/americans/wsc_tank_depot",
    "modes": {
     "all": {
-     "wins": 9416,
-     "losses": 7003,
-     "games": 16419,
-     "winrate": 0.573
+     "wins": 10023,
+     "losses": 7450,
+     "games": 17473,
+     "winrate": 0.574
     },
     "1v1": {
-     "wins": 414,
-     "losses": 290,
-     "games": 704,
-     "winrate": 0.588
-    },
-    "2v2": {
-     "wins": 894,
-     "losses": 665,
-     "games": 1559,
-     "winrate": 0.573
-    },
-    "3v3": {
-     "wins": 1542,
-     "losses": 1085,
-     "games": 2627,
+     "wins": 440,
+     "losses": 309,
+     "games": 749,
      "winrate": 0.587
     },
+    "2v2": {
+     "wins": 938,
+     "losses": 697,
+     "games": 1635,
+     "winrate": 0.574
+    },
+    "3v3": {
+     "wins": 1637,
+     "losses": 1147,
+     "games": 2784,
+     "winrate": 0.588
+    },
     "4v4": {
-     "wins": 6566,
-     "losses": 4963,
-     "games": 11529,
+     "wins": 7008,
+     "losses": 5297,
+     "games": 12305,
      "winrate": 0.57
     }
    },
    "bands": {
     "all": {
      "lt1000": {
-      "winrate": 0.591,
-      "games": 7929
+      "winrate": 0.592,
+      "games": 8445
      },
      "1000-1200": {
-      "winrate": 0.559,
-      "games": 4781
+      "winrate": 0.56,
+      "games": 5108
      },
      "1200-1400": {
-      "winrate": 0.567,
-      "games": 2402
+      "winrate": 0.564,
+      "games": 2553
      },
      "1400-1600": {
-      "winrate": 0.522,
-      "games": 995
+      "winrate": 0.523,
+      "games": 1043
      },
      "1600-1800": {
-      "winrate": 0.559,
-      "games": 272
+      "winrate": 0.557,
+      "games": 282
      },
      "1800+": {
-      "winrate": 0.525,
-      "games": 40
+      "winrate": 0.524,
+      "games": 42
      }
     },
     "1v1": {
      "lt1000": {
-      "winrate": 0.593,
-      "games": 359
+      "winrate": 0.601,
+      "games": 378
      },
      "1000-1200": {
-      "winrate": 0.626,
-      "games": 190
+      "winrate": 0.598,
+      "games": 209
      },
      "1200-1400": {
-      "winrate": 0.539,
-      "games": 102
+      "winrate": 0.56,
+      "games": 109
      },
      "1400-1600": {
       "winrate": 0.545,
@@ -1953,46 +1953,46 @@
     },
     "2v2": {
      "lt1000": {
-      "winrate": 0.605,
-      "games": 549
+      "winrate": 0.608,
+      "games": 579
      },
      "1000-1200": {
-      "winrate": 0.585,
-      "games": 463
+      "winrate": 0.59,
+      "games": 480
      },
      "1200-1400": {
-      "winrate": 0.561,
-      "games": 328
+      "winrate": 0.553,
+      "games": 347
      },
      "1400-1600": {
-      "winrate": 0.462,
-      "games": 156
+      "winrate": 0.457,
+      "games": 162
      },
      "1600-1800": {
-      "winrate": 0.538,
-      "games": 52
+      "winrate": 0.527,
+      "games": 55
      },
      "1800+": {
-      "winrate": 0.636,
-      "games": 11
+      "winrate": 0.667,
+      "games": 12
      }
     },
     "3v3": {
      "lt1000": {
-      "winrate": 0.603,
-      "games": 1247
+      "winrate": 0.6,
+      "games": 1309
      },
      "1000-1200": {
-      "winrate": 0.565,
-      "games": 880
+      "winrate": 0.571,
+      "games": 944
      },
      "1200-1400": {
       "winrate": 0.589,
-      "games": 399
+      "games": 428
      },
      "1400-1600": {
-      "winrate": 0.588,
-      "games": 97
+      "winrate": 0.596,
+      "games": 99
      },
      "1600-1800": {
       "winrate": 0.25,
@@ -2003,27 +2003,27 @@
     "4v4": {
      "lt1000": {
       "winrate": 0.588,
-      "games": 5774
+      "games": 6179
      },
      "1000-1200": {
       "winrate": 0.55,
-      "games": 3248
+      "games": 3475
      },
      "1200-1400": {
-      "winrate": 0.564,
-      "games": 1573
+      "winrate": 0.56,
+      "games": 1669
      },
      "1400-1600": {
-      "winrate": 0.525,
-      "games": 709
+      "winrate": 0.527,
+      "games": 749
      },
      "1600-1800": {
       "winrate": 0.576,
-      "games": 198
+      "games": 205
      },
      "1800+": {
-      "winrate": 0.519,
-      "games": 27
+      "winrate": 0.5,
+      "games": 28
      }
     }
    },
@@ -2245,7 +2245,7 @@
       "Weapon Support Center",
       "Tank Depot"
      ],
-     "games": 15617,
+     "games": 16613,
      "share": 0.949
     },
     {
@@ -2254,8 +2254,8 @@
       "Tank Depot",
       "Barracks"
      ],
-     "games": 421,
-     "share": 0.026
+     "games": 446,
+     "share": 0.025
     },
     {
      "path": [
@@ -2263,7 +2263,7 @@
       "Tank Depot",
       "Motor Pool"
      ],
-     "games": 360,
+     "games": 385,
      "share": 0.022
     },
     {
@@ -2273,7 +2273,7 @@
       "Barracks",
       "Motor Pool"
      ],
-     "games": 36,
+     "games": 40,
      "share": 0.002
     },
     {
@@ -2283,7 +2283,7 @@
       "Motor Pool",
       "Barracks"
      ],
-     "games": 26,
+     "games": 30,
      "share": 0.002
     }
    ]
@@ -2295,57 +2295,57 @@
    "url": "https://cohdb.com/build_orders/americans/wsc_barracks",
    "modes": {
     "all": {
-     "wins": 4576,
-     "losses": 5575,
-     "games": 10151,
-     "winrate": 0.451
+     "wins": 4845,
+     "losses": 5986,
+     "games": 10831,
+     "winrate": 0.447
     },
     "1v1": {
-     "wins": 168,
-     "losses": 250,
-     "games": 418,
-     "winrate": 0.402
+     "wins": 178,
+     "losses": 276,
+     "games": 454,
+     "winrate": 0.392
     },
     "2v2": {
-     "wins": 311,
-     "losses": 465,
-     "games": 776,
-     "winrate": 0.401
+     "wins": 337,
+     "losses": 509,
+     "games": 846,
+     "winrate": 0.398
     },
     "3v3": {
-     "wins": 964,
-     "losses": 1183,
-     "games": 2147,
-     "winrate": 0.449
+     "wins": 1008,
+     "losses": 1252,
+     "games": 2260,
+     "winrate": 0.446
     },
     "4v4": {
-     "wins": 3133,
-     "losses": 3677,
-     "games": 6810,
-     "winrate": 0.46
+     "wins": 3322,
+     "losses": 3949,
+     "games": 7271,
+     "winrate": 0.457
     }
    },
    "bands": {
     "all": {
      "lt1000": {
-      "winrate": 0.454,
-      "games": 7890
+      "winrate": 0.45,
+      "games": 8407
      },
      "1000-1200": {
-      "winrate": 0.445,
-      "games": 1637
+      "winrate": 0.444,
+      "games": 1769
      },
      "1200-1400": {
-      "winrate": 0.436,
-      "games": 484
+      "winrate": 0.433,
+      "games": 508
      },
      "1400-1600": {
-      "winrate": 0.402,
-      "games": 112
+      "winrate": 0.405,
+      "games": 116
      },
      "1600-1800": {
-      "winrate": 0.385,
-      "games": 26
+      "winrate": 0.414,
+      "games": 29
      },
      "1800+": {
       "winrate": 0.5,
@@ -2354,12 +2354,12 @@
     },
     "1v1": {
      "lt1000": {
-      "winrate": 0.392,
-      "games": 355
+      "winrate": 0.381,
+      "games": 388
      },
      "1000-1200": {
-      "winrate": 0.48,
-      "games": 50
+      "winrate": 0.472,
+      "games": 53
      },
      "1200-1400": {
       "winrate": 0.3,
@@ -2377,20 +2377,20 @@
     },
     "2v2": {
      "lt1000": {
-      "winrate": 0.404,
-      "games": 570
+      "winrate": 0.393,
+      "games": 613
      },
      "1000-1200": {
-      "winrate": 0.421,
-      "games": 145
+      "winrate": 0.437,
+      "games": 167
      },
      "1200-1400": {
-      "winrate": 0.386,
-      "games": 44
+      "winrate": 0.417,
+      "games": 48
      },
      "1400-1600": {
-      "winrate": 0.143,
-      "games": 14
+      "winrate": 0.133,
+      "games": 15
      },
      "1600-1800": {
       "winrate": 0.333,
@@ -2400,16 +2400,16 @@
     },
     "3v3": {
      "lt1000": {
-      "winrate": 0.444,
-      "games": 1559
+      "winrate": 0.442,
+      "games": 1646
      },
      "1000-1200": {
-      "winrate": 0.467,
-      "games": 448
+      "winrate": 0.46,
+      "games": 470
      },
      "1200-1400": {
-      "winrate": 0.438,
-      "games": 121
+      "winrate": 0.432,
+      "games": 125
      },
      "1400-1600": {
       "winrate": 0.625,
@@ -2423,24 +2423,24 @@
     },
     "4v4": {
      "lt1000": {
-      "winrate": 0.466,
-      "games": 5406
+      "winrate": 0.462,
+      "games": 5760
      },
      "1000-1200": {
-      "winrate": 0.438,
-      "games": 994
+      "winrate": 0.437,
+      "games": 1079
      },
      "1200-1400": {
-      "winrate": 0.447,
-      "games": 309
+      "winrate": 0.44,
+      "games": 325
      },
      "1400-1600": {
-      "winrate": 0.388,
-      "games": 80
+      "winrate": 0.398,
+      "games": 83
      },
      "1600-1800": {
-      "winrate": 0.474,
-      "games": 19
+      "winrate": 0.5,
+      "games": 22
      },
      "1800+": {
       "winrate": 0.5,
@@ -2687,8 +2687,8 @@
       "Barracks",
       "Tank Depot"
      ],
-     "games": 3627,
-     "share": 0.357
+     "games": 3866,
+     "share": 0.356
     },
     {
      "path": [
@@ -2697,7 +2697,7 @@
       "Motor Pool",
       "Tank Depot"
      ],
-     "games": 2789,
+     "games": 2968,
      "share": 0.274
     },
     {
@@ -2706,15 +2706,15 @@
       "Barracks",
       "Motor Pool"
      ],
-     "games": 1875,
-     "share": 0.184
+     "games": 2013,
+     "share": 0.186
     },
     {
      "path": [
       "Weapon Support Center",
       "Barracks"
      ],
-     "games": 1619,
+     "games": 1730,
      "share": 0.159
     },
     {
@@ -2724,7 +2724,7 @@
       "Tank Depot",
       "Motor Pool"
      ],
-     "games": 257,
+     "games": 271,
      "share": 0.025
     }
    ]
@@ -2736,57 +2736,57 @@
    "url": "https://cohdb.com/build_orders/americans/wsc_motor_pool",
    "modes": {
     "all": {
-     "wins": 4153,
-     "losses": 4411,
-     "games": 8564,
+     "wins": 4389,
+     "losses": 4666,
+     "games": 9055,
      "winrate": 0.485
     },
     "1v1": {
-     "wins": 282,
-     "losses": 307,
-     "games": 589,
-     "winrate": 0.479
+     "wins": 305,
+     "losses": 324,
+     "games": 629,
+     "winrate": 0.485
     },
     "2v2": {
-     "wins": 432,
-     "losses": 466,
-     "games": 898,
-     "winrate": 0.481
+     "wins": 474,
+     "losses": 500,
+     "games": 974,
+     "winrate": 0.487
     },
     "3v3": {
-     "wins": 697,
-     "losses": 780,
-     "games": 1477,
+     "wins": 737,
+     "losses": 825,
+     "games": 1562,
      "winrate": 0.472
     },
     "4v4": {
-     "wins": 2742,
-     "losses": 2858,
-     "games": 5600,
-     "winrate": 0.49
+     "wins": 2873,
+     "losses": 3017,
+     "games": 5890,
+     "winrate": 0.488
     }
    },
    "bands": {
     "all": {
      "lt1000": {
-      "winrate": 0.492,
-      "games": 4765
+      "winrate": 0.491,
+      "games": 5001
      },
      "1000-1200": {
-      "winrate": 0.488,
-      "games": 2422
+      "winrate": 0.49,
+      "games": 2590
      },
      "1200-1400": {
-      "winrate": 0.459,
-      "games": 996
+      "winrate": 0.458,
+      "games": 1055
      },
      "1400-1600": {
-      "winrate": 0.403,
-      "games": 310
+      "winrate": 0.411,
+      "games": 333
      },
      "1600-1800": {
-      "winrate": 0.58,
-      "games": 50
+      "winrate": 0.564,
+      "games": 55
      },
      "1800+": {
       "winrate": 0.762,
@@ -2795,20 +2795,20 @@
     },
     "1v1": {
      "lt1000": {
-      "winrate": 0.497,
-      "games": 332
+      "winrate": 0.5,
+      "games": 344
      },
      "1000-1200": {
-      "winrate": 0.484,
-      "games": 182
+      "winrate": 0.485,
+      "games": 200
      },
      "1200-1400": {
-      "winrate": 0.397,
-      "games": 63
+      "winrate": 0.42,
+      "games": 69
      },
      "1400-1600": {
-      "winrate": 0.25,
-      "games": 8
+      "winrate": 0.417,
+      "games": 12
      },
      "1600-1800": {
       "winrate": 0.5,
@@ -2818,20 +2818,20 @@
     },
     "2v2": {
      "lt1000": {
-      "winrate": 0.471,
-      "games": 395
+      "winrate": 0.472,
+      "games": 417
      },
      "1000-1200": {
-      "winrate": 0.516,
-      "games": 279
+      "winrate": 0.526,
+      "games": 312
      },
      "1200-1400": {
-      "winrate": 0.42,
-      "games": 150
+      "winrate": 0.44,
+      "games": 168
      },
      "1400-1600": {
-      "winrate": 0.333,
-      "games": 45
+      "winrate": 0.313,
+      "games": 48
      },
      "1600-1800": {
       "winrate": 0.769,
@@ -2844,20 +2844,20 @@
     },
     "3v3": {
      "lt1000": {
-      "winrate": 0.481,
-      "games": 757
+      "winrate": 0.484,
+      "games": 803
      },
      "1000-1200": {
-      "winrate": 0.467,
-      "games": 507
+      "winrate": 0.464,
+      "games": 532
      },
      "1200-1400": {
-      "winrate": 0.48,
-      "games": 175
+      "winrate": 0.476,
+      "games": 185
      },
      "1400-1600": {
-      "winrate": 0.294,
-      "games": 34
+      "winrate": 0.289,
+      "games": 38
      },
      "1600-1800": {
       "winrate": 0.5,
@@ -2867,24 +2867,24 @@
     },
     "4v4": {
      "lt1000": {
-      "winrate": 0.496,
-      "games": 3281
+      "winrate": 0.493,
+      "games": 3437
      },
      "1000-1200": {
-      "winrate": 0.491,
-      "games": 1454
+      "winrate": 0.492,
+      "games": 1546
      },
      "1200-1400": {
-      "winrate": 0.469,
-      "games": 608
+      "winrate": 0.461,
+      "games": 633
      },
      "1400-1600": {
-      "winrate": 0.439,
-      "games": 223
+      "winrate": 0.451,
+      "games": 235
      },
      "1600-1800": {
-      "winrate": 0.517,
-      "games": 29
+      "winrate": 0.5,
+      "games": 34
      },
      "1800+": {
       "winrate": 0.4,
@@ -3139,15 +3139,15 @@
       "Motor Pool",
       "Tank Depot"
      ],
-     "games": 5165,
-     "share": 0.602
+     "games": 5459,
+     "share": 0.601
     },
     {
      "path": [
       "Weapon Support Center",
       "Motor Pool"
      ],
-     "games": 2538,
+     "games": 2690,
      "share": 0.296
     },
     {
@@ -3157,7 +3157,7 @@
       "Barracks",
       "Tank Depot"
      ],
-     "games": 348,
+     "games": 370,
      "share": 0.041
     },
     {
@@ -3167,7 +3167,7 @@
       "Tank Depot",
       "Barracks"
      ],
-     "games": 295,
+     "games": 308,
      "share": 0.034
     },
     {
@@ -3176,8 +3176,8 @@
       "Motor Pool",
       "Barracks"
      ],
-     "games": 233,
-     "share": 0.027
+     "games": 252,
+     "share": 0.028
     }
    ]
   },
@@ -3188,57 +3188,57 @@
    "url": "https://cohdb.com/build_orders/americans/wsc",
    "modes": {
     "all": {
-     "wins": 1769,
-     "losses": 2148,
-     "games": 3917,
+     "wins": 1890,
+     "losses": 2290,
+     "games": 4180,
      "winrate": 0.452
     },
     "1v1": {
-     "wins": 84,
-     "losses": 136,
-     "games": 220,
-     "winrate": 0.382
+     "wins": 87,
+     "losses": 143,
+     "games": 230,
+     "winrate": 0.378
     },
     "2v2": {
-     "wins": 140,
-     "losses": 185,
-     "games": 325,
-     "winrate": 0.431
+     "wins": 150,
+     "losses": 201,
+     "games": 351,
+     "winrate": 0.427
     },
     "3v3": {
-     "wins": 349,
-     "losses": 351,
-     "games": 700,
-     "winrate": 0.499
+     "wins": 381,
+     "losses": 377,
+     "games": 758,
+     "winrate": 0.503
     },
     "4v4": {
-     "wins": 1196,
-     "losses": 1476,
-     "games": 2672,
+     "wins": 1272,
+     "losses": 1569,
+     "games": 2841,
      "winrate": 0.448
     }
    },
    "bands": {
     "all": {
      "lt1000": {
-      "winrate": 0.452,
-      "games": 1787
+      "winrate": 0.451,
+      "games": 1918
      },
      "1000-1200": {
-      "winrate": 0.45,
-      "games": 1151
+      "winrate": 0.454,
+      "games": 1237
      },
      "1200-1400": {
-      "winrate": 0.463,
-      "games": 639
+      "winrate": 0.46,
+      "games": 668
      },
      "1400-1600": {
-      "winrate": 0.432,
-      "games": 273
+      "winrate": 0.441,
+      "games": 288
      },
      "1600-1800": {
-      "winrate": 0.491,
-      "games": 55
+      "winrate": 0.474,
+      "games": 57
      },
      "1800+": {
       "winrate": 0.167,
@@ -3247,12 +3247,12 @@
     },
     "1v1": {
      "lt1000": {
-      "winrate": 0.456,
-      "games": 103
+      "winrate": 0.45,
+      "games": 109
      },
      "1000-1200": {
-      "winrate": 0.417,
-      "games": 60
+      "winrate": 0.406,
+      "games": 64
      },
      "1200-1400": {
       "winrate": 0.27,
@@ -3270,20 +3270,20 @@
     },
     "2v2": {
      "lt1000": {
-      "winrate": 0.473,
-      "games": 110
+      "winrate": 0.463,
+      "games": 121
      },
      "1000-1200": {
-      "winrate": 0.417,
-      "games": 84
+      "winrate": 0.424,
+      "games": 92
      },
      "1200-1400": {
-      "winrate": 0.443,
-      "games": 79
+      "winrate": 0.434,
+      "games": 83
      },
      "1400-1600": {
-      "winrate": 0.378,
-      "games": 37
+      "winrate": 0.375,
+      "games": 40
      },
      "1600-1800": {
       "winrate": 0.308,
@@ -3296,16 +3296,16 @@
     },
     "3v3": {
      "lt1000": {
-      "winrate": 0.495,
-      "games": 321
+      "winrate": 0.49,
+      "games": 347
      },
      "1000-1200": {
-      "winrate": 0.498,
-      "games": 241
+      "winrate": 0.515,
+      "games": 264
      },
      "1200-1400": {
-      "winrate": 0.525,
-      "games": 101
+      "winrate": 0.527,
+      "games": 110
      },
      "1400-1600": {
       "winrate": 0.472,
@@ -3319,24 +3319,24 @@
     },
     "4v4": {
      "lt1000": {
-      "winrate": 0.439,
-      "games": 1253
+      "winrate": 0.44,
+      "games": 1341
      },
      "1000-1200": {
-      "winrate": 0.441,
-      "games": 766
+      "winrate": 0.442,
+      "games": 817
      },
      "1200-1400": {
-      "winrate": 0.469,
-      "games": 422
+      "winrate": 0.463,
+      "games": 438
      },
      "1400-1600": {
-      "winrate": 0.467,
-      "games": 182
+      "winrate": 0.479,
+      "games": 194
      },
      "1600-1800": {
-      "winrate": 0.59,
-      "games": 39
+      "winrate": 0.561,
+      "games": 41
      },
      "1800+": {
       "winrate": 0.2,
@@ -3529,7 +3529,7 @@
      "path": [
       "Weapon Support Center"
      ],
-     "games": 3925,
+     "games": 4190,
      "share": 1.0
     }
    ]
@@ -3541,162 +3541,162 @@
    "url": "https://cohdb.com/build_orders/british_africa/platoon_command",
    "modes": {
     "all": {
-     "wins": 12123,
-     "losses": 12397,
-     "games": 24520,
-     "winrate": 0.494
+     "wins": 12921,
+     "losses": 13266,
+     "games": 26187,
+     "winrate": 0.493
     },
     "1v1": {
-     "wins": 417,
-     "losses": 692,
-     "games": 1109,
-     "winrate": 0.376
+     "wins": 442,
+     "losses": 736,
+     "games": 1178,
+     "winrate": 0.375
     },
     "2v2": {
-     "wins": 986,
-     "losses": 1226,
-     "games": 2212,
-     "winrate": 0.446
+     "wins": 1041,
+     "losses": 1282,
+     "games": 2323,
+     "winrate": 0.448
     },
     "3v3": {
-     "wins": 2143,
-     "losses": 2085,
-     "games": 4228,
+     "wins": 2295,
+     "losses": 2230,
+     "games": 4525,
      "winrate": 0.507
     },
     "4v4": {
-     "wins": 8577,
-     "losses": 8394,
-     "games": 16971,
-     "winrate": 0.505
+     "wins": 9143,
+     "losses": 9018,
+     "games": 18161,
+     "winrate": 0.503
     }
    },
    "bands": {
     "all": {
      "lt1000": {
       "winrate": 0.487,
-      "games": 12153
+      "games": 12957
      },
      "1000-1200": {
       "winrate": 0.498,
-      "games": 6944
+      "games": 7429
      },
      "1200-1400": {
-      "winrate": 0.498,
-      "games": 3428
+      "winrate": 0.494,
+      "games": 3671
      },
      "1400-1600": {
-      "winrate": 0.519,
-      "games": 1516
+      "winrate": 0.515,
+      "games": 1610
      },
      "1600-1800": {
-      "winrate": 0.547,
-      "games": 411
+      "winrate": 0.54,
+      "games": 443
      },
      "1800+": {
-      "winrate": 0.397,
-      "games": 68
+      "winrate": 0.39,
+      "games": 77
      }
     },
     "1v1": {
      "lt1000": {
-      "winrate": 0.414,
-      "games": 529
+      "winrate": 0.411,
+      "games": 567
      },
      "1000-1200": {
-      "winrate": 0.338,
-      "games": 337
+      "winrate": 0.346,
+      "games": 353
      },
      "1200-1400": {
-      "winrate": 0.336,
-      "games": 146
+      "winrate": 0.325,
+      "games": 157
      },
      "1400-1600": {
-      "winrate": 0.379,
-      "games": 58
+      "winrate": 0.373,
+      "games": 59
      },
      "1600-1800": {
-      "winrate": 0.4,
-      "games": 30
+      "winrate": 0.387,
+      "games": 31
      },
      "1800+": {
-      "winrate": 0.111,
-      "games": 9
+      "winrate": 0.182,
+      "games": 11
      }
     },
     "2v2": {
      "lt1000": {
-      "winrate": 0.433,
-      "games": 926
+      "winrate": 0.435,
+      "games": 970
      },
      "1000-1200": {
-      "winrate": 0.462,
-      "games": 639
+      "winrate": 0.47,
+      "games": 677
      },
      "1200-1400": {
-      "winrate": 0.407,
-      "games": 391
+      "winrate": 0.402,
+      "games": 410
      },
      "1400-1600": {
       "winrate": 0.514,
-      "games": 181
+      "games": 185
      },
      "1600-1800": {
-      "winrate": 0.552,
-      "games": 58
+      "winrate": 0.557,
+      "games": 61
      },
      "1800+": {
-      "winrate": 0.353,
-      "games": 17
+      "winrate": 0.35,
+      "games": 20
      }
     },
     "3v3": {
      "lt1000": {
-      "winrate": 0.504,
-      "games": 2047
+      "winrate": 0.507,
+      "games": 2191
      },
      "1000-1200": {
-      "winrate": 0.512,
-      "games": 1373
+      "winrate": 0.508,
+      "games": 1478
      },
      "1200-1400": {
-      "winrate": 0.491,
-      "games": 580
+      "winrate": 0.499,
+      "games": 607
      },
      "1400-1600": {
-      "winrate": 0.536,
-      "games": 194
+      "winrate": 0.519,
+      "games": 208
      },
      "1600-1800": {
-      "winrate": 0.559,
-      "games": 34
+      "winrate": 0.537,
+      "games": 41
      },
      "1800+": null
     },
     "4v4": {
      "lt1000": {
-      "winrate": 0.493,
-      "games": 8651
+      "winrate": 0.492,
+      "games": 9229
      },
      "1000-1200": {
       "winrate": 0.51,
-      "games": 4595
+      "games": 4921
      },
      "1200-1400": {
-      "winrate": 0.526,
-      "games": 2311
+      "winrate": 0.519,
+      "games": 2497
      },
      "1400-1600": {
-      "winrate": 0.524,
-      "games": 1083
+      "winrate": 0.522,
+      "games": 1158
      },
      "1600-1800": {
-      "winrate": 0.561,
-      "games": 289
+      "winrate": 0.552,
+      "games": 310
      },
      "1800+": {
-      "winrate": 0.476,
-      "games": 42
+      "winrate": 0.457,
+      "games": 46
      }
     }
    },
@@ -3894,8 +3894,8 @@
       "Section Command Post",
       "Platoon Command Post"
      ],
-     "games": 18579,
-     "share": 0.756
+     "games": 19837,
+     "share": 0.755
     },
     {
      "path": [
@@ -3903,8 +3903,8 @@
       "Platoon Command Post",
       "Bishops"
      ],
-     "games": 2761,
-     "share": 0.112
+     "games": 2956,
+     "share": 0.113
     },
     {
      "path": [
@@ -3912,7 +3912,7 @@
       "Platoon Command Post",
       "Stuarts"
      ],
-     "games": 2475,
+     "games": 2649,
      "share": 0.101
     },
     {
@@ -3922,7 +3922,7 @@
       "Stuarts",
       "Bishops"
      ],
-     "games": 520,
+     "games": 555,
      "share": 0.021
     },
     {
@@ -3932,7 +3932,7 @@
       "Bishops",
       "Stuarts"
      ],
-     "games": 250,
+     "games": 264,
      "share": 0.01
     }
    ]
@@ -3944,33 +3944,33 @@
    "url": "https://cohdb.com/build_orders/british_africa/company_command",
    "modes": {
     "all": {
-     "wins": 27187,
-     "losses": 21014,
-     "games": 48201,
+     "wins": 28935,
+     "losses": 22409,
+     "games": 51344,
      "winrate": 0.564
     },
     "1v1": {
-     "wins": 685,
-     "losses": 545,
-     "games": 1230,
-     "winrate": 0.557
+     "wins": 734,
+     "losses": 594,
+     "games": 1328,
+     "winrate": 0.553
     },
     "2v2": {
-     "wins": 2436,
-     "losses": 1900,
-     "games": 4336,
+     "wins": 2569,
+     "losses": 2000,
+     "games": 4569,
      "winrate": 0.562
     },
     "3v3": {
-     "wins": 4303,
-     "losses": 3243,
-     "games": 7546,
+     "wins": 4569,
+     "losses": 3446,
+     "games": 8015,
      "winrate": 0.57
     },
     "4v4": {
-     "wins": 19763,
-     "losses": 15326,
-     "games": 35089,
+     "wins": 21063,
+     "losses": 16369,
+     "games": 37432,
      "winrate": 0.563
     }
    },
@@ -3978,72 +3978,75 @@
     "all": {
      "lt1000": {
       "winrate": 0.579,
-      "games": 25993
+      "games": 27668
      },
      "1000-1200": {
       "winrate": 0.549,
-      "games": 13709
+      "games": 14627
      },
      "1200-1400": {
-      "winrate": 0.546,
-      "games": 6002
+      "winrate": 0.545,
+      "games": 6387
      },
      "1400-1600": {
-      "winrate": 0.528,
-      "games": 1977
+      "winrate": 0.53,
+      "games": 2110
      },
      "1600-1800": {
-      "winrate": 0.554,
-      "games": 464
+      "winrate": 0.545,
+      "games": 495
      },
      "1800+": {
-      "winrate": 0.482,
-      "games": 56
+      "winrate": 0.474,
+      "games": 57
      }
     },
     "1v1": {
      "lt1000": {
-      "winrate": 0.574,
-      "games": 673
+      "winrate": 0.567,
+      "games": 723
      },
      "1000-1200": {
-      "winrate": 0.525,
-      "games": 320
+      "winrate": 0.537,
+      "games": 350
      },
      "1200-1400": {
-      "winrate": 0.566,
-      "games": 166
+      "winrate": 0.549,
+      "games": 175
      },
      "1400-1600": {
-      "winrate": 0.536,
-      "games": 56
+      "winrate": 0.525,
+      "games": 61
      },
      "1600-1800": {
-      "winrate": 0.467,
-      "games": 15
+      "winrate": 0.444,
+      "games": 18
      },
-     "1800+": null
+     "1800+": {
+      "winrate": 0.0,
+      "games": 1
+     }
     },
     "2v2": {
      "lt1000": {
       "winrate": 0.586,
-      "games": 1948
+      "games": 2048
      },
      "1000-1200": {
-      "winrate": 0.569,
-      "games": 1433
+      "winrate": 0.573,
+      "games": 1514
      },
      "1200-1400": {
-      "winrate": 0.523,
-      "games": 682
+      "winrate": 0.52,
+      "games": 725
      },
      "1400-1600": {
-      "winrate": 0.436,
-      "games": 220
+      "winrate": 0.43,
+      "games": 228
      },
      "1600-1800": {
-      "winrate": 0.444,
-      "games": 45
+      "winrate": 0.457,
+      "games": 46
      },
      "1800+": {
       "winrate": 0.75,
@@ -4052,20 +4055,20 @@
     },
     "3v3": {
      "lt1000": {
-      "winrate": 0.586,
-      "games": 3861
+      "winrate": 0.587,
+      "games": 4114
      },
      "1000-1200": {
-      "winrate": 0.549,
-      "games": 2596
+      "winrate": 0.547,
+      "games": 2741
      },
      "1200-1400": {
-      "winrate": 0.573,
-      "games": 882
+      "winrate": 0.574,
+      "games": 938
      },
      "1400-1600": {
-      "winrate": 0.543,
-      "games": 186
+      "winrate": 0.537,
+      "games": 201
      },
      "1600-1800": {
       "winrate": 0.5,
@@ -4078,24 +4081,24 @@
     },
     "4v4": {
      "lt1000": {
-      "winrate": 0.578,
-      "games": 19511
+      "winrate": 0.577,
+      "games": 20783
      },
      "1000-1200": {
       "winrate": 0.546,
-      "games": 9360
+      "games": 10022
      },
      "1200-1400": {
       "winrate": 0.543,
-      "games": 4272
+      "games": 4549
      },
      "1400-1600": {
-      "winrate": 0.539,
-      "games": 1515
+      "winrate": 0.544,
+      "games": 1620
      },
      "1600-1800": {
-      "winrate": 0.573,
-      "games": 384
+      "winrate": 0.562,
+      "games": 411
      },
      "1800+": {
       "winrate": 0.447,
@@ -4346,8 +4349,8 @@
       "Platoon Command Post",
       "Company Command Post"
      ],
-     "games": 25078,
-     "share": 0.555
+     "games": 26742,
+     "share": 0.556
     },
     {
      "path": [
@@ -4356,8 +4359,8 @@
       "Company Command Post",
       "Grants"
      ],
-     "games": 9266,
-     "share": 0.205
+     "games": 9828,
+     "share": 0.204
     },
     {
      "path": [
@@ -4366,7 +4369,7 @@
       "Company Command Post",
       "17-Pounder"
      ],
-     "games": 5424,
+     "games": 5779,
      "share": 0.12
     },
     {
@@ -4376,7 +4379,7 @@
       "Company Command Post",
       "Bishops"
      ],
-     "games": 1813,
+     "games": 1924,
      "share": 0.04
     },
     {
@@ -4387,8 +4390,8 @@
       "Grants",
       "17-Pounder"
      ],
-     "games": 1572,
-     "share": 0.035
+     "games": 1660,
+     "share": 0.034
     },
     {
      "path": [
@@ -4398,7 +4401,7 @@
       "17-Pounder",
       "Grants"
      ],
-     "games": 849,
+     "games": 915,
      "share": 0.019
     },
     {
@@ -4408,7 +4411,7 @@
       "Bishops",
       "Company Command Post"
      ],
-     "games": 666,
+     "games": 704,
      "share": 0.015
     },
     {
@@ -4418,7 +4421,7 @@
       "Stuarts",
       "Company Command Post"
      ],
-     "games": 532,
+     "games": 575,
      "share": 0.012
     }
    ]
@@ -4430,83 +4433,83 @@
    "url": "https://cohdb.com/build_orders/germans/panzergrenadier_kompanie",
    "modes": {
     "all": {
-     "wins": 10074,
-     "losses": 16371,
-     "games": 26445,
-     "winrate": 0.381
+     "wins": 10837,
+     "losses": 17419,
+     "games": 28256,
+     "winrate": 0.384
     },
     "1v1": {
-     "wins": 701,
-     "losses": 1097,
-     "games": 1798,
-     "winrate": 0.39
+     "wins": 747,
+     "losses": 1172,
+     "games": 1919,
+     "winrate": 0.389
     },
     "2v2": {
-     "wins": 915,
-     "losses": 1699,
-     "games": 2614,
-     "winrate": 0.35
+     "wins": 969,
+     "losses": 1805,
+     "games": 2774,
+     "winrate": 0.349
     },
     "3v3": {
-     "wins": 1645,
-     "losses": 2938,
-     "games": 4583,
-     "winrate": 0.359
+     "wins": 1759,
+     "losses": 3106,
+     "games": 4865,
+     "winrate": 0.362
     },
     "4v4": {
-     "wins": 6813,
-     "losses": 10637,
-     "games": 17450,
-     "winrate": 0.39
+     "wins": 7362,
+     "losses": 11336,
+     "games": 18698,
+     "winrate": 0.394
     }
    },
    "bands": {
     "all": {
      "lt1000": {
-      "winrate": 0.365,
-      "games": 10736
+      "winrate": 0.367,
+      "games": 11480
      },
      "1000-1200": {
-      "winrate": 0.386,
-      "games": 8528
+      "winrate": 0.388,
+      "games": 9087
      },
      "1200-1400": {
-      "winrate": 0.407,
-      "games": 4408
+      "winrate": 0.412,
+      "games": 4738
      },
      "1400-1600": {
-      "winrate": 0.384,
-      "games": 2020
+      "winrate": 0.387,
+      "games": 2145
      },
      "1600-1800": {
-      "winrate": 0.353,
-      "games": 624
+      "winrate": 0.364,
+      "games": 667
      },
      "1800+": {
-      "winrate": 0.574,
-      "games": 129
+      "winrate": 0.561,
+      "games": 139
      }
     },
     "1v1": {
      "lt1000": {
-      "winrate": 0.369,
-      "games": 563
+      "winrate": 0.372,
+      "games": 605
      },
      "1000-1200": {
-      "winrate": 0.405,
-      "games": 659
+      "winrate": 0.409,
+      "games": 702
      },
      "1200-1400": {
-      "winrate": 0.398,
-      "games": 389
+      "winrate": 0.393,
+      "games": 410
      },
      "1400-1600": {
-      "winrate": 0.39,
-      "games": 141
+      "winrate": 0.37,
+      "games": 154
      },
      "1600-1800": {
-      "winrate": 0.333,
-      "games": 39
+      "winrate": 0.341,
+      "games": 41
      },
      "1800+": {
       "winrate": 0.429,
@@ -4515,77 +4518,77 @@
     },
     "2v2": {
      "lt1000": {
-      "winrate": 0.33,
-      "games": 775
+      "winrate": 0.331,
+      "games": 813
      },
      "1000-1200": {
-      "winrate": 0.323,
-      "games": 885
+      "winrate": 0.321,
+      "games": 945
      },
      "1200-1400": {
-      "winrate": 0.399,
-      "games": 569
+      "winrate": 0.392,
+      "games": 609
      },
      "1400-1600": {
-      "winrate": 0.358,
-      "games": 226
+      "winrate": 0.371,
+      "games": 237
      },
      "1600-1800": {
-      "winrate": 0.339,
-      "games": 124
+      "winrate": 0.354,
+      "games": 130
      },
      "1800+": {
-      "winrate": 0.657,
-      "games": 35
+      "winrate": 0.6,
+      "games": 40
      }
     },
     "3v3": {
      "lt1000": {
-      "winrate": 0.357,
-      "games": 1781
+      "winrate": 0.361,
+      "games": 1904
      },
      "1000-1200": {
       "winrate": 0.349,
-      "games": 1724
+      "games": 1832
      },
      "1200-1400": {
-      "winrate": 0.38,
-      "games": 797
+      "winrate": 0.382,
+      "games": 834
      },
      "1400-1600": {
-      "winrate": 0.397,
-      "games": 237
+      "winrate": 0.4,
+      "games": 250
      },
      "1600-1800": {
-      "winrate": 0.273,
-      "games": 44
+      "winrate": 0.289,
+      "games": 45
      },
      "1800+": null
     },
     "4v4": {
      "lt1000": {
-      "winrate": 0.37,
-      "games": 7617
+      "winrate": 0.372,
+      "games": 8158
      },
      "1000-1200": {
-      "winrate": 0.406,
-      "games": 5260
+      "winrate": 0.409,
+      "games": 5608
      },
      "1200-1400": {
-      "winrate": 0.419,
-      "games": 2653
+      "winrate": 0.427,
+      "games": 2885
      },
      "1400-1600": {
-      "winrate": 0.386,
-      "games": 1416
+      "winrate": 0.39,
+      "games": 1504
      },
      "1600-1800": {
-      "winrate": 0.367,
-      "games": 417
+      "winrate": 0.377,
+      "games": 451
      },
      "1800+": {
-      "winrate": 0.552,
-      "games": 87
+      "winrate": 0.554,
+      "games": 92
      }
     }
    },
@@ -4779,7 +4782,7 @@
       "Infanterie Kompanie",
       "Panzergrenadier Kompanie"
      ],
-     "games": 26505,
+     "games": 28337,
      "share": 1.0
     }
    ]
@@ -4791,162 +4794,162 @@
    "url": "https://cohdb.com/build_orders/germans/luftwaffe_kompanie",
    "modes": {
     "all": {
-     "wins": 3580,
-     "losses": 5806,
-     "games": 9386,
-     "winrate": 0.381
+     "wins": 3843,
+     "losses": 6172,
+     "games": 10015,
+     "winrate": 0.384
     },
     "1v1": {
-     "wins": 436,
-     "losses": 629,
-     "games": 1065,
-     "winrate": 0.409
+     "wins": 476,
+     "losses": 671,
+     "games": 1147,
+     "winrate": 0.415
     },
     "2v2": {
-     "wins": 309,
-     "losses": 602,
-     "games": 911,
-     "winrate": 0.339
+     "wins": 329,
+     "losses": 633,
+     "games": 962,
+     "winrate": 0.342
     },
     "3v3": {
-     "wins": 588,
-     "losses": 1140,
-     "games": 1728,
-     "winrate": 0.34
+     "wins": 632,
+     "losses": 1223,
+     "games": 1855,
+     "winrate": 0.341
     },
     "4v4": {
-     "wins": 2247,
-     "losses": 3435,
-     "games": 5682,
-     "winrate": 0.395
+     "wins": 2406,
+     "losses": 3645,
+     "games": 6051,
+     "winrate": 0.398
     }
    },
    "bands": {
     "all": {
      "lt1000": {
-      "winrate": 0.358,
-      "games": 4648
+      "winrate": 0.36,
+      "games": 4952
      },
      "1000-1200": {
-      "winrate": 0.392,
-      "games": 2531
+      "winrate": 0.396,
+      "games": 2735
      },
      "1200-1400": {
-      "winrate": 0.429,
-      "games": 1342
+      "winrate": 0.43,
+      "games": 1425
      },
      "1400-1600": {
-      "winrate": 0.401,
-      "games": 623
+      "winrate": 0.403,
+      "games": 647
      },
      "1600-1800": {
-      "winrate": 0.368,
-      "games": 201
+      "winrate": 0.37,
+      "games": 208
      },
      "1800+": {
-      "winrate": 0.561,
-      "games": 41
+      "winrate": 0.521,
+      "games": 48
      }
     },
     "1v1": {
      "lt1000": {
-      "winrate": 0.339,
-      "games": 451
+      "winrate": 0.345,
+      "games": 490
      },
      "1000-1200": {
-      "winrate": 0.477,
-      "games": 287
+      "winrate": 0.486,
+      "games": 311
      },
      "1200-1400": {
-      "winrate": 0.487,
-      "games": 199
+      "winrate": 0.5,
+      "games": 214
      },
      "1400-1600": {
-      "winrate": 0.383,
-      "games": 81
+      "winrate": 0.373,
+      "games": 83
      },
      "1600-1800": {
       "winrate": 0.341,
       "games": 44
      },
      "1800+": {
-      "winrate": 1.0,
-      "games": 3
+      "winrate": 0.6,
+      "games": 5
      }
     },
     "2v2": {
      "lt1000": {
-      "winrate": 0.285,
-      "games": 369
+      "winrate": 0.288,
+      "games": 386
      },
      "1000-1200": {
-      "winrate": 0.347,
-      "games": 297
+      "winrate": 0.352,
+      "games": 321
      },
      "1200-1400": {
-      "winrate": 0.426,
-      "games": 115
+      "winrate": 0.418,
+      "games": 122
      },
      "1400-1600": {
-      "winrate": 0.351,
-      "games": 77
+      "winrate": 0.367,
+      "games": 79
      },
      "1600-1800": {
       "winrate": 0.412,
       "games": 34
      },
      "1800+": {
-      "winrate": 0.579,
-      "games": 19
+      "winrate": 0.55,
+      "games": 20
      }
     },
     "3v3": {
      "lt1000": {
-      "winrate": 0.34,
-      "games": 893
+      "winrate": 0.341,
+      "games": 964
      },
      "1000-1200": {
-      "winrate": 0.323,
-      "games": 498
+      "winrate": 0.325,
+      "games": 532
      },
      "1200-1400": {
-      "winrate": 0.378,
-      "games": 238
+      "winrate": 0.376,
+      "games": 255
      },
      "1400-1600": {
-      "winrate": 0.333,
-      "games": 90
+      "winrate": 0.33,
+      "games": 94
      },
      "1600-1800": {
-      "winrate": 0.333,
-      "games": 9
+      "winrate": 0.3,
+      "games": 10
      },
      "1800+": null
     },
     "4v4": {
      "lt1000": {
-      "winrate": 0.376,
-      "games": 2935
+      "winrate": 0.378,
+      "games": 3112
      },
      "1000-1200": {
-      "winrate": 0.407,
-      "games": 1449
+      "winrate": 0.411,
+      "games": 1571
      },
      "1200-1400": {
       "winrate": 0.43,
-      "games": 790
+      "games": 834
      },
      "1400-1600": {
-      "winrate": 0.432,
-      "games": 375
+      "winrate": 0.435,
+      "games": 391
      },
      "1600-1800": {
-      "winrate": 0.368,
-      "games": 114
+      "winrate": 0.375,
+      "games": 120
      },
      "1800+": {
-      "winrate": 0.474,
-      "games": 19
+      "winrate": 0.478,
+      "games": 23
      }
     }
    },
@@ -5144,7 +5147,7 @@
       "Infanterie Kompanie",
       "Luftwaffe Kompanie"
      ],
-     "games": 9408,
+     "games": 10037,
      "share": 1.0
     }
    ]
@@ -5156,57 +5159,57 @@
    "url": "https://cohdb.com/build_orders/germans/eight_rads",
    "modes": {
     "all": {
-     "wins": 1862,
-     "losses": 2209,
-     "games": 4071,
-     "winrate": 0.457
+     "wins": 1991,
+     "losses": 2355,
+     "games": 4346,
+     "winrate": 0.458
     },
     "1v1": {
-     "wins": 526,
-     "losses": 529,
-     "games": 1055,
-     "winrate": 0.499
+     "wins": 565,
+     "losses": 572,
+     "games": 1137,
+     "winrate": 0.497
     },
     "2v2": {
-     "wins": 383,
-     "losses": 431,
-     "games": 814,
+     "wins": 405,
+     "losses": 454,
+     "games": 859,
      "winrate": 0.471
     },
     "3v3": {
-     "wins": 287,
-     "losses": 360,
-     "games": 647,
-     "winrate": 0.444
+     "wins": 300,
+     "losses": 377,
+     "games": 677,
+     "winrate": 0.443
     },
     "4v4": {
-     "wins": 666,
-     "losses": 889,
-     "games": 1555,
-     "winrate": 0.428
+     "wins": 721,
+     "losses": 952,
+     "games": 1673,
+     "winrate": 0.431
     }
    },
    "bands": {
     "all": {
      "lt1000": {
-      "winrate": 0.442,
-      "games": 1247
+      "winrate": 0.446,
+      "games": 1341
      },
      "1000-1200": {
       "winrate": 0.464,
-      "games": 1480
+      "games": 1574
      },
      "1200-1400": {
       "winrate": 0.468,
-      "games": 835
+      "games": 888
      },
      "1400-1600": {
-      "winrate": 0.47,
-      "games": 355
+      "winrate": 0.467,
+      "games": 381
      },
      "1600-1800": {
-      "winrate": 0.438,
-      "games": 121
+      "winrate": 0.434,
+      "games": 129
      },
      "1800+": {
       "winrate": 0.394,
@@ -5215,24 +5218,24 @@
     },
     "1v1": {
      "lt1000": {
-      "winrate": 0.517,
-      "games": 234
+      "winrate": 0.522,
+      "games": 255
      },
      "1000-1200": {
-      "winrate": 0.516,
-      "games": 370
+      "winrate": 0.504,
+      "games": 399
      },
      "1200-1400": {
-      "winrate": 0.481,
-      "games": 264
+      "winrate": 0.493,
+      "games": 282
      },
      "1400-1600": {
-      "winrate": 0.488,
-      "games": 121
+      "winrate": 0.478,
+      "games": 134
      },
      "1600-1800": {
-      "winrate": 0.435,
-      "games": 46
+      "winrate": 0.426,
+      "games": 47
      },
      "1800+": {
       "winrate": 0.4,
@@ -5241,24 +5244,24 @@
     },
     "2v2": {
      "lt1000": {
-      "winrate": 0.505,
-      "games": 208
+      "winrate": 0.509,
+      "games": 220
      },
      "1000-1200": {
-      "winrate": 0.425,
-      "games": 301
+      "winrate": 0.427,
+      "games": 314
      },
      "1200-1400": {
-      "winrate": 0.5,
-      "games": 176
+      "winrate": 0.489,
+      "games": 186
      },
      "1400-1600": {
-      "winrate": 0.527,
-      "games": 91
+      "winrate": 0.52,
+      "games": 98
      },
      "1600-1800": {
-      "winrate": 0.344,
-      "games": 32
+      "winrate": 0.4,
+      "games": 35
      },
      "1800+": {
       "winrate": 0.5,
@@ -5267,47 +5270,47 @@
     },
     "3v3": {
      "lt1000": {
-      "winrate": 0.445,
-      "games": 220
+      "winrate": 0.437,
+      "games": 231
      },
      "1000-1200": {
-      "winrate": 0.457,
-      "games": 267
+      "winrate": 0.458,
+      "games": 273
      },
      "1200-1400": {
-      "winrate": 0.396,
-      "games": 111
+      "winrate": 0.407,
+      "games": 118
      },
      "1400-1600": {
-      "winrate": 0.442,
-      "games": 43
+      "winrate": 0.468,
+      "games": 47
      },
      "1600-1800": {
-      "winrate": 0.667,
-      "games": 6
+      "winrate": 0.5,
+      "games": 8
      },
      "1800+": null
     },
     "4v4": {
      "lt1000": {
-      "winrate": 0.388,
-      "games": 585
+      "winrate": 0.397,
+      "games": 635
      },
      "1000-1200": {
-      "winrate": 0.454,
-      "games": 542
+      "winrate": 0.459,
+      "games": 588
      },
      "1200-1400": {
-      "winrate": 0.465,
-      "games": 284
+      "winrate": 0.457,
+      "games": 302
      },
      "1400-1600": {
-      "winrate": 0.41,
-      "games": 100
+      "winrate": 0.402,
+      "games": 102
      },
      "1600-1800": {
-      "winrate": 0.486,
-      "games": 37
+      "winrate": 0.462,
+      "games": 39
      },
      "1800+": {
       "winrate": 0.286,
@@ -5542,16 +5545,16 @@
       "Panzergrenadier Kompanie",
       "Panzer Kompanie"
      ],
-     "games": 1816,
-     "share": 0.52
+     "games": 1942,
+     "share": 0.522
     },
     {
      "path": [
       "Infanterie Kompanie",
       "Panzergrenadier Kompanie"
      ],
-     "games": 622,
-     "share": 0.178
+     "games": 673,
+     "share": 0.181
     },
     {
      "path": [
@@ -5559,15 +5562,15 @@
       "Luftwaffe Kompanie",
       "Panzer Kompanie"
      ],
-     "games": 436,
-     "share": 0.125
+     "games": 453,
+     "share": 0.122
     },
     {
      "path": [
       "Infanterie Kompanie",
       "Luftwaffe Kompanie"
      ],
-     "games": 242,
+     "games": 258,
      "share": 0.069
     },
     {
@@ -5576,18 +5579,8 @@
       "Panzergrenadier Kompanie",
       "Support Elements"
      ],
-     "games": 99,
+     "games": 103,
      "share": 0.028
-    },
-    {
-     "path": [
-      "Infanterie Kompanie",
-      "Luftwaffe Kompanie",
-      "Panzergrenadier Kompanie",
-      "Panzer Kompanie"
-     ],
-     "games": 92,
-     "share": 0.026
     },
     {
      "path": [
@@ -5596,8 +5589,8 @@
       "Support Elements",
       "Panzer Kompanie"
      ],
-     "games": 91,
-     "share": 0.026
+     "games": 101,
+     "share": 0.027
     },
     {
      "path": [
@@ -5605,8 +5598,18 @@
       "Luftwaffe Kompanie",
       "Support Elements"
      ],
-     "games": 91,
+     "games": 98,
      "share": 0.026
+    },
+    {
+     "path": [
+      "Infanterie Kompanie",
+      "Luftwaffe Kompanie",
+      "Panzergrenadier Kompanie",
+      "Panzer Kompanie"
+     ],
+     "games": 93,
+     "share": 0.025
     }
    ]
   },
@@ -5617,135 +5620,135 @@
    "url": "https://cohdb.com/build_orders/afrika_korps/fire_support",
    "modes": {
     "all": {
-     "wins": 8127,
-     "losses": 13635,
-     "games": 21762,
-     "winrate": 0.373
+     "wins": 8744,
+     "losses": 14460,
+     "games": 23204,
+     "winrate": 0.377
     },
     "1v1": {
-     "wins": 847,
-     "losses": 1182,
-     "games": 2029,
-     "winrate": 0.417
+     "wins": 888,
+     "losses": 1254,
+     "games": 2142,
+     "winrate": 0.415
     },
     "2v2": {
-     "wins": 1082,
-     "losses": 1855,
-     "games": 2937,
-     "winrate": 0.368
+     "wins": 1162,
+     "losses": 1956,
+     "games": 3118,
+     "winrate": 0.373
     },
     "3v3": {
-     "wins": 1438,
-     "losses": 2522,
-     "games": 3960,
-     "winrate": 0.363
+     "wins": 1554,
+     "losses": 2701,
+     "games": 4255,
+     "winrate": 0.365
     },
     "4v4": {
-     "wins": 4760,
-     "losses": 8076,
-     "games": 12836,
-     "winrate": 0.371
+     "wins": 5140,
+     "losses": 8549,
+     "games": 13689,
+     "winrate": 0.375
     }
    },
    "bands": {
     "all": {
      "lt1000": {
-      "winrate": 0.35,
-      "games": 7686
+      "winrate": 0.354,
+      "games": 8194
      },
      "1000-1200": {
-      "winrate": 0.376,
-      "games": 7309
+      "winrate": 0.38,
+      "games": 7794
      },
      "1200-1400": {
-      "winrate": 0.407,
-      "games": 4111
+      "winrate": 0.408,
+      "games": 4384
      },
      "1400-1600": {
-      "winrate": 0.404,
-      "games": 1883
+      "winrate": 0.405,
+      "games": 2000
      },
      "1600-1800": {
-      "winrate": 0.322,
-      "games": 650
+      "winrate": 0.34,
+      "games": 706
      },
      "1800+": {
-      "winrate": 0.333,
-      "games": 123
+      "winrate": 0.325,
+      "games": 126
      }
     },
     "1v1": {
      "lt1000": {
-      "winrate": 0.384,
-      "games": 664
+      "winrate": 0.377,
+      "games": 703
      },
      "1000-1200": {
-      "winrate": 0.452,
-      "games": 748
+      "winrate": 0.455,
+      "games": 795
      },
      "1200-1400": {
-      "winrate": 0.374,
-      "games": 345
+      "winrate": 0.362,
+      "games": 362
      },
      "1400-1600": {
-      "winrate": 0.507,
-      "games": 150
+      "winrate": 0.503,
+      "games": 153
      },
      "1600-1800": {
-      "winrate": 0.414,
-      "games": 99
+      "winrate": 0.429,
+      "games": 105
      },
      "1800+": {
-      "winrate": 0.348,
-      "games": 23
+      "winrate": 0.333,
+      "games": 24
      }
     },
     "2v2": {
      "lt1000": {
-      "winrate": 0.367,
-      "games": 866
+      "winrate": 0.374,
+      "games": 920
      },
      "1000-1200": {
-      "winrate": 0.345,
-      "games": 1001
+      "winrate": 0.344,
+      "games": 1062
      },
      "1200-1400": {
-      "winrate": 0.414,
-      "games": 587
+      "winrate": 0.418,
+      "games": 627
      },
      "1400-1600": {
-      "winrate": 0.378,
-      "games": 304
+      "winrate": 0.388,
+      "games": 317
      },
      "1600-1800": {
-      "winrate": 0.324,
-      "games": 139
+      "winrate": 0.347,
+      "games": 150
      },
      "1800+": {
-      "winrate": 0.4,
-      "games": 40
+      "winrate": 0.381,
+      "games": 42
      }
     },
     "3v3": {
      "lt1000": {
-      "winrate": 0.341,
-      "games": 1392
+      "winrate": 0.342,
+      "games": 1502
      },
      "1000-1200": {
-      "winrate": 0.367,
-      "games": 1465
+      "winrate": 0.372,
+      "games": 1574
      },
      "1200-1400": {
-      "winrate": 0.382,
-      "games": 764
+      "winrate": 0.374,
+      "games": 812
      },
      "1400-1600": {
-      "winrate": 0.424,
-      "games": 290
+      "winrate": 0.426,
+      "games": 312
      },
      "1600-1800": {
-      "winrate": 0.25,
-      "games": 48
+      "winrate": 0.315,
+      "games": 54
      },
      "1800+": {
       "winrate": 0.0,
@@ -5754,24 +5757,24 @@
     },
     "4v4": {
      "lt1000": {
-      "winrate": 0.345,
-      "games": 4764
+      "winrate": 0.35,
+      "games": 5069
      },
      "1000-1200": {
-      "winrate": 0.374,
-      "games": 4095
+      "winrate": 0.378,
+      "games": 4363
      },
      "1200-1400": {
-      "winrate": 0.419,
-      "games": 2415
+      "winrate": 0.423,
+      "games": 2583
      },
      "1400-1600": {
       "winrate": 0.392,
-      "games": 1139
+      "games": 1218
      },
      "1600-1800": {
-      "winrate": 0.305,
-      "games": 364
+      "winrate": 0.317,
+      "games": 397
      },
      "1800+": {
       "winrate": 0.288,
@@ -5969,7 +5972,7 @@
       "Light Support Kompanie",
       "Fire Support Elements"
      ],
-     "games": 21805,
+     "games": 23283,
      "share": 1.0
     }
    ]
@@ -5981,158 +5984,158 @@
    "url": "https://cohdb.com/build_orders/afrika_korps/mechanized",
    "modes": {
     "all": {
-     "wins": 2647,
-     "losses": 3940,
-     "games": 6587,
-     "winrate": 0.402
+     "wins": 2795,
+     "losses": 4189,
+     "games": 6984,
+     "winrate": 0.4
     },
     "1v1": {
-     "wins": 389,
-     "losses": 431,
-     "games": 820,
-     "winrate": 0.474
+     "wins": 407,
+     "losses": 464,
+     "games": 871,
+     "winrate": 0.467
     },
     "2v2": {
-     "wins": 325,
-     "losses": 469,
-     "games": 794,
-     "winrate": 0.409
+     "wins": 337,
+     "losses": 507,
+     "games": 844,
+     "winrate": 0.399
     },
     "3v3": {
-     "wins": 376,
-     "losses": 696,
-     "games": 1072,
-     "winrate": 0.351
+     "wins": 403,
+     "losses": 730,
+     "games": 1133,
+     "winrate": 0.356
     },
     "4v4": {
-     "wins": 1557,
-     "losses": 2344,
-     "games": 3901,
-     "winrate": 0.399
+     "wins": 1648,
+     "losses": 2488,
+     "games": 4136,
+     "winrate": 0.398
     }
    },
    "bands": {
     "all": {
      "lt1000": {
-      "winrate": 0.339,
-      "games": 2743
+      "winrate": 0.337,
+      "games": 2907
      },
      "1000-1200": {
-      "winrate": 0.407,
-      "games": 1824
+      "winrate": 0.406,
+      "games": 1939
      },
      "1200-1400": {
       "winrate": 0.495,
-      "games": 1118
+      "games": 1175
      },
      "1400-1600": {
-      "winrate": 0.466,
-      "games": 595
+      "winrate": 0.468,
+      "games": 635
      },
      "1600-1800": {
-      "winrate": 0.441,
-      "games": 222
+      "winrate": 0.426,
+      "games": 237
      },
      "1800+": {
-      "winrate": 0.553,
-      "games": 85
+      "winrate": 0.538,
+      "games": 91
      }
     },
     "1v1": {
      "lt1000": {
-      "winrate": 0.371,
-      "games": 240
+      "winrate": 0.362,
+      "games": 254
      },
      "1000-1200": {
-      "winrate": 0.459,
-      "games": 222
+      "winrate": 0.458,
+      "games": 240
      },
      "1200-1400": {
-      "winrate": 0.531,
-      "games": 145
+      "winrate": 0.529,
+      "games": 153
      },
      "1400-1600": {
-      "winrate": 0.606,
-      "games": 109
+      "winrate": 0.604,
+      "games": 111
      },
      "1600-1800": {
-      "winrate": 0.493,
-      "games": 69
+      "winrate": 0.459,
+      "games": 74
      },
      "1800+": {
-      "winrate": 0.6,
-      "games": 35
+      "winrate": 0.59,
+      "games": 39
      }
     },
     "2v2": {
      "lt1000": {
-      "winrate": 0.296,
-      "games": 253
+      "winrate": 0.293,
+      "games": 270
      },
      "1000-1200": {
-      "winrate": 0.424,
-      "games": 217
+      "winrate": 0.404,
+      "games": 235
      },
      "1200-1400": {
-      "winrate": 0.508,
-      "games": 179
+      "winrate": 0.5,
+      "games": 190
      },
      "1400-1600": {
-      "winrate": 0.453,
-      "games": 75
+      "winrate": 0.461,
+      "games": 76
      },
      "1600-1800": {
-      "winrate": 0.5,
-      "games": 52
+      "winrate": 0.491,
+      "games": 53
      },
      "1800+": {
-      "winrate": 0.389,
-      "games": 18
+      "winrate": 0.35,
+      "games": 20
      }
     },
     "3v3": {
      "lt1000": {
-      "winrate": 0.333,
-      "games": 474
+      "winrate": 0.336,
+      "games": 503
      },
      "1000-1200": {
-      "winrate": 0.317,
-      "games": 369
+      "winrate": 0.327,
+      "games": 388
      },
      "1200-1400": {
-      "winrate": 0.461,
-      "games": 167
+      "winrate": 0.456,
+      "games": 171
      },
      "1400-1600": {
-      "winrate": 0.389,
-      "games": 54
+      "winrate": 0.417,
+      "games": 60
      },
      "1600-1800": {
-      "winrate": 0.375,
-      "games": 8
+      "winrate": 0.364,
+      "games": 11
      },
      "1800+": null
     },
     "4v4": {
      "lt1000": {
-      "winrate": 0.342,
-      "games": 1776
+      "winrate": 0.34,
+      "games": 1880
      },
      "1000-1200": {
-      "winrate": 0.425,
-      "games": 1016
+      "winrate": 0.423,
+      "games": 1076
      },
      "1200-1400": {
-      "winrate": 0.491,
-      "games": 627
+      "winrate": 0.496,
+      "games": 661
      },
      "1400-1600": {
-      "winrate": 0.437,
-      "games": 357
+      "winrate": 0.438,
+      "games": 388
      },
      "1600-1800": {
-      "winrate": 0.376,
-      "games": 93
+      "winrate": 0.374,
+      "games": 99
      },
      "1800+": {
       "winrate": 0.594,
@@ -6330,7 +6333,7 @@
       "Light Support Kompanie",
       "Mechanized Kompanie"
      ],
-     "games": 6599,
+     "games": 7006,
      "share": 1.0
     }
    ]
@@ -6342,448 +6345,448 @@
    "parent_slug": "british_africa/platoon_command",
    "variant": "Humber",
    "name": "Platoon Command · Humber",
-   "wins": 16190,
-   "losses": 16345,
-   "games": 32535
+   "wins": 17460,
+   "losses": 17667,
+   "games": 35127
   },
   {
    "faction": "british",
    "parent_slug": "british_africa/platoon_command",
    "variant": "Stuart",
    "name": "Platoon Command · Stuart",
-   "wins": 8233,
-   "losses": 8998,
-   "games": 17231
+   "wins": 8845,
+   "losses": 9648,
+   "games": 18493
   },
   {
    "faction": "british",
    "parent_slug": "british_africa/platoon_command",
    "variant": "Bishop",
    "name": "Platoon Command · Bishop",
-   "wins": 4749,
-   "losses": 5272,
-   "games": 10021
+   "wins": 5090,
+   "losses": 5696,
+   "games": 10786
   },
   {
    "faction": "british",
    "parent_slug": "british_africa/platoon_command",
    "variant": "Section Upgrades",
    "name": "Platoon Command · Section Upgrades",
-   "wins": 1887,
-   "losses": 1778,
-   "games": 3665
+   "wins": 2019,
+   "losses": 1919,
+   "games": 3938
   },
   {
    "faction": "wehrmacht",
    "parent_slug": "germans/panzergrenadier_kompanie",
    "variant": "Panzer Followup",
    "name": "Panzergrenadier Kompanie · Panzer Followup",
-   "wins": 27900,
-   "losses": 20079,
-   "games": 47979
+   "wins": 30001,
+   "losses": 21632,
+   "games": 51633
   },
   {
    "faction": "wehrmacht",
    "parent_slug": "germans/panzergrenadier_kompanie",
    "variant": "Support Elements",
    "name": "Panzergrenadier Kompanie · Support Elements",
-   "wins": 16458,
-   "losses": 17635,
-   "games": 34093
+   "wins": 17784,
+   "losses": 18979,
+   "games": 36763
   },
   {
    "faction": "wehrmacht",
    "parent_slug": "germans/luftwaffe_kompanie",
    "variant": "Support Elements",
    "name": "Luftwaffe Kompanie · Support Elements",
-   "wins": 10148,
-   "losses": 10756,
-   "games": 20904
+   "wins": 10918,
+   "losses": 11550,
+   "games": 22468
   },
   {
    "faction": "wehrmacht",
    "parent_slug": "germans/luftwaffe_kompanie",
    "variant": "Panzer Followup",
    "name": "Luftwaffe Kompanie · Panzer Followup",
-   "wins": 6771,
-   "losses": 5071,
-   "games": 11842
+   "wins": 7265,
+   "losses": 5431,
+   "games": 12696
   },
   {
    "faction": "wehrmacht",
    "parent_slug": "germans/panzergrenadier_kompanie",
    "variant": "Luftwaffe Followup",
    "name": "Panzergrenadier Kompanie · Luftwaffe Followup",
-   "wins": 2297,
-   "losses": 2745,
-   "games": 5042
+   "wins": 2460,
+   "losses": 2964,
+   "games": 5424
   },
   {
    "faction": "wehrmacht",
    "parent_slug": "germans/luftwaffe_kompanie",
    "variant": "Panzergrenadier Followup",
    "name": "Luftwaffe Kompanie · Panzergrenadier Followup",
-   "wins": 2160,
-   "losses": 2826,
-   "games": 4986
+   "wins": 2336,
+   "losses": 3025,
+   "games": 5361
   },
   {
    "faction": "dak",
    "parent_slug": "afrika_korps/fire_support",
    "variant": "Panzer Followup",
    "name": "Fire Support · Panzer Followup",
-   "wins": 24470,
-   "losses": 19020,
-   "games": 43490
+   "wins": 26420,
+   "losses": 20586,
+   "games": 47006
   },
   {
    "faction": "dak",
    "parent_slug": "afrika_korps/fire_support",
    "variant": "Mechanized Followup",
    "name": "Fire Support · Mechanized Followup",
-   "wins": 6189,
-   "losses": 6896,
-   "games": 13085
+   "wins": 6679,
+   "losses": 7450,
+   "games": 14129
   },
   {
    "faction": "dak",
    "parent_slug": "afrika_korps/mechanized",
    "variant": "Support Followup",
    "name": "Mechanized · Support Followup",
-   "wins": 6270,
-   "losses": 6237,
-   "games": 12507
+   "wins": 6782,
+   "losses": 6699,
+   "games": 13481
   },
   {
    "faction": "dak",
    "parent_slug": "afrika_korps/mechanized",
    "variant": "Panzer Followup",
    "name": "Mechanized · Panzer Followup",
-   "wins": 3909,
-   "losses": 3098,
-   "games": 7007
+   "wins": 4179,
+   "losses": 3320,
+   "games": 7499
   }
  ],
  "battlegroups": [
   {
    "faction": "usf",
    "name": "Airborne Battlegroup",
-   "wins": 15301,
-   "losses": 13978,
-   "games": 29279,
-   "winrate": 0.523,
-   "adjusted": 2.39,
-   "selections": 29279
+   "wins": 16397,
+   "losses": 15065,
+   "games": 31462,
+   "winrate": 0.521,
+   "adjusted": 2.27,
+   "selections": 31462
   },
   {
    "faction": "usf",
    "name": "Advanced Infantry Battlegroup",
-   "wins": 11834,
-   "losses": 11934,
-   "games": 23768,
+   "wins": 12676,
+   "losses": 12792,
+   "games": 25468,
    "winrate": 0.498,
-   "adjusted": -0.25,
-   "selections": 23768
+   "adjusted": -0.27,
+   "selections": 25468
   },
   {
    "faction": "usf",
    "name": "Special Operations Battlegroup",
-   "wins": 9486,
-   "losses": 10113,
-   "games": 19599,
-   "winrate": 0.484,
-   "adjusted": -1.53,
-   "selections": 19599
+   "wins": 10202,
+   "losses": 10817,
+   "games": 21019,
+   "winrate": 0.485,
+   "adjusted": -1.45,
+   "selections": 21019
   },
   {
    "faction": "usf",
    "name": "Armored Battlegroup",
-   "wins": 9115,
-   "losses": 10337,
-   "games": 19452,
+   "wins": 9742,
+   "losses": 11020,
+   "games": 20762,
    "winrate": 0.469,
-   "adjusted": -2.98,
-   "selections": 19452
+   "adjusted": -3.07,
+   "selections": 20762
   },
   {
    "faction": "usf",
    "name": "Heavy Weapons",
-   "wins": 7976,
-   "losses": 8267,
-   "games": 16243,
-   "winrate": 0.491,
-   "adjusted": -0.76,
-   "selections": 16243
+   "wins": 8533,
+   "losses": 8794,
+   "games": 17327,
+   "winrate": 0.492,
+   "adjusted": -0.77,
+   "selections": 17327
   },
   {
    "faction": "usf",
    "name": "Free French Battlegroup",
-   "wins": 6368,
-   "losses": 6249,
-   "games": 12617,
-   "winrate": 0.505,
-   "adjusted": 0.68,
-   "selections": 12617
+   "wins": 6814,
+   "losses": 6718,
+   "games": 13532,
+   "winrate": 0.504,
+   "adjusted": 0.46,
+   "selections": 13532
   },
   {
    "faction": "usf",
    "name": "Italian Partisan Battlegroup",
-   "wins": 1754,
-   "losses": 1617,
-   "games": 3371,
-   "winrate": 0.52,
-   "adjusted": 1.8,
-   "selections": 3371
+   "wins": 1856,
+   "losses": 1721,
+   "games": 3577,
+   "winrate": 0.519,
+   "adjusted": 2.01,
+   "selections": 3577
   },
   {
    "faction": "usf",
    "name": "No Battlegroup",
-   "wins": 2363,
-   "losses": 2760,
-   "games": 5123,
+   "wins": 2531,
+   "losses": 2960,
+   "games": 5491,
    "winrate": 0.461,
-   "adjusted": -3.82,
-   "selections": 5123
+   "adjusted": -3.87,
+   "selections": 5491
   },
   {
    "faction": "british",
    "name": "Heavy Armor Battlegroup",
-   "wins": 15144,
-   "losses": 14562,
-   "games": 29706,
-   "winrate": 0.51,
-   "adjusted": 1.09,
-   "selections": 29706
+   "wins": 16222,
+   "losses": 15639,
+   "games": 31861,
+   "winrate": 0.509,
+   "adjusted": 1.01,
+   "selections": 31861
   },
   {
    "faction": "british",
    "name": "Indian Artillery Battlegroup",
-   "wins": 13000,
-   "losses": 13499,
-   "games": 26499,
-   "winrate": 0.491,
-   "adjusted": -0.79,
-   "selections": 26499
+   "wins": 13946,
+   "losses": 14521,
+   "games": 28467,
+   "winrate": 0.49,
+   "adjusted": -0.91,
+   "selections": 28467
   },
   {
    "faction": "british",
    "name": "Air and Sea Battlegroup",
-   "wins": 9520,
-   "losses": 9491,
-   "games": 19011,
+   "wins": 10314,
+   "losses": 10261,
+   "games": 20575,
    "winrate": 0.501,
-   "adjusted": 0.22,
-   "selections": 19011
+   "adjusted": 0.3,
+   "selections": 20575
   },
   {
    "faction": "british",
    "name": "Australian Defense Battlegroup",
-   "wins": 7106,
-   "losses": 7626,
-   "games": 14732,
-   "winrate": 0.482,
-   "adjusted": -1.67,
-   "selections": 14732
+   "wins": 7663,
+   "losses": 8176,
+   "games": 15839,
+   "winrate": 0.484,
+   "adjusted": -1.55,
+   "selections": 15839
   },
   {
    "faction": "british",
    "name": "Canadian Shock Battlegroup",
-   "wins": 7149,
-   "losses": 7055,
-   "games": 14204,
+   "wins": 7636,
+   "losses": 7560,
+   "games": 15196,
    "winrate": 0.503,
-   "adjusted": 0.31,
-   "selections": 14204
+   "adjusted": 0.37,
+   "selections": 15196
   },
   {
    "faction": "british",
    "name": "Polish Cavalry Battlegroup",
-   "wins": 5514,
-   "losses": 5984,
-   "games": 11498,
-   "winrate": 0.48,
-   "adjusted": -1.94,
-   "selections": 11498
+   "wins": 5893,
+   "losses": 6461,
+   "games": 12354,
+   "winrate": 0.477,
+   "adjusted": -2.17,
+   "selections": 12354
   },
   {
    "faction": "british",
    "name": "Special Service Battlegroup",
-   "wins": 1910,
-   "losses": 2300,
-   "games": 4210,
-   "winrate": 0.454,
-   "adjusted": -4.64,
-   "selections": 4210
+   "wins": 2025,
+   "losses": 2450,
+   "games": 4475,
+   "winrate": 0.453,
+   "adjusted": -4.9,
+   "selections": 4475
   },
   {
    "faction": "british",
    "name": "No Battlegroup",
-   "wins": 2385,
-   "losses": 2746,
-   "games": 5131,
-   "winrate": 0.465,
-   "adjusted": -3.45,
-   "selections": 5131
+   "wins": 2586,
+   "losses": 2941,
+   "games": 5527,
+   "winrate": 0.468,
+   "adjusted": -3.12,
+   "selections": 5527
   },
   {
    "faction": "wehrmacht",
    "name": "Mechanized Battlegroup",
-   "wins": 17903,
-   "losses": 17076,
-   "games": 34979,
+   "wins": 19302,
+   "losses": 18373,
+   "games": 37675,
    "winrate": 0.512,
-   "adjusted": 2.13,
-   "selections": 34979
+   "adjusted": 2.11,
+   "selections": 37675
   },
   {
    "faction": "wehrmacht",
    "name": "Breakthrough Battlegroup",
-   "wins": 12548,
-   "losses": 13239,
-   "games": 25787,
+   "wins": 13418,
+   "losses": 14152,
+   "games": 27570,
    "winrate": 0.487,
-   "adjusted": -0.3,
-   "selections": 25787
+   "adjusted": -0.33,
+   "selections": 27570
   },
   {
    "faction": "wehrmacht",
    "name": "Terror Battlegroup",
-   "wins": 11943,
-   "losses": 10381,
-   "games": 22324,
+   "wins": 12792,
+   "losses": 11133,
+   "games": 23925,
    "winrate": 0.535,
-   "adjusted": 4.55,
-   "selections": 22324
+   "adjusted": 4.45,
+   "selections": 23925
   },
   {
    "faction": "wehrmacht",
    "name": "Italian Coastal Battlegroup",
-   "wins": 10458,
-   "losses": 10289,
-   "games": 20747,
+   "wins": 11159,
+   "losses": 10975,
+   "games": 22134,
    "winrate": 0.504,
-   "adjusted": 1.31,
-   "selections": 20747
+   "adjusted": 1.26,
+   "selections": 22134
   },
   {
    "faction": "wehrmacht",
    "name": "Luftwaffe Battlegroup",
-   "wins": 9676,
-   "losses": 9657,
-   "games": 19333,
-   "winrate": 0.5,
-   "adjusted": 1.07,
-   "selections": 19333
+   "wins": 10464,
+   "losses": 10386,
+   "games": 20850,
+   "winrate": 0.502,
+   "adjusted": 1.05,
+   "selections": 20850
   },
   {
    "faction": "wehrmacht",
    "name": "Siege Breaker Battlegroup",
-   "wins": 7477,
-   "losses": 7152,
-   "games": 14629,
-   "winrate": 0.511,
-   "adjusted": 1.98,
-   "selections": 14629
+   "wins": 7992,
+   "losses": 7676,
+   "games": 15668,
+   "winrate": 0.51,
+   "adjusted": 1.8,
+   "selections": 15668
   },
   {
    "faction": "wehrmacht",
    "name": "Last Stand Battlegroup",
-   "wins": 5108,
-   "losses": 5039,
-   "games": 10147,
-   "winrate": 0.503,
-   "adjusted": 1.11,
-   "selections": 10147
+   "wins": 5479,
+   "losses": 5425,
+   "games": 10904,
+   "winrate": 0.502,
+   "adjusted": 0.98,
+   "selections": 10904
   },
   {
    "faction": "wehrmacht",
    "name": "No Battlegroup",
-   "wins": 3566,
-   "losses": 4619,
-   "games": 8185,
-   "winrate": 0.436,
-   "adjusted": -5.53,
-   "selections": 8185
+   "wins": 3860,
+   "losses": 4974,
+   "games": 8834,
+   "winrate": 0.437,
+   "adjusted": -5.33,
+   "selections": 8834
   },
   {
    "faction": "dak",
    "name": "Elite Forces Battlegroup",
-   "wins": 12747,
-   "losses": 12234,
-   "games": 24981,
+   "wins": 13656,
+   "losses": 13104,
+   "games": 26760,
    "winrate": 0.51,
-   "adjusted": 1.98,
-   "selections": 24981
+   "adjusted": 1.88,
+   "selections": 26760
   },
   {
    "faction": "dak",
    "name": "Italian Infantry",
-   "wins": 11223,
-   "losses": 10747,
-   "games": 21970,
-   "winrate": 0.511,
-   "adjusted": 2.01,
-   "selections": 21970
+   "wins": 12073,
+   "losses": 11529,
+   "games": 23602,
+   "winrate": 0.512,
+   "adjusted": 2.04,
+   "selections": 23602
   },
   {
    "faction": "dak",
    "name": "Panzerjäger Kommand Battlegroup",
-   "wins": 5814,
-   "losses": 5467,
-   "games": 11281,
+   "wins": 6251,
+   "losses": 5891,
+   "games": 12142,
    "winrate": 0.515,
-   "adjusted": 2.48,
-   "selections": 11281
+   "adjusted": 2.27,
+   "selections": 12142
   },
   {
    "faction": "dak",
    "name": "Armored Support Battlegroup",
-   "wins": 5451,
-   "losses": 5500,
-   "games": 10951,
-   "winrate": 0.498,
-   "adjusted": 0.73,
-   "selections": 10951
+   "wins": 5828,
+   "losses": 5902,
+   "games": 11730,
+   "winrate": 0.497,
+   "adjusted": 0.47,
+   "selections": 11730
   },
   {
    "faction": "dak",
    "name": "Kriegsmarine Battlegroup",
-   "wins": 5025,
-   "losses": 4746,
-   "games": 9771,
+   "wins": 5371,
+   "losses": 5080,
+   "games": 10451,
    "winrate": 0.514,
-   "adjusted": 2.31,
-   "selections": 9771
+   "adjusted": 2.05,
+   "selections": 10451
   },
   {
    "faction": "dak",
    "name": "Italian Combined Arms Battlegroup",
-   "wins": 4946,
-   "losses": 4562,
-   "games": 9508,
-   "winrate": 0.52,
-   "adjusted": 2.85,
-   "selections": 9508
+   "wins": 5294,
+   "losses": 4848,
+   "games": 10142,
+   "winrate": 0.522,
+   "adjusted": 2.97,
+   "selections": 10142
   },
   {
    "faction": "dak",
    "name": "Battlefield Espionage Battlegroup",
-   "wins": 2573,
-   "losses": 2673,
-   "games": 5246,
+   "wins": 2740,
+   "losses": 2849,
+   "games": 5589,
    "winrate": 0.49,
-   "adjusted": 0.04,
-   "selections": 5246
+   "adjusted": -0.2,
+   "selections": 5589
   },
   {
    "faction": "dak",
    "name": "No Battlegroup",
-   "wins": 2060,
-   "losses": 2541,
-   "games": 4601,
+   "wins": 2218,
+   "losses": 2736,
+   "games": 4954,
    "winrate": 0.448,
-   "adjusted": -4.56,
-   "selections": 4601
+   "adjusted": -4.43,
+   "selections": 4954
   }
  ]
 }
